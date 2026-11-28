@@ -336,7 +336,7 @@ section:has(> .ghost-portrait){isolation:isolate;}
 .cr-chip span{color:var(--ink-4);margin-left:4px;}
 .cr-chip:hover{border-color:var(--accent);color:var(--accent);}
 .cr-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
-.cr-chip[aria-pressed="true"] span{color:rgba(255,255,255,.85);}
+.cr-chip[aria-pressed="true"] span{color:var(--on-accent);opacity:.8;}
 .cr-status{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:var(--ink-4);margin-bottom:14px;}
 [data-gal]{position:relative;}
 [data-gal][hidden]{display:none;}
@@ -753,7 +753,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 
 <header class="cw-bar">
   <div class="cw-bar-in">
-    <a class="cw-logo" href="index.html" aria-label="Mark Risen Caparas, back to portfolio home">MRC<span>.</span></a>
+    <a class="cw-logo" href="index.html" aria-label="MRC. Mark Risen Caparas, back to portfolio home">MRC<span>.</span></a>
     <div class="cw-bar-right">
       <a class="cw-back" href="index.html" aria-label="Back to portfolio">← <span>Back to portfolio</span></a>
       <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink-3);transition:all .2s;">
