@@ -243,9 +243,11 @@ section:has(> .ghost-portrait){isolation:isolate;}
 .lead-role--photo{display:grid;grid-template-columns:260px 1fr;padding:0;overflow:hidden;}
 .v2-lead-grid > .lead-role:not(.lead-role--photo){display:flex;flex-direction:column;justify-content:center;}
 .lead-role--photo [data-photo]{border-radius:0;}
-.lead-role--photo .lead-role-photo{height:170px;object-position:center 45%;}
+.lead-role--photo .lead-role-photo{height:100%;min-height:170px;object-position:center 45%;}
 .lead-role--photo .lead-role-body{padding:16px 20px;align-self:center;}
 @media(max-width:700px){.lead-role--photo{grid-template-columns:1fr;}.lead-role--photo .lead-role-photo{height:200px;}}
+.lead-role-stack{display:flex;flex-direction:column;gap:12px;}
+.lead-role-stack > .lead-role{flex:1;display:flex;flex-direction:column;justify-content:center;}
 .lead-role-date{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:var(--ink-4);margin-bottom:4px;}
 .lead-role-title{font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:600;color:var(--ink);}
 .lead-role-org{font-family:'Inter',sans-serif;font-size:13px;color:var(--ink-3);}
@@ -1741,7 +1743,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
     <span class="section-num" data-num="6" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);">06</span>
     <h2 style="font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;">Leadership</h2>
     <div class="sec-rule" aria-hidden="true" style="height:1px;flex:1;background:var(--border);"></div>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-4);letter-spacing:.08em;">10 ROLES</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-4);letter-spacing:.08em;">11 ROLES</span>
   </div>
 
   <!-- Capstone: Student Leader of the Year (recognises all roles below) -->
@@ -1817,13 +1819,17 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
   </article>
 
   <!-- Other roles -->
-  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--ink-4);text-transform:uppercase;margin-bottom:12px;">Other roles · 2025–26</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--ink-4);text-transform:uppercase;margin-bottom:12px;">Other roles · 2025–27</div>
   <div class="v2-lead-grid fade-up-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:12px;">
     <div class="fade-up card-lift lead-role lead-role--photo">
       <div data-photo data-pg="libro"><img class="lead-role-photo" src="leadership/libro-booth.jpg" alt="LIBRO officers and members at the organization's book recommendation booth for CCS students" loading="lazy"></div>
       <div class="lead-role-body"><div class="lead-role-date">SEP 2025 — JAN 2026</div><div class="lead-role-title">Head of Technical Assistance</div><div class="lead-role-org">LIBRO</div></div>
     </div>
-    <div class="fade-up card-lift lead-role"><div class="lead-role-date">JUL 2025 — JUN 2026</div><div class="lead-role-title">Special Advisor</div><div class="lead-role-org">College of IT and Computer Science</div></div>
+    <div class="lead-role-stack">
+      <div class="fade-up card-lift lead-role"><div class="lead-role-date">JUL 2025 — JUN 2026</div><div class="lead-role-title">Special Advisor</div><div class="lead-role-org">College of IT and Computer Science</div></div>
+      <!-- Informal peer mentoring; juniors' names and project titles left out on purpose -->
+      <div class="fade-up card-lift lead-role"><div class="lead-role-date">AY 2026–27 · INFORMAL</div><div class="lead-role-title">Capstone &amp; Thesis Mentor</div><div class="lead-role-org">LPU-Cavite · 2 junior teams</div><div class="lead-role-note">Helped brainstorm and scope their capstone titles and mentored them on leading their teams. Both teams passed their initial title defense.</div></div>
+    </div>
   </div>
 
   <!-- Earlier -->
