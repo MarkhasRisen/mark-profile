@@ -10,7 +10,7 @@ It contains authoritative conventions for architecture, theming, deployment, and
 1. **Single-file site**: All code lives in `index.html` (inline `<style>` and `<script>`).
    - Exceptions: `agapay.html` (self-contained case-study page; its company name lives only in
      `window.AGAPAY_CONFIG.company`) and `creatives.html` (the creative-work gallery, with copies of
-     the main style block and lightbox JS). See `CLAUDE.md`.
+     the main style block and lightbox JS) and `recolor.html` (ReColor case-study page). See `CLAUDE.md`.
    - Never create a separate stylesheet or script file.
    - There is no build system, no framework, no package.json.
 

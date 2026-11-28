@@ -557,6 +557,7 @@ section:has(> .ghost-portrait){isolation:isolate;}
 .ag-flow li b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:10px;font-weight:500;}
 .ag-teaser-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;}
 .ag-teaser-note{font-family:'Inter',sans-serif;font-size:13px;line-height:1.55;color:var(--ink-3);max-width:560px;}
+.cs-full{margin:18px 0 4px;}
 .ag-teaser-cta{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:9px 16px;border-radius:4px;background:var(--accent);color:var(--on-accent);flex-shrink:0;}
 .ag-teaser-cta span{transition:translate .2s;}
 .ag-teaser-cta:hover span{translate:3px 0;}
@@ -722,7 +723,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 /* Phones: case cards lead with the outcome (initCaseReadMore adds .cs-head, .cs-outcome and the .cs-more button) */
 .cs-more{display:none;}
 @media(max-width:700px){
-  .proj-card:not(.cs-open) > :not(.cs-cover):not(.cs-head):not(.cs-rows):not(.cs-more),
+  .proj-card:not(.cs-open) > :not(.cs-cover):not(.cs-head):not(.cs-rows):not(.cs-more):not(.cs-full),
   .ab-card:not(.cs-open) > :not(.cs-head):not(.cs-rows):not(.cs-more):not(.ag-teaser-foot){display:none!important;}
   .proj-card:not(.cs-open) .cs-head p,.ab-card:not(.cs-open) .ab-sub{display:none;}
   .proj-card:not(.cs-open) > .cs-rows > div:not(.cs-outcome),.ab-card:not(.cs-open) > .cs-rows > div:not(.cs-outcome){display:none;}
@@ -1076,6 +1077,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
           <div><dt>Delivery</dt><dd>A React Native app with four modular image-processing services, validated by 30 end users, 10 IT experts and 3 clinical specialists from the Philippine Eye Research Institute (PERI).</dd></div>
           <div><dt>Outcome</dt><dd>Daltonization confirmed as the core method, 100% color identification accuracy and a 3.92/4 clinical expert rating. Won Best CS Thesis and Best Research for Social Sciences &amp; Humanities.</dd></div>
         </dl>
+        <div class="cs-full"><a class="ag-teaser-cta" href="recolor.html">Read the full case study <span aria-hidden="true">→</span></a></div>
         <!-- Abstract -->
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="expand-toggle" data-target="recolor-screenshots" aria-expanded="false" style="margin-top:14px;">
@@ -1964,7 +1966,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       <div class="aw-body">
         <div class="aw-eyebrow">One thesis · three honors</div>
         <h3 class="aw-title">ReColor</h3>
-        <p class="aw-sub">A Mobile Vision Assistive Tool for Color Vision Deficiency Using Adaptive Daltonization and Clustering Algorithms</p>
+        <p class="aw-sub">A Mobile Vision Assistive Tool for Color Vision Deficiency Using Adaptive Daltonization and Image Processing Algorithms</p>
         <ol class="aw-list">
           <li>
             <span class="aw-date">MAY 4, 2026</span>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReColor — colour vision assistive app · Mark Risen Caparas</title>
+<meta name="description" content="ReColor case study: an Android app for people with colour vision deficiency, built with the Philippine Eye Research Institute. Best CS Thesis and Best Research (Champion). Project lead: Mark Risen Caparas.">
+<meta name="author" content="Mark Risen Caparas">
+<meta property="og:site_name" content="Mark Risen Caparas">
+<meta property="og:title" content="ReColor — colour vision assistive app">
+<meta property="og:description" content="An Android app for colour vision deficiency, clinically validated with PERI. Best CS Thesis and Best Research (Champion). Case study by Mark Risen Caparas.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://markhasrisen.github.io/mark-profile/recolor.html">
+<meta property="og:image" content="https://markhasrisen.github.io/mark-profile/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="risen-icon.png">
+<link rel="apple-touch-icon" href="risen-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<!-- Umami Analytics (same site ID as index.html) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c430ed29-4638-4371-a7b8-5b01b3f6dc9c"></script>
+<!-- Apply theme before first paint; same storage key as index.html so the choice carries across pages -->
+<script>(function(){var t=null;try{t=localStorage.getItem('mrc-v2-theme');}catch(e){}if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s ease,color .35s ease}
+/* Theme tokens: copied from index.html (keep all pages in sync) */
+:root{
+  --bg:#f3f2ee;--white:#ffffff;
+  --ink:#121316;--ink-2:#34353a;--ink-3:#4a4b50;--ink-4:#64656b;
+  --accent:#2b45e0;--accent-dim:rgba(43,69,224,.08);--on-accent:#ffffff;--lime:#d4f25a;--on-lime:#121316;
+  --sage:#5a7a64;--sage-dim:rgba(90,122,100,.08);
+  --border:rgba(18,19,22,.10);--border-m:rgba(18,19,22,.18);
+  --shadow:0 2px 12px rgba(0,0,0,.04);
+  --shadow-lift:0 14px 36px rgba(0,0,0,.09);
+  --hero-glow:rgba(43,69,224,.08);--hero-dot:rgba(18,19,22,.06);
+  --nav-glass:rgba(243,242,238,.88);
+  /* decision box: a dark panel in both themes */
+  --dl-bg:#121316;--dl-line:#2e3036;--dl-ink:#f3f2ee;--dl-muted:#a9aab0;--dl-base:#6b6d75;
+}
+:root[data-theme="dark"]{
+  --bg:#0e0f13;--white:#17181d;
+  --ink:#eceef2;--ink-2:#c3c6cf;--ink-3:#a9adb8;--ink-4:#9196a3;
+  --accent:#8c9bff;--accent-dim:rgba(140,155,255,.12);--on-accent:#0e0f13;--lime:#d4f25a;--on-lime:#121316;
+  --sage:#5ec47a;--sage-dim:rgba(94,196,122,.10);
+  --border:rgba(255,255,255,.08);--border-m:rgba(255,255,255,.15);
+  --shadow:0 2px 12px rgba(0,0,0,.22);
+  --shadow-lift:0 14px 36px rgba(0,0,0,.45);
+  --hero-glow:rgba(140,155,255,.10);--hero-dot:rgba(255,255,255,.05);
+  --nav-glass:rgba(14,15,19,.88);
+  --dl-bg:#1d1f26;--dl-line:#353843;
+}
+::selection{background:var(--accent);color:var(--on-accent)}
+html{scrollbar-color:var(--ink-4) transparent;scrollbar-width:thin}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+img{max-width:100%;display:block}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+.card-lift{transition:translate .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card-lift:hover{translate:0 -3px;box-shadow:0 0 0 1px var(--border-m),var(--shadow-lift)}
+@media (hover:none){.card-lift:hover{translate:none}}
+
+/* Layout (same scale as agapay.html) */
+.rc-wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+.rc-sec{--card:var(--white);padding:64px 0}
+.rc-sec--band{--card:var(--bg);background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.rc-sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+.rc-num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent)}
+.rc-sec-head h2{font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.rc-rule{height:1px;flex:1;background:linear-gradient(90deg,var(--accent) 0,var(--border) 140px)}
+.rc-lead{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:720px}
+.rc-lead + .rc-lead{margin-top:14px}
+.rc-lead strong{color:var(--ink);font-weight:600}
+.rc-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.rc-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px}
+.rc-card h3{font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-bottom:6px}
+.rc-card p,.rc-card li{font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.rc-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.rc-list li{display:flex;gap:10px}
+.rc-list li::before{content:'—';color:var(--accent);flex-shrink:0}
+.rc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rc-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rc-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+/* Top bar */
+.rc-skip{position:absolute;left:-9999px;top:12px;z-index:200;padding:8px 14px;background:var(--ink);color:var(--bg);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:11px}
+.rc-skip:focus{left:16px}
+.rc-bar{position:sticky;top:0;z-index:100;background:var(--nav-glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.rc-bar .rc-wrap{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rc-logo{font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em;text-decoration:none}
+.rc-logo span{color:var(--accent)}
+.rc-bar-right{display:flex;align-items:center;gap:12px}
+.rc-bar-link{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-decoration:none;transition:color .18s}
+.rc-bar-link:hover{color:var(--accent)}
+#themeToggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink-3);transition:color .2s,border-color .2s}
+#themeToggle:hover{color:var(--accent);border-color:var(--accent)}
+.rc-cv{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:7px 16px;background:var(--accent);color:var(--on-accent);border-radius:4px;font-weight:500}
+
+/* Hero */
+.rc-hero{position:relative;isolation:isolate;padding:56px 0 40px}
+.rc-hero::before{content:'';position:absolute;inset:-56px -32px 0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 55% 60% at 22% 38%,var(--hero-glow),transparent 70%),
+             radial-gradient(var(--hero-dot) 1px,transparent 1.3px) 0 0/22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 75% at 30% 45%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(ellipse 70% 75% at 30% 45%,#000 30%,transparent 78%)}
+.rc-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.rc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.rc-tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:4px;background:var(--lime);color:var(--on-lime);text-decoration:none}
+.rc-tag--line{background:transparent;color:var(--ink-2);border:1px solid var(--border-m);padding:5px 10px}
+.rc-title{font-family:'Inter Tight',sans-serif;font-size:clamp(52px,9vw,112px);font-weight:700;line-height:.92;letter-spacing:-.045em;color:var(--ink)}
+.rc-sub{font-size:21px;line-height:1.5;color:var(--ink-2);margin-top:20px;max-width:760px}
+.rc-sub strong{color:var(--ink);font-weight:600}
+.rc-thesis{font-size:14px;line-height:1.6;color:var(--ink-3);margin-top:12px;max-width:760px;font-style:italic}
+.rc-meta{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border-top:2px solid var(--ink);border-bottom:1px solid var(--border-m)}
+.rc-meta div{padding:16px 20px 16px 0}
+.rc-meta dt{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4);margin-bottom:6px}
+.rc-meta dd{font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.5}
+.rc-toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.rc-toc a{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink-3);padding:6px 11px;border:1px solid var(--border-m);border-radius:999px;transition:color .15s,border-color .15s}
+.rc-toc a:hover{color:var(--accent);border-color:var(--accent)}
+.rc-poster{display:block;position:relative;margin-top:36px;background:#ffffff;border:1px solid var(--border);border-radius:14px;overflow:hidden;text-decoration:none}
+.rc-poster img{width:100%;height:auto;aspect-ratio:1200/498}
+.rc-poster span{position:absolute;right:12px;bottom:12px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;color:#121316;background:rgba(255,255,255,.92);border:1px solid rgba(18,19,22,.18);border-radius:999px;padding:6px 12px}
+.rc-poster:hover span{border-color:#2b45e0;color:#2b45e0}
+
+/* Result tiles */
+.rc-results{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.rc-result{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.rc-result b{font-family:'Inter Tight',sans-serif;font-size:42px;font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--accent)}
+.rc-result span{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.rc-result small{font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+
+/* Decision log (dark panel) */
+.rc-decision{background:var(--dl-bg);color:var(--dl-ink);border:1px solid var(--dl-line);border-radius:20px;padding:40px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.rc-decision .rc-dl-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.rc-decision h3{font-family:'Inter Tight',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.18;color:var(--dl-ink)}
+.rc-decision p{font-size:15.5px;line-height:1.7;color:var(--dl-muted);margin-top:16px}
+.rc-bars{display:flex;flex-direction:column;gap:20px}
+.rc-bar-row{display:flex;flex-direction:column;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--dl-line)}
+.rc-bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--dl-ink)}
+.rc-bar-top small{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dl-muted);margin-bottom:2px}
+.rc-bar-val{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;color:var(--dl-ink);white-space:nowrap}
+.rc-bar-track{height:10px;border-radius:4px;background:var(--dl-line);overflow:hidden}
+.rc-bar-fill{height:100%;border-radius:4px;background:var(--dl-base)}
+.rc-bar-fill--win{background:var(--lime)}
+.rc-bars-note{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dl-muted)}
+.rc-decision2{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline}
+.rc-decision2 .rc-label{grid-row:span 2;margin:0;color:var(--accent)}
+
+/* Delivery: pipelines and stack */
+.rc-pipe{display:flex;flex-direction:column;gap:6px}
+.rc-pipe .rc-num{font-size:10.5px}
+.rc-layers{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rc-layers li{font-size:13px;color:var(--ink-2);padding:6px 11px;border:1px solid var(--border-m);border-radius:999px;background:var(--card)}
+.rc-layers li:not(:last-child)::after{content:' →';color:var(--ink-4)}
+.rc-stack{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14.5px;line-height:1.55}
+.rc-stack dt{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4);padding-top:3px}
+.rc-stack dd{color:var(--ink)}
+
+/* Validation */
+.rc-figure{display:flex;flex-direction:column;gap:4px}
+.rc-figure b{font-family:'Inter Tight',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+
+/* Screens */
+.rc-shots{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.rc-shots a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--border-m);background:var(--card);transition:translate .2s ease,box-shadow .2s ease}
+.rc-shots a:hover{translate:0 -3px;box-shadow:var(--shadow-lift)}
+.rc-shots img{width:100%;height:auto;aspect-ratio:591/1280;object-fit:cover}
+.rc-shots figcaption{font-size:12.5px;line-height:1.45;color:var(--ink-3);margin-top:8px}
+
+/* Recognition */
+.rc-awards{list-style:none;display:flex;flex-direction:column}
+.rc-awards li{display:grid;grid-template-columns:120px 1fr;gap:4px 20px;padding:16px 0;border-top:1px solid var(--border)}
+.rc-awards li:last-child{border-bottom:1px solid var(--border)}
+.rc-awards time{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);padding-top:3px}
+.rc-awards h3{font-family:'Inter Tight',sans-serif;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.rc-awards p{grid-column:2;font-size:14px;line-height:1.55;color:var(--ink-3)}
+.rc-awards a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.rc-rec{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
+.rc-rec-photo{border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.rc-rec-photo img{width:100%;height:auto;aspect-ratio:1080/1350;object-fit:cover}
+.rc-rec-photo figcaption{font-size:12.5px;color:var(--ink-3);padding:10px 12px;background:var(--card)}
+
+/* Next */
+.rc-next{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rc-next li{display:flex;flex-direction:column;gap:8px}
+.rc-next p{font-size:15px;line-height:1.6;color:var(--ink)}
+
+/* Closing + footer */
+.rc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.rc-btn{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:10px 16px;border-radius:4px;border:1px solid var(--accent);color:var(--accent);transition:background .15s,color .15s}
+.rc-btn:hover{background:var(--accent);color:var(--on-accent)}
+.rc-btn--solid{background:var(--accent);color:var(--on-accent)}
+.rc-nextcase{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.rc-nextcase a.rc-nextlink{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-decoration:none;color:var(--ink)}
+.rc-nextlink small{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4)}
+.rc-nextlink b{font-family:'Inter Tight',sans-serif;font-size:32px;font-weight:700;letter-spacing:-.03em;transition:color .15s}
+.rc-nextlink:hover b{color:var(--accent)}
+.rc-foot{border-top:1px solid var(--border);background:var(--white)}
+.rc-foot .rc-wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}
+.rc-foot a{color:var(--ink-3);text-decoration:none}
+.rc-foot a:hover{color:var(--accent)}
+
+/* Responsive */
+@media(max-width:1000px){
+  .rc-results,.rc-meta{grid-template-columns:1fr 1fr}
+  .rc-decision{grid-template-columns:1fr;gap:28px;padding:32px}
+  .rc-grid4,.rc-next{grid-template-columns:1fr 1fr}
+  .rc-shots{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:800px){
+  .rc-grid2,.rc-grid3,.rc-rec{grid-template-columns:1fr}
+  .rc-rec-photo{max-width:360px}
+}
+@media(max-width:600px){
+  .rc-wrap{padding:0 16px}
+  .rc-sec{padding:48px 0}
+  .rc-hero{padding:36px 0 32px}
+  .rc-sub{font-size:17px}
+  .rc-sec-head h2{font-size:22px}
+  .rc-lead{font-size:16px}
+  .rc-bar-link span{display:none}
+  .rc-cv{display:none}
+  .rc-result b{font-size:34px}
+  .rc-result{padding:18px}
+  .rc-decision{padding:24px 20px;border-radius:14px}
+  .rc-decision h3{font-size:23px}
+  .rc-grid4,.rc-next{grid-template-columns:1fr}
+  .rc-poster span{right:8px;bottom:8px;font-size:12px}
+  /* Screens: swipeable row */
+  .rc-shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:56%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 10px;scrollbar-width:none}
+  .rc-shots::-webkit-scrollbar{display:none}
+  .rc-shots li{scroll-snap-align:center}
+  .rc-decision2{grid-template-columns:1fr}
+  .rc-decision2 .rc-label{grid-row:auto}
+  .rc-awards li{grid-template-columns:1fr}
+  .rc-awards p{grid-column:1}
+  .rc-nextcase a.rc-nextlink{align-items:flex-start}
+  .rc-nextlink b{font-size:26px}
+}
+@media(max-width:420px){
+  .rc-results,.rc-meta{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<a class="rc-skip" href="#main">Skip to content</a>
+
+<header class="rc-bar">
+  <div class="rc-wrap">
+    <a class="rc-logo" href="index.html" aria-label="MRC. Mark Risen Caparas, back to portfolio home">MRC<span>.</span></a>
+    <div class="rc-bar-right">
+      <a class="rc-bar-link" href="index.html#projects" aria-label="Back to all case studies">← <span>All case studies</span></a>
+      <button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <a class="rc-cv" href="Mark_Risen_Caparas_Resume_v6_PlainATS.pdf" download>CV ↓</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <div class="rc-wrap">
+    <section class="rc-hero" aria-labelledby="rc-title">
+      <div class="rc-eyebrow">Case study · Thesis project · Case 01 of 04</div>
+      <div class="rc-tags">
+        <span class="rc-tag">Best CS Thesis</span>
+        <span class="rc-tag">Best Research · Champion</span>
+        <span class="rc-tag">CCS Achiever of the Year</span>
+        <span class="rc-tag rc-tag--line">Google Play · Pending review</span>
+      </div>
+      <h1 id="rc-title" class="rc-title">ReColor</h1>
+      <p class="rc-sub">An Android app that helps people with <strong>colour vision deficiency</strong> see and name colours, clinically validated with the <strong>Philippine Eye Research Institute</strong>.</p>
+      <p class="rc-thesis">Thesis: “A Mobile Vision Assistive Tool for Color Vision Deficiency Using Adaptive Daltonization and Image Processing Algorithms”</p>
+      <dl class="rc-meta">
+        <div><dt>My role</dt><dd>Project lead</dd></div>
+        <div><dt>Team</dt><dd>5 BS Computer Science students, LPU-Cavite</dd></div>
+        <div><dt>Partner</dt><dd>Philippine Eye Research Institute (UP Manila)</dd></div>
+        <div><dt>Stack</dt><dd>React Native + Expo · Skia · Firebase</dd></div>
+      </dl>
+      <a class="rc-poster" href="RECOLOR - FINAL POSTER.webp" target="_blank" rel="noopener">
+        <img src="ReColor/poster-cover.jpg" alt="Five ReColor screens from the research poster: accessibility guide, Ishihara test, splash screen, gallery analysis and colour identifier" width="1200" height="498" fetchpriority="high">
+        <span>View the full research poster ↗</span>
+      </a>
+      <section class="rc-results" aria-label="Results">
+        <div class="rc-result"><b>+6.91 ΔE</b><span>Discrimination gain from daltonization</span><small>vs +1.88 ΔE for the hue-rotation baseline</small></div>
+        <div class="rc-result"><b>100%</b><span>Colour identification accuracy</span><small>Checked against an X-Rite ColorChecker</small></div>
+        <div class="rc-result"><b>3.92/4</b><span>Clinical expert rating</span><small>End users: 3.60/4, “Highly Acceptable”</small></div>
+        <div class="rc-result"><b>43</b><span>Validators</span><small>30 end users · 10 IT experts · 3 PERI clinical specialists</small></div>
+      </section>
+      <nav class="rc-toc" aria-label="On this page">
+        <a href="#problem">Problem</a><a href="#role">Role</a><a href="#decision">Key decision</a><a href="#delivery">Delivery</a><a href="#validation">Validation</a><a href="#screens">Screens</a><a href="#recognition">Recognition</a><a href="#next">What's next</a>
+      </nav>
+    </section>
+  </div>
+
+  <!-- 01 PROBLEM -->
+  <section id="problem" class="rc-sec rc-sec--band" aria-labelledby="problem-h">
+    <div class="rc-wrap">
+      <div class="rc-sec-head"><span class="rc-num">01</span><h2 id="problem-h">The problem</h2><div class="rc-rule" aria-hidden="true"></div></div>
+      <p class="rc-lead">Colour vision deficiency (CVD) affects about <strong>350 million people</strong> worldwide, including an estimated <strong>5.17% of Filipino males</strong>, mostly with the deutan (green-weak) type.</p>
+      <p class="rc-lead">Existing mobile tools are mostly single-function apps: a test, or a filter, but not both. The National Vision Screening Program under <strong>RA 11358</strong> does not screen for CVD at all. That leaves a gap between finding out you have CVD and getting help with it day to day.</p>
+      <div class="rc-grid3" style="margin-top:28px;">
+        <div class="rc-card"><div class="rc-label">Screening</div><p>Finding out you have CVD at all, when national vision screening doesn't test for it.</p></div>
+        <div class="rc-card"><div class="rc-label">Daily help</div><p>Telling apart colours that look the same, and naming a colour you can't see.</p></div>
+        <div class="rc-card"><div class="rc-label">Awareness</div><p>Understanding the types of CVD and which careers depend on colour vision.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 ROLE -->
+  <section id="role" class="rc-sec" aria-labelledby="role-h">
+    <div class="rc-wrap">
+      <div class="rc-sec-head"><span class="rc-num">02</span><h2 id="role-h">My role and the team</h2><div class="rc-rule" aria-hidden="true"></div></div>
+      <p class="rc-lead">I was <strong>project lead</strong> on a team of five BS Computer Science students at LPU-Cavite. I led delivery end to end, from scoping and clinical validation to the Google Play submission, and managed scope, dependencies and timeline across three workstreams.</p>
+      <div class="rc-grid3" style="margin-top:28px;">
+        <div class="rc-card"><div class="rc-label">Developers</div><p>Four modular image-processing services inside one React Native app.</p></div>
+        <div class="rc-card"><div class="rc-label">Clinical partner</div><p>The Philippine Eye Research Institute (UP Manila), under a Memorandum of Understanding.</p></div>
+        <div class="rc-card"><div class="rc-label">End users</div><p>30 people who tested the app and rated it in a structured survey.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 KEY DECISION -->
+  <section id="decision" class="rc-sec rc-sec--band" aria-labelledby="decision-h">
+    <div class="rc-wrap">
+      <div class="rc-sec-head"><span class="rc-num">03</span><h2 id="decision-h">The key decision</h2><div class="rc-rule" aria-hidden="true"></div></div>
+      <div class="rc-decision">
+        <div>
+          <div class="rc-dl-eyebrow">Decision log · Let the metric decide</div>
+          <h3>Hue rotation was the baseline. Our daltonization algorithm had to beat it on measured colour discrimination before it became the core method.</h3>
+          <p>Hue rotation is the simple, common approach: shift every colour around the colour wheel. Daltonization models what a person with CVD can't see (Viénot 1999 matrices), then moves that lost information into the colour channels they can still see (Fidaner's error-shift matrices). Pixels the user already sees correctly pass through unchanged, so it needs no separate classifier.</p>
+        </div>
+        <figure class="rc-bars" aria-labelledby="bars-cap">
+          <div class="rc-bar-row">
+            <div class="rc-bar-top"><span><small>Baseline</small>Hue rotation</span><span class="rc-bar-val">+1.88 ΔE</span></div>
+            <div class="rc-bar-track" aria-hidden="true"><div class="rc-bar-fill" style="width:27.2%;"></div></div>
+          </div>
+          <div class="rc-bar-row">
+            <div class="rc-bar-top"><span><small>Proposed</small>Daltonization</span><span class="rc-bar-val">+6.91 ΔE</span></div>
+            <div class="rc-bar-track" aria-hidden="true"><div class="rc-bar-fill rc-bar-fill--win" style="width:100%;"></div></div>
+          </div>
+          <figcaption id="bars-cap" class="rc-bars-note">Discrimination gain (CIEDE2000 ΔE, higher is better) · Result: daltonization shipped as the core method</figcaption>
+        </figure>
+      </div>
+      <div class="rc-card rc-decision2" style="margin-top:14px;">
+        <div class="rc-label">Also decided</div>
+        <h3 style="margin:0;">Keep the neural network out of the shipped app</h3>
+        <p>We built and evaluated a U-Net convolutional neural network as a research extension, but left it out of the final app because of its computing cost on phones. The deployed app relies on the faster, deterministic algorithms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 DELIVERY -->
+  <section id="delivery" class="rc-sec" aria-labelledby="delivery-h">
+    <div class="rc-wrap">
+      <div class="rc-sec-head"><span class="rc-num">04</span><h2 id="delivery-h">Delivery</h2><div class="rc-rule" aria-hidden="true"></div></div>
+      <p class="rc-lead">One Android app with four deployed image-processing pipelines, built with a <strong>modified Agile-Spiral</strong> process.</p>
+      <div class="rc-grid4" style="margin-top:28px;">
+        <div class="rc-card rc-pipe"><span class="rc-num">01</span><h3>LMS daltonization</h3><p>Viénot–Fidaner colour enhancement for the user's CVD type.</p></div>
+        <div class="rc-card rc-pipe"><span class="rc-num">02</span><h3>CIELAB ΔE colour identification</h3><p>Names the colour you tap, by perceptual distance.</p></div>
+        <div class="rc-card rc-pipe"><span class="rc-num">03</span><h3>Skia GPU CVD simulation</h3><p>Shows others what a person with CVD sees, in real time.</p></div>
+        <div class="rc-card rc-pipe"><span class="rc-num">04</span><h3>HSV hue rotation</h3><p>The baseline the daltonization was measured against.</p></div>
+      </div>
+      <div class="rc-grid2" style="margin-top:14px;">
+        <div class="rc-card">
+          <div class="rc-label">Architecture · five layers</div>
+          <ul class="rc-layers"><li>Presentation</li><li>Navigation</li><li>Algorithmic processing</li><li>Data persistence</li><li>Deployment</li></ul>
+          <p style="margin-top:12px;">Also in the app: digitised Ishihara screening and a career-awareness guide.</p>
+        </div>
+        <div class="rc-card">
+          <div class="rc-label">Tech stack</div>
+          <dl class="rc-stack">
+            <dt>Front end</dt><dd>React Native + Expo</dd>
+            <dt>Back end</dt><dd>Node.js + Skia</dd>
+            <dt>Database</dt><dd>Firebase / Cloud Firestore</dd>
+            <dt>Design</dt><dd>Figma, Canva</dd>
+            <dt>Evaluation</dt><dd>Python (colour-science, scikit-image)</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 VALIDATION -->
+  <section id="validation" class="rc-sec rc-sec--band" aria-labelledby="validation-h">
+    <div class="rc-wrap">
+      <div class="rc-sec-head"><span class="rc-num">05</span><h2 id="validation-h">Validation</h2><div class="rc-rule" aria-hidden="true"></div></div>
+      <p class="rc-lead">A <strong>mixed-methods</strong> evaluation: measured image quality (CIEDE2000 ΔE and SSIM) plus three structured instruments, one per group of validators.</p>
+      <div class="rc-grid3" style="margin-top:28px;">
+        <div class="rc-card"><div class="rc-label">End users · 30</div><h3>32-item survey</h3><p>Adapted from MARS. Grand mean 3.60, “Highly Acceptable”, with strong internal consistency (Cronbach's α = 0.9348).</p></div>
+        <div class="rc-card"><div class="rc-label">IT experts · 10</div><h3>57-item checklist</h3><p>Android Core quality and WCAG 2.2 accessibility.</p></div>
+        <div class="rc-card"><div class="rc-label">Clinical experts · 3</div><h3>28-item validation</h3><p>PERI-validated instrument. Rating: 3.92 out of 4.</p></div>
+      </div>
+      <div class="rc-grid3" style="margin-top:14px;">
+        <div class="rc-card rc-figure"><b>100%</b><p>Colour identifier accuracy, checked against an X-Rite ColorChecker.</p></div>
+        <div class="rc-card rc-figure"><b>0.025 ΔE</b><p>Mean difference between the GPU simulation and a double-precision CPU reference: invisible to the eye.</p></div>
+        <div class="rc-card rc-figure"><b>100%</b><p>Pass rate across the defined system test cases.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 SCREENS -->
+  <section id="screens" class="rc-sec" aria-labelledby="screens-h">
+    <div class="rc-wrap">
+      <div class="rc-sec-head"><span class="rc-num">06</span><h2 id="screens-h">The app</h2><div class="rc-rule" aria-hidden="true"></div></div>
+      <ul class="rc-shots">
+        <li><figure><a href="ReColor/photo_2026-06-22_13-47-21.jpg" target="_blank" rel="noopener"><img src="ReColor/photo_2026-06-22_13-47-21.jpg" alt="Home screen: Vision Assessment and Cameras &amp; Simulation" width="591" height="1280" loading="lazy"></a><figcaption>Home</figcaption></figure></li>
+        <li><figure><a href="ReColor/photo_2026-06-22_13-47-04.jpg" target="_blank" rel="noopener"><img src="ReColor/photo_2026-06-22_13-47-04.jpg" alt="Choose test type: comprehensive 25-plate or quick 14-plate Ishihara test" width="591" height="1280" loading="lazy"></a><figcaption>Ishihara screening</figcaption></figure></li>
+        <li><figure><a href="ReColor/photo_2026-06-22_13-46-44.jpg" target="_blank" rel="noopener"><img src="ReColor/photo_2026-06-22_13-46-44.jpg" alt="Guide: Types of Color Blindness, with a severity spectrum" width="591" height="1280" loading="lazy"></a><figcaption>Learn: types of CVD</figcaption></figure></li>
+        <li><figure><a href="ReColor/photo_2026-06-22_13-46-46.jpg" target="_blank" rel="noopener"><img src="ReColor/photo_2026-06-22_13-46-46.jpg" alt="CVD types with colour swatches: protanomaly, deuteranomaly, tritanomaly, monochromacy" width="591" height="1280" loading="lazy"></a><figcaption>CVD types</figcaption></figure></li>
+        <li><figure><a href="ReColor/photo_2026-06-22_13-46-51.jpg" target="_blank" rel="noopener"><img src="ReColor/photo_2026-06-22_13-46-51.jpg" alt="How the eye sees colour: L, M and S cones and common causes" width="591" height="1280" loading="lazy"></a><figcaption>How the eye sees colour</figcaption></figure></li>
+        <li><figure><a href="ReColor/photo_2026-06-22_13-46-37.jpg" target="_blank" rel="noopener"><img src="ReColor/photo_2026-06-22_13-46-37.jpg" alt="Career Awareness: aviation, electrical and healthcare colour requirements" width="591" height="1280" loading="lazy"></a><figcaption>Career awareness</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 07 RECOGNITION -->
+  <section id="recognition" class="rc-sec rc-sec--band" aria-labelledby="recognition-h">
+    <div class="rc-wrap">
+      <div class="rc-sec-head"><span class="rc-num">07</span><h2 id="recognition-h">Recognition</h2><div class="rc-rule" aria-hidden="true"></div></div>
+      <div class="rc-rec">
+        <ol class="rc-awards">
+          <li><time datetime="2026-05-04">May 4, 2026</time><h3>Best CS Thesis</h3><p>College of Computer Studies, LPU-Cavite · <a href="https://www.facebook.com/photo/?fbid=1529351305647806&amp;set=pcb.1529355698980700" target="_blank" rel="noopener">View post ↗</a></p></li>
+          <li><time datetime="2026-05-14">May 14, 2026</time><h3>Best Research, Social Sciences &amp; Humanities (Champion)</h3><p>University Research Colloquium 2026, judged by experts from LPU Batangas, Laguna and Manila · <a href="https://www.linkedin.com/posts/lyceum-of-the-philippines-university-cavite_researchexcellence-innovationmatters-lpucavite-activity-7463182014305898496-9s2z" target="_blank" rel="noopener">View post ↗</a></p></li>
+          <li><time datetime="2026-06-19">Jun 19, 2026</time><h3>CCS Achiever of the Year</h3><p>CCS Excellence Awards 2026, recognising the Research Colloquium win</p></li>
+        </ol>
+        <figure class="rc-rec-photo">
+          <img src="Best SSH/1779361245264.webp" alt="LPU-Cavite feature: Innovation and Research Excellence Shine at University Research Colloquium 2026" width="1080" height="1350" loading="lazy">
+          <figcaption>University Research Colloquium 2026</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 WHAT'S NEXT -->
+  <section id="next" class="rc-sec" aria-labelledby="next-h">
+    <div class="rc-wrap">
+      <div class="rc-sec-head"><span class="rc-num">08</span><h2 id="next-h">What's next</h2><div class="rc-rule" aria-hidden="true"></div></div>
+      <p class="rc-lead" style="margin-bottom:28px;">The team's recommendations for taking ReColor from a thesis to a national assistive platform:</p>
+      <ol class="rc-next">
+        <li class="rc-card"><span class="rc-num">01</span><p>Add the trained U-Net for region-specific correction, and get processing under 1 second.</p></li>
+        <li class="rc-card"><span class="rc-num">02</span><p>Complete the PERI clinical pilot to measure diagnostic validity.</p></li>
+        <li class="rc-card"><span class="rc-num">03</span><p>Release an iOS version for broader reach.</p></li>
+        <li class="rc-card"><span class="rc-num">04</span><p>Integrate with the National Vision Screening Program under RA 11358.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="rc-sec rc-sec--band" aria-label="More">
+    <div class="rc-wrap rc-nextcase">
+      <div class="rc-actions">
+        <a class="rc-btn rc-btn--solid" href="index.html#projects">← All case studies</a>
+        <a class="rc-btn" href="Copy of RECOLOR Bi-Fold Brochure Final.pdf" download>Brochure PDF ↓</a>
+        <a class="rc-btn" href="index.html#contact">Get in touch</a>
+      </div>
+      <a class="rc-nextlink" href="index.html#quadlearning"><small>Next case</small><b>QuadLearning →</b></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rc-foot">
+  <div class="rc-wrap">
+    <span>Mark Risen Caparas · ReColor case study</span>
+    <a href="index.html">Back to portfolio</a>
+  </div>
+</footer>
+
+<script>
+const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+});
+
+// Same behaviour and storage key as index.html's initTheme
+function initTheme() {
+  const root = document.documentElement;
+  let saved = null;
+  try { saved = localStorage.getItem('mrc-v2-theme'); } catch (e) {}
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const hasChoice = () => saved === 'dark' || saved === 'light';
+  applyDark(hasChoice() ? saved === 'dark' : !!(mq && mq.matches));
+  if (mq) {
+    const onSystemChange = e => { if (!hasChoice()) applyDark(e.matches); };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+    else if (mq.addListener) mq.addListener(onSystemChange);
+  }
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const swap = () => {
+      applyDark(!isDark);
+      saved = isDark ? 'light' : 'dark';
+      try { localStorage.setItem('mrc-v2-theme', saved); } catch (e) {}
+    };
+    if (!document.startViewTransition || REDUCED_MOTION) { swap(); return; }
+    const r = btn.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const t = document.startViewTransition(swap);
+    t.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {});
+  });
+}
+
+function applyDark(dark) {
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
+  const sun = document.getElementById('iconSun');
+  const moon = document.getElementById('iconMoon');
+  if (sun) sun.style.display = dark ? 'block' : 'none';
+  if (moon) moon.style.display = dark ? 'none' : 'block';
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.setAttribute('aria-pressed', String(dark));
+}
+</script>
+</body>
+</html>
