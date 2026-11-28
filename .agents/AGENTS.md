@@ -8,6 +8,8 @@ It contains authoritative conventions for architecture, theming, deployment, and
 ## Critical Constraints (Quick Reference)
 
 1. **Single-file site**: All code lives in `index.html` (inline `<style>` and `<script>`).
+   - Exception: `agapay.html`, a self-contained case-study page. Its company name lives only in
+     `window.AGAPAY_CONFIG.company` (see the Agapay bullet in `CLAUDE.md`).
    - Never create a separate stylesheet or script file.
    - There is no build system, no framework, no package.json.
 
@@ -18,7 +20,7 @@ It contains authoritative conventions for architecture, theming, deployment, and
 3. **JS pattern**: Add behavior by writing an `initX()` function and calling it from the single
    `DOMContentLoaded` handler (~line 1264 in `index.html`).
 
-4. **Theme tokens**: Use CSS custom properties (`--bg`, `--ink`, `--accent`, `--sage`, `--white`).
+4. **Theme tokens**: Use CSS custom properties (`--bg`, `--ink`, `--accent`, `--on-accent`, `--lime`, `--sage`, `--white`). Fonts: Inter Tight / Inter / JetBrains Mono.
    - `--white` is theme-adaptive (dark in dark mode) — use it for cards, not literal `#fff`.
 
 5. **Pushing to GitHub**: Requires a GitHub PAT embedded in the remote URL. Only push when the

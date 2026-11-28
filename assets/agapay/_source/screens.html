@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Agapay prototype screens (source for screen-1..6.png)</title>
+<!--
+  Source for assets/agapay/screen-1.png … screen-6.png.
+  Open with #1 … #6 to show one screen at 390×844. Neutral wording on purpose:
+  no real company name, logo or brand colours (site palette only).
+  Re-render (Git Bash, from the repo root), e.g. screen 1:
+  "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --hide-scrollbars \
+    --window-size=390,844 --force-device-scale-factor=2 --virtual-time-budget=4000 \
+    --screenshot="assets/agapay/screen-1.png" "file:///$(pwd)/assets/agapay/_source/screens.html#1"
+-->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f5;--card:#ffffff;--ink:#1a1a1a;--ink-2:#555048;--ink-3:#6b645c;
+  --acc:#a9502d;          /* deeper terracotta: white text passes 4.5:1 */
+  --acc-soft:rgba(196,98,58,.10);
+  --sage:#5a7a64;--sage-soft:#e6eee8;--sage-ink:#3c5545;
+  --warn-soft:#f6e4dc;--warn-ink:#8a3d20;
+  --line:rgba(26,26,26,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;overflow:hidden;background:var(--bg)}
+body{font-family:'Sora',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.screen{display:none;width:390px;height:844px;flex-direction:column;position:relative}
+.screen.on{display:flex}
+.pad{display:flex;flex-direction:column;gap:14px;padding:22px 20px;flex:1;min-height:0}
+.back{align-self:flex-start;font-size:14px;font-weight:600;color:var(--acc);padding:8px 0}
+.step{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.12em;color:var(--acc)}
+h1{font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.02em}
+h2{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.body{font-family:'Source Serif 4',serif;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:12px;background:var(--acc);color:#fff;font-size:16px;font-weight:700}
+.btn--ghost{background:var(--card);color:var(--acc);border:2px solid var(--acc)}
+.btn--dark{background:var(--ink);color:#fff;height:46px;border-radius:10px;font-size:15px}
+.choice{display:flex;align-items:center;min-height:58px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:16px;font-weight:600}
+.label{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--acc)}
+.row{display:flex;justify-content:space-between;font-size:14px}
+.row span:first-child{color:var(--ink-3)}
+.row b{font-weight:700}
+.note-ok{font-size:14px;line-height:1.45;font-weight:600;color:var(--sage-ink);background:var(--sage-soft);border-radius:12px;padding:12px 14px}
+.note-warn{font-size:14px;line-height:1.45;font-weight:600;color:var(--warn-ink);background:var(--warn-soft);border-radius:10px;padding:12px}
+.dark{background:var(--ink);color:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.dark b{font-size:15px}
+.dark p{font-family:'Source Serif 4',serif;font-size:14px;line-height:1.45;color:#e4ded6}
+.spacer{flex:1}
+
+/* 1 Home */
+.top{background:var(--ink);padding:26px 20px 58px;display:flex;flex-direction:column;gap:6px}
+.top small{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#d9cfc4}
+.top h1{color:#fff}
+.home{margin-top:-42px;padding:0 16px 16px;display:flex;flex-direction:column;gap:14px;flex:1}
+.nudge{border:none;box-shadow:0 10px 26px rgba(26,26,26,.14);padding:18px;gap:12px}
+.pill{font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:4px 11px}
+.private{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:5px}
+.bar{height:8px;border-radius:999px;background:#efe9e3;overflow:hidden}
+.bar i{display:block;width:66%;height:100%;background:var(--acc)}
+.verify-cta{display:flex;align-items:center;gap:12px;min-height:60px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px}
+.verify-cta span{display:flex;flex-direction:column;gap:2px}
+.verify-cta b{font-size:15px}
+.verify-cta em{font-style:normal;font-family:'Source Serif 4',serif;font-size:13.5px;color:#e4ded6}
+.tabs{display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:14px 0 22px}
+.tabs span{font-size:12px;color:var(--ink-3)}
+.tabs span.on{font-weight:700;color:var(--acc)}
+
+/* 3 Amounts */
+.amounts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.amt{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:14px;font-size:17px;font-weight:700;background:var(--card);border:2px solid var(--line)}
+.amt.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* 4 Options */
+.opt{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--card);border:2px solid var(--line);border-radius:14px}
+.opt.on{border-color:var(--acc);background:#fffaf7}
+.opt b{font-size:15px}
+.opt span{font-family:'Source Serif 4',serif;font-size:13.5px;color:var(--ink-3)}
+
+/* 5 Tracker */
+.trk{display:flex;align-items:center;gap:12px}
+.dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sage);color:#fff}
+.trk span{display:flex;flex-direction:column}
+.trk b{font-size:15px}
+.trk em{font-style:normal;font-family:'Source Serif 4',serif;font-size:13.5px;color:var(--ink-3)}
+
+/* 6 Verify */
+.field{display:flex;align-items:center;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:-.02em;color:var(--ink);background:var(--bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log{font-size:14px;line-height:1.4}
+.log b{font-weight:700}
+.never b{font-size:14px;display:block;margin-bottom:4px}
+.never p{font-family:'Source Serif 4',serif;font-size:14px;line-height:1.5;color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<!-- 1 · Nudge -->
+<section class="screen" data-s="1">
+  <div class="top">
+    <small>CONCEPT PROTOTYPE · NOT A LIVE APP</small>
+    <h1>Good evening, Juan</h1>
+  </div>
+  <div class="home">
+    <div class="card nudge">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="pill">Agapay</span>
+        <span class="private"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private to you</span>
+      </div>
+      <h2>Need a little more time this month?</h2>
+      <p class="body">Your ₱1,250 installment is due on 15 Nov, in 5 days. See your options in 3 taps. No calls needed.</p>
+      <div class="btn">See my options</div>
+    </div>
+    <div class="card" style="padding:18px;gap:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <h2 style="font-size:17px;">My loans</h2>
+        <span style="font-size:13px;font-weight:600;color:var(--acc);">Show all</span>
+      </div>
+      <b style="font-size:15px;">Smartphone installment</b>
+      <div class="bar"><i></i></div>
+      <div class="row"><span>Due amount</span><b>₱1,250.00</b></div>
+      <div class="row"><span>Due date</span><b>15 Nov 2026</b></div>
+    </div>
+    <div class="verify-cta">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><b>Verify</b><em>Got a call or text? Check if it's really us.</em></span>
+    </div>
+  </div>
+  <nav class="tabs"><span class="on">Home</span><span>Loans</span><span>Verify</span><span>Account</span></nav>
+</section>
+
+<!-- 2 · Check-in: what happened -->
+<section class="screen" data-s="2">
+  <div class="pad">
+    <span class="back">← Back</span>
+    <span class="step">STEP 1 OF 3</span>
+    <h1>What happened this month?</h1>
+    <p class="body">Your answer stays private. We only use it to show your options.</p>
+    <div class="choice">My salary is delayed</div>
+    <div class="choice">An emergency came up</div>
+    <div class="choice">Something else</div>
+  </div>
+</section>
+
+<!-- 3 · Check-in: how much -->
+<section class="screen" data-s="3">
+  <div class="pad">
+    <span class="back">← Back</span>
+    <span class="step">STEP 2 OF 3</span>
+    <h1>How much can you pay by 15 Nov?</h1>
+    <p class="body">Your installment is ₱1,250. Any amount helps.</p>
+    <div class="amounts">
+      <div class="amt">₱0</div><div class="amt on">₱500</div>
+      <div class="amt">₱800</div><div class="amt">₱1,250 (full)</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="btn">Continue</div>
+  </div>
+</section>
+
+<!-- 4 · Options -->
+<section class="screen" data-s="4">
+  <div class="pad">
+    <span class="back">← Back</span>
+    <span class="step">STEP 3 OF 3</span>
+    <h1>Your options</h1>
+    <p class="body">Based on paying ₱500 by 15 Nov. Any extra cost is shown before you confirm.</p>
+    <div class="opt on"><b>Pay ₱500 now, move ₱750 to 30 Nov</b><span>Extra cost: ₱[__], shown before you confirm</span></div>
+    <div class="opt"><b>Move my due date by 7 days</b><span>Extra cost: ₱[__], shown before you confirm</span></div>
+    <div class="opt"><b>Ask for a restructure</b><span>Reviewed by our team; status shown here</span></div>
+    <div class="opt"><b>Talk to an advisor</b><span>Chat now, or pick a callback time</span></div>
+    <div class="btn" style="margin-top:4px;">Request this plan</div>
+  </div>
+</section>
+
+<!-- 5 · Tracker: plan active -->
+<section class="screen" data-s="5">
+  <div class="pad">
+    <span class="back">← Home</span>
+    <h1>Your plan request</h1>
+    <p class="body">Pay ₱500 now, move ₱750 to 30 Nov</p>
+    <div class="card" style="gap:14px;">
+      <div class="trk"><span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Received</b><em>Today, just now</em></span></div>
+      <div class="trk"><span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Under review</b><em>Approved</em></span></div>
+      <div class="trk"><span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Plan active</b><em>Active until 30 Nov</em></span></div>
+    </div>
+    <div class="dark">
+      <b>Calls and visits pause while your plan is active</b>
+      <p>Every agent sees this plan, so you won't need to repeat your story.</p>
+    </div>
+    <p class="note-ok">Plan active. Proof of your plan has been sent to your email.</p>
+    <div class="btn">Got a suspicious text? Open Verify</div>
+  </div>
+</section>
+
+<!-- 6 · Verify: check result -->
+<section class="screen" data-s="6">
+  <div class="pad" style="gap:12px;">
+    <span class="back">← Home</span>
+    <h1>Verify</h1>
+    <p class="body">Is it really us? Check here before you reply.</p>
+    <div class="card">
+      <span class="label">OUR RECENT CONTACTS WITH YOU</span>
+      <p class="log"><b>Today</b> · In-app: your plan request was received</p>
+      <p class="log"><b>12 Nov</b> · SMS reminder, no links</p>
+    </div>
+    <div class="card">
+      <span class="label">CHECK A NUMBER OR MESSAGE</span>
+      <div class="field">09XX XXX XXXX: "Send your OTP to Agent Rico"</div>
+      <div class="btn btn--dark">Check</div>
+      <p class="note-warn">Not from us. It asks for your OTP and uses a personal number. Don't reply.</p>
+    </div>
+    <div class="never">
+      <b>We will never:</b>
+      <p>· ask for your OTP<br>· ask you to sell your item for cash<br>· collect payment to a personal account</p>
+    </div>
+    <div class="btn btn--ghost" style="height:48px;">Report this as a scam</div>
+  </div>
+</section>
+
+<script>
+var n = (location.hash || '#1').slice(1);
+var el = document.querySelector('.screen[data-s="' + n + '"]') || document.querySelector('.screen');
+el.classList.add('on');
+</script>
+</body>
+</html>

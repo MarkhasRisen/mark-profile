@@ -11,3 +11,4 @@ Thumbs.db
 # Local model/data files: never publish (pickles can run code when loaded)
 *.pkl
 *.joblib
+_backup-pre-reskin/
