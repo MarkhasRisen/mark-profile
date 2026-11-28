@@ -72,7 +72,7 @@ Any `MISSING:` line is a production 404.
 
 ## Section structure (in `index.html`)
 
-Hero/about [01] → "Impact at a glance" strip → Product Case Studies [02] (`#projects`: ReColor, QuadLearning, MyCCS, Optum ERP) → VeloBuild [03] (founder nonprofit org; donated projects: AGAILA, ReColor, MyCCS) → Experience [04] (Concentrix fraud ops, Optum internship; newest first) → Credentials (Education / Certifications / Training) → Leadership → Awards → Community Initiatives → Creatives (video + masonry) → Contact (availability, target roles, channels + Formspree form) → "Moments" photo strip → footer. Each major section is a top-level `<section id="...">` matched by the nav `href="#id"` anchors.
+Hero/about [01] → "Impact at a glance" strip → Product Case Studies [02] (`#projects`: ReColor, QuadLearning, MyCCS, Optum ERP) → Experience [03] (Concentrix fraud ops, Optum internship; newest first; moved up right after the case studies in Nov 2026) → VeloBuild [04] (founder nonprofit org; donated projects: AGAILA, ReColor, MyCCS) → Credentials (Education / Certifications / Training) → Leadership → Awards → Community Initiatives → Creatives (video + masonry) → Contact (availability, target roles, channels + Formspree form) → "Moments" photo strip → footer. Each major section is a top-level `<section id="...">` matched by the nav `href="#id"` anchors.
 
 ## Logo assets
 
