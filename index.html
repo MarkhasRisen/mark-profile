@@ -493,7 +493,7 @@ section:has(> .ghost-portrait){isolation:isolate;}
 @media(max-width:900px){.hw-steps{grid-template-columns:1fr;gap:10px;}.hw-step{display:grid;grid-template-columns:28px 110px 1fr;column-gap:12px;row-gap:6px;align-items:baseline;border-top:1px solid var(--border);border-left:3px solid var(--accent);}.hw-step::after{display:none;}.hw-text{grid-column:3;}.hw-proof{grid-column:3;margin-top:0;}}
 @media(max-width:560px){.hw-step{grid-template-columns:28px 1fr;}.hw-text,.hw-proof{grid-column:1/-1;}}
 /* Case index + case covers (Product Case Studies) */
-.cs-index{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 32px;}
+.cs-index{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 32px;}
 .cs-tile{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;text-decoration:none;}
 .cs-tile-media{position:relative;display:block;height:170px;overflow:hidden;background:var(--border);}
 .cs-tile-media > img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
@@ -517,7 +517,9 @@ section:has(> .ghost-portrait){isolation:isolate;}
 .cs-cover-cap{position:absolute;left:12px;bottom:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:rgba(20,20,22,.72);color:#fff;backdrop-filter:blur(4px);pointer-events:none;}
 .cs-cover--poster{background:#fbfbfb;}
 .cs-cover--poster[data-photo] img{object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);}
-@media(max-width:1000px){.cs-index{grid-template-columns:1fr 1fr;}}
+/* 5 tiles: one row on desktop, 3 + 2 on tablets, 2 + 2 + full-width concept on small screens */
+@media(max-width:1100px){.cs-index{grid-template-columns:repeat(6,1fr);}.cs-index > .cs-tile{grid-column:span 2;}.cs-index > .cs-tile:nth-child(n+4){grid-column:span 3;}}
+@media(max-width:700px){.cs-index{grid-template-columns:1fr 1fr;}.cs-index > .cs-tile,.cs-index > .cs-tile:nth-child(n+4){grid-column:auto;}.cs-index > .cs-tile:last-child{grid-column:1 / -1;}}
 @media(max-width:700px){.cs-cover{height:190px;}}
 @media(max-width:480px){.cs-index{grid-template-columns:1fr;gap:10px;}.cs-tile{display:grid;grid-template-columns:120px 1fr;}.cs-tile-media{height:auto;min-height:120px;}.cs-tile-media--phones > img{height:120px;}.cs-tile-media--phones > img:nth-child(1),.cs-tile-media--phones > img:nth-child(3){display:none;}.cs-tile-media--phones > img:nth-child(2){transform:translateY(22px);}.cs-tile-status{top:6px;left:6px;font-size:10px;padding:3px 7px;}}
 /* MyCCS design-draft screens (tile, cover, screens by persona) */
@@ -640,6 +642,8 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 .cs-tile{background:var(--white);border-radius:14px}
 .cs-tile-metric strong{display:block;font-size:28px;line-height:1.05;letter-spacing:-.03em;margin-bottom:2px}
 .cs-tile-status{border-radius:4px;background:var(--lime);color:var(--on-lime);backdrop-filter:none}
+/* Agapay is a concept, not shipped work: neutral pill instead of the lime status */
+.cs-tile-status--concept{background:var(--ink);color:var(--bg)}
 @media(max-width:1000px){.impact-tile,.impact-tile+.impact-tile{padding:18px 16px;border-left:none;border-right:1px solid var(--border)}.impact-tile:nth-child(3n){border-right:none}}
 @media(max-width:560px){.impact-tile:nth-child(3n){border-right:1px solid var(--border)}}
 </style>
@@ -844,7 +848,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       <span class="section-num" data-num="2" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);">02</span>
       <h2 style="font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;">Product Case Studies</h2>
       <div class="sec-rule" aria-hidden="true" style="height:1px;flex:1;background:var(--border);"></div>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-4);letter-spacing:.08em;">4 CASES</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-4);letter-spacing:.08em;">4 CASES · 1 CONCEPT</span>
     </div>
     <p class="cs-intro">Each case follows the same path: the problem, my role, the key decisions, how it was delivered, and the outcome.</p>
 
@@ -880,6 +884,14 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
           <span class="cs-tile-eyebrow">Coordinator intern · Optum</span>
           <span class="cs-tile-title">Optum ERP <span aria-hidden="true">→</span></span>
           <span class="cs-tile-metric"><strong>35%</strong> process-efficiency gain</span>
+        </span>
+      </a>
+      <a class="cs-tile fade-up card-lift" href="agapay.html">
+        <span class="cs-tile-media cs-tile-media--phones"><img src="assets/agapay/screen-1.png" alt="" loading="lazy"><img src="assets/agapay/screen-4.png" alt="" loading="lazy"><img src="assets/agapay/screen-6.png" alt="" loading="lazy"><span class="cs-tile-status cs-tile-status--concept">Concept</span></span>
+        <span class="cs-tile-body">
+          <span class="cs-tile-eyebrow">Sole author · Product concept</span>
+          <span class="cs-tile-title">Agapay <span aria-hidden="true">→</span></span>
+          <span class="cs-tile-metric"><strong>1 metric</strong> cure rate vs a control group</span>
         </span>
       </a>
     </nav>
