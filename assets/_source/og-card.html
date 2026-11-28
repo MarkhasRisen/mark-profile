@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card (source for og-image.jpg)</title>
+<!--
+  Source for /og-image.jpg (1200×630), the picture shown when the site link is shared.
+  Re-render from the repo root (Git Bash), then convert to JPG:
+  "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --hide-scrollbars \
+    --window-size=1200,630 --virtual-time-budget=4000 \
+    --screenshot="C:/<repo>/og-image.png" "file:///C:/<repo>/assets/_source/og-card.html"
+  Keep the wording in sync with the hero claim and the target role (Associate PM / Product Owner).
+-->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden;background:#121316}
+.card{display:grid;grid-template-columns:466px 1fr;width:1200px;height:630px}
+.photo{background:url('og-photo.jpg') center/cover;border-right:4px solid #2b45e0}
+.text{display:flex;flex-direction:column;justify-content:center;padding:0 64px 0 60px;color:#eceef2}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:500;letter-spacing:.14em;color:#8c9bff;margin-bottom:22px}
+.name{font-family:'Inter Tight',sans-serif;font-size:62px;font-weight:800;line-height:1.02;letter-spacing:-.035em;color:#fff}
+.claim{font-family:'Inter Tight',sans-serif;font-size:31px;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:#c3c6cf;margin-top:20px}
+.claim em{font-style:normal;color:#8c9bff}
+.proof{font-family:'Inter',sans-serif;font-size:20px;line-height:1.5;color:#a9adb8;margin-top:18px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:12px 20px;border-radius:6px;background:#d4f25a;color:#121316;font-family:'Inter Tight',sans-serif;font-size:21px;font-weight:700}
+.pill i{width:10px;height:10px;border-radius:50%;background:#121316}
+.url{font-family:'JetBrains Mono',monospace;font-size:16px;color:#9196a3;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="photo"></div>
+  <div class="text">
+    <div class="eyebrow">PORTFOLIO · PRODUCT</div>
+    <div class="name">Mark Risen Caparas</div>
+    <div class="claim">I turn stakeholder needs into <em>shipped products.</em></div>
+    <div class="proof">Best CS Thesis app · 100+ user school SIS · Optum ERP</div>
+    <div class="pill"><i></i>Available now · Associate PM / Product Owner</div>
+    <div class="url">markhasrisen.github.io/mark-profile</div>
+  </div>
+</div>
+</body>
+</html>

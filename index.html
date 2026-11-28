@@ -9,16 +9,16 @@
 <meta property="og:site_name" content="Mark Risen Caparas">
 <meta property="article:author" content="Mark Risen Caparas">
 <meta property="article:published_time" content="2026-06-23T09:00:00+08:00">
-<meta property="og:title" content="Mark Risen Caparas — CS Engineer & Portfolio">
+<meta property="og:title" content="Mark Risen Caparas — Associate Product Manager / Product Owner">
 <meta property="og:description" content="Product Owner and project lead, Computer Science graduate. Best CS Thesis awardee, ERP intern at Optum, fraud operations at Concentrix, CCS Student Leader of the Year.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://markhasrisen.github.io/mark-profile/">
 <meta property="og:image" content="https://markhasrisen.github.io/mark-profile/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mark Risen Caparas — CS Engineer portfolio">
+<meta property="og:image:alt" content="Mark Risen Caparas, Product Owner and project lead: portfolio preview card">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mark Risen Caparas — Portfolio">
+<meta name="twitter:title" content="Mark Risen Caparas — Associate Product Manager / Product Owner">
 <meta name="twitter:description" content="Product Owner &amp; project lead, LPU-Cavite CS graduate. Product delivery · ERP · Fraud &amp; Risk Ops · Leadership. Available now.">
 <meta name="twitter:image" content="https://markhasrisen.github.io/mark-profile/og-image.jpg">
 <link rel="icon" type="image/png" href="risen.png">
@@ -154,9 +154,6 @@ img{max-width:100%;display:block}
 #back-top{position:fixed;bottom:28px;right:28px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--on-accent);border:none;cursor:pointer;font-size:18px;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s,background .2s;z-index:90;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(43,69,224,.35)}
 #back-top.visible{opacity:1;transform:translateY(0)}
 #back-top:hover{background:var(--ink)}
-/* Typewriter */
-.tw-cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:1px;vertical-align:text-bottom;animation:blink .7s step-end infinite}
-@keyframes blink{50%{opacity:0}}
 /* Fade-up */
 .fade-up{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
 .fade-up.visible{opacity:1;transform:none}
@@ -360,7 +357,9 @@ section:has(> .ghost-portrait){isolation:isolate;}
 .ct-avail-dot{width:7px;height:7px;border-radius:50%;background:var(--sage);animation:pulse-dot 2s ease-in-out infinite;}
 .ct-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4);margin-bottom:10px;}
 .ct-roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;}
+.ct-also{font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink-3);margin:-16px 0 26px;}
 .ct-roles span{font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:600;color:var(--ink);background:var(--white);border:1px solid var(--border-m);border-radius:6px;padding:7px 12px;}
+.ct-roles .ct-role--main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
 .ct-primary{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
 .ct-email-row{display:flex;gap:8px;}
 .ct-channel{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--white);border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--accent);box-shadow:var(--shadow);transition:border-color .2s,translate .2s;}
@@ -493,7 +492,8 @@ section:has(> .ghost-portrait){isolation:isolate;}
 .hw-proof span{color:var(--ink-3);}
 .hw-proof:hover,.hw-proof:focus-visible{text-decoration:underline;}
 @media(max-width:900px){.hw-steps{grid-template-columns:1fr;gap:10px;}.hw-step{display:grid;grid-template-columns:28px 110px 1fr;column-gap:12px;row-gap:6px;align-items:baseline;border-top:1px solid var(--border);border-left:3px solid var(--accent);}.hw-step::after{display:none;}.hw-text{grid-column:3;}.hw-proof{grid-column:3;margin-top:0;}}
-@media(max-width:560px){.hw-step{grid-template-columns:28px 1fr;}.hw-text,.hw-proof{grid-column:1/-1;}}
+/* Phones: one compact row per step (number, title, proof link); descriptions and proof details hidden */
+@media(max-width:560px){.hw-steps{gap:0;border-top:1px solid var(--border);}.hw-step{display:grid;grid-template-columns:26px 1fr auto;align-items:baseline;column-gap:10px;padding:12px 2px;background:none;border:none;border-bottom:1px solid var(--border);border-radius:0;}.hw-step.card-lift:hover{box-shadow:none!important;translate:none;}.hw-text,.hw-proof span{display:none;}.hw-proof{grid-column:3;margin:0;padding:0;border:none;white-space:nowrap;}.hw-proof::after{content:" →";}}
 /* Case index + case covers (Product Case Studies) */
 .cs-index{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 32px;}
 .cs-tile{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;text-decoration:none;}
@@ -584,6 +584,49 @@ section:has(> .ghost-portrait){isolation:isolate;}
 @media(max-width:960px){.about-grid{grid-template-columns:1fr;gap:32px;}}
 @media(max-width:700px){.about-bring{grid-template-columns:1fr;}.about-lead{font-size:24px;}}
 @media(max-width:480px){.about-facts{grid-template-columns:1fr;}}
+/* Leadership & Recognition (merged section): capstone banner, roles / awards / community lists, full record toggle */
+.lr-capstone{display:grid;grid-template-columns:260px 1fr;overflow:hidden;background:linear-gradient(135deg,var(--accent-dim),transparent 60%),var(--white);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;}
+.lr-capstone [data-photo]{border-radius:0;}
+.lr-capstone .lead-capstone-photo{height:200px!important;min-height:0;width:100%;object-fit:cover;object-position:center 35%;}
+.lr-capstone-body{padding:20px 24px;align-self:center;}
+.lr-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+.lr-capstone-title{font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);}
+.lr-capstone-text{font-family:'Inter',sans-serif;font-size:14.5px;line-height:1.6;color:var(--ink-2);margin-top:6px;max-width:620px;}
+.lr-grid{display:grid;grid-template-columns:1.25fr 1fr .85fr;gap:26px;}
+.lr-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px;scroll-margin-top:80px;}
+.lr-list{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--border);}
+.lr-item{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
+.lr-item > div{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.lr-thumb{width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;border:1px solid var(--border);}
+.lr-date{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-4);}
+.lr-title{font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink);}
+.lr-item--top .lr-title{font-size:16px;font-weight:700;}
+.lr-line{font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.5;color:var(--ink-3);}
+.lr-line a{color:var(--accent);text-decoration:none;}
+.lr-line a:hover{text-decoration:underline;}
+.lr-more{margin-top:22px;}
+.lr-full-inner{padding-top:26px;}
+.lr-full-label{margin-top:30px;}
+@media(max-width:1000px){.lr-grid{grid-template-columns:1fr 1fr;}.lr-grid > .lr-col:first-child{grid-column:1 / -1;}}
+@media(max-width:640px){.lr-grid{grid-template-columns:1fr;gap:24px;}}
+@media(max-width:600px){.lr-capstone{grid-template-columns:1fr;}}
+/* Creative work band (full gallery: creatives.html) */
+.cw-band{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.cw-inner{max-width:1100px;margin:0 auto;padding:44px 32px;display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;}
+.cw-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.cw-title{font-family:'Inter Tight',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--ink);}
+.cw-sub{font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;color:var(--ink-2);margin-top:8px;max-width:520px;}
+.cw-cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;text-decoration:none;padding:11px 20px;border-radius:999px;background:var(--accent);color:var(--on-accent);}
+.cw-cta span{transition:translate .2s;}
+.cw-cta:hover span{translate:3px 0;}
+.cw-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.cw-thumbs img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--border);transition:transform .3s;}
+.cw-thumbs:hover img{transform:translateY(-3px);}
+@media(max-width:800px){.cw-inner{grid-template-columns:1fr;gap:22px;padding:40px 32px;}.cw-thumbs{max-width:420px;}}
+/* Credentials: PMI badges sit beside their text */
+.pmi-item{display:flex;gap:18px;align-items:center;text-align:left;}
+.pmi-text{display:flex;flex-direction:column;gap:6px;}
+@media(max-width:560px){.pmi-item{flex-direction:column;text-align:center;}}
 .lead-earlier{margin-top:20px;font-family:'Inter',sans-serif;font-size:13px;color:var(--ink-3);line-height:1.6;}
 .lead-earlier span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-right:8px;}
 @media(max-width:800px){.lead-feature{grid-template-columns:1fr;}.lead-stats{grid-template-columns:1fr 1fr;}}
@@ -629,7 +672,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 /* Video card responsive */
 .video-feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:24px}
 /* Responsive */
-@media(max-width:800px){.v2-hero{grid-template-columns:1fr!important;text-align:center}.v2-hero-photo{max-width:280px;margin:0 auto}.v2-stats{grid-template-columns:1fr 1fr!important}.v2-nav-links{display:none!important}#navToggle{display:flex!important}.v2-cred-grid{grid-template-columns:1fr!important}.v2-lead-grid{grid-template-columns:1fr!important}.video-feat-grid{grid-template-columns:1fr!important}.contact-grid{grid-template-columns:1fr!important}.hero-cta{justify-content:center}}
+@media(max-width:800px){.v2-hero{grid-template-columns:1fr!important;text-align:left}.v2-hero-photo{max-width:280px;margin:0 auto}.v2-stats{grid-template-columns:1fr 1fr!important}.v2-nav-links{display:none!important}#navToggle{display:flex!important}.v2-cred-grid{grid-template-columns:1fr!important}.v2-lead-grid{grid-template-columns:1fr!important}.video-feat-grid{grid-template-columns:1fr!important}.contact-grid{grid-template-columns:1fr!important}.hero-cta{justify-content:flex-start}}
 @media(max-width:540px){.v2-stats{grid-template-columns:1fr 1fr!important}.v2-proj-stats{grid-template-columns:1fr 1fr!important}.v2-cards{grid-template-columns:1fr!important}}
 /* Print */
 @media print{
@@ -659,7 +702,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 .hero-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
 .hero-cap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 6px 4px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .hero-cap span:first-child{color:var(--ink)}
-@media(max-width:800px){.hero-top,div:has(> .hero-cred){justify-content:center}.v2-hero-photo.hero-card{max-width:320px}}
+@media(max-width:800px){.hero-top,div:has(> .hero-cred){justify-content:flex-start}.v2-hero-photo.hero-card{max-width:320px}}
 .impact-inner{padding:8px 32px 8px}
 .impact-title{color:var(--accent);margin:18px 0 0}
 .impact-grid{border:none;border-radius:0;border-top:2px solid var(--ink);margin-top:10px}
@@ -674,6 +717,31 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 .cs-tile-status--concept{background:var(--ink);color:var(--bg)}
 @media(max-width:1000px){.impact-tile,.impact-tile+.impact-tile{padding:18px 16px;border-left:none;border-right:1px solid var(--border)}.impact-tile:nth-child(3n){border-right:none}}
 @media(max-width:560px){.impact-tile:nth-child(3n){border-right:1px solid var(--border)}}
+/* Phones: case cards lead with the outcome (initCaseReadMore adds .cs-head, .cs-outcome and the .cs-more button) */
+.cs-more{display:none;}
+@media(max-width:700px){
+  .proj-card:not(.cs-open) > :not(.cs-cover):not(.cs-head):not(.cs-rows):not(.cs-more),
+  .ab-card:not(.cs-open) > :not(.cs-head):not(.cs-rows):not(.cs-more):not(.ag-teaser-foot){display:none!important;}
+  .proj-card:not(.cs-open) .cs-head p,.ab-card:not(.cs-open) .ab-sub{display:none;}
+  .proj-card:not(.cs-open) > .cs-rows > div:not(.cs-outcome),.ab-card:not(.cs-open) > .cs-rows > div:not(.cs-outcome){display:none;}
+  .proj-card:not(.cs-open) > .cs-rows,.ab-card:not(.cs-open) > .cs-rows{margin-bottom:0;}
+  .ab-card:not(.cs-open) > .cs-rows > .cs-decision{margin-left:0;}
+  /* Credentials on phones: degree + certifications first; training, PMI badges and roadmap behind a toggle */
+  #credentials:not(.cred-open) .cred-extra{display:none!important;}
+  .cs-more{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;padding:11px 14px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent);border-radius:8px;cursor:pointer;}
+  .proj-card.cs-open .cs-more{background:none;}
+}
+/* Type pass (Nov 2026 review): monospace stays only on eyebrows, dates and field labels.
+   Longer or secondary text (tags, chips, buttons, captions, notes, roadmap lines) uses the body font. */
+[style*="JetBrains Mono',monospace;font-size:10px;padding:3px 9px"],
+[style*="JetBrains Mono',monospace;font-size:11px;padding:4px 12px"],
+.skill-chip,.about-chip,.ag-flow li,.ci-tags span,.ab-tag,.lead-also,.cs-tile-status,.cs-cover-cap,.gp-pending{
+  font-family:'Inter',sans-serif!important;letter-spacing:0!important;text-transform:none!important;font-size:12px!important;}
+[style*="JetBrains Mono"][style*="text-overflow:ellipsis"],
+.skill-hint,.expand-toggle,.hw-proof,.hw-proof span,.hw-label span,.mc-persona-name span,.mc-persona-journey,.mc-screens-note,.mc-note,
+.impact-src,.lead-stat-label,.ci-stat-label,.ci-role,.aw-link,.ct-mini,.ct-channel-handle,.lead-feature figcaption,.pmi-text p:last-child{
+  font-family:'Inter',sans-serif!important;letter-spacing:0!important;text-transform:none!important;font-size:12.5px!important;}
+.expand-toggle{font-weight:500;}
 </style>
 </head>
 <body>
@@ -689,12 +757,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       <a href="#about" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;" data-nav>About</a>
       <a href="#projects" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;" data-nav>Projects</a>
       <a href="#experience" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;" data-nav>Experience</a>
-      <a href="#velobuild" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--sage);text-transform:uppercase;transition:color .18s;font-weight:500;" data-nav>VeloBuild</a>
+      <a href="#velobuild" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;" data-nav>VeloBuild</a>
       <a href="#credentials" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;" data-nav>Credentials</a>
       <a href="#leadership" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;" data-nav>Leadership</a>
-      <a href="#awards" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;" data-nav>Awards</a>
-      <a href="#initiatives" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;" data-nav>Initiatives</a>
-      <a href="#creatives" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;" data-nav>Creatives</a>
+      <a href="creatives.html" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;">Creatives</a>
       <a href="#contact" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ink-3);text-transform:uppercase;transition:color .18s;" data-nav>Contact</a>
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
@@ -718,9 +784,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
   <a href="#velobuild">VeloBuild</a>
   <a href="#credentials">Credentials</a>
   <a href="#leadership">Leadership</a>
-  <a href="#awards">Awards</a>
-  <a href="#initiatives">Initiatives</a>
-  <a href="#creatives">Creatives</a>
+  <a href="creatives.html">Creatives</a>
   <a href="#contact">Contact</a>
 </div>
 
@@ -728,9 +792,8 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 <header id="about" style="max-width:1100px;margin:0 auto;padding:72px 32px 48px;">
   <div class="v2-hero" style="display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:end;">
     <div>
-      <div class="hero-top"><span class="hero-avail"><span class="hero-avail-dot" aria-hidden="true"></span>Available now · Full-time</span><span class="hero-meta">Metro Manila or remote</span></div>
+      <div class="hero-top"><span class="hero-avail"><span class="hero-avail-dot" aria-hidden="true"></span>Available now · APM / PO</span><span class="hero-meta">Metro Manila or remote</span></div>
       <h1 class="hero-h1"><span class="hero-name">Mark Risen Caparas</span><span class="hero-claim">I turn stakeholder needs into <em>shipped products.</em></span></h1>
-      <div style="font-family:'Inter',sans-serif;font-style:italic;font-size:17px;color:var(--ink-3);margin-top:14px;min-height:24px;"><span id="hero-typewriter" aria-live="polite" aria-atomic="true"></span><span class="tw-cursor" id="tw-cursor" aria-hidden="true"></span></div>
       <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
         <span class="hero-cred">CAIP</span>
         <span class="hero-cred">CLSSYB</span>
@@ -771,7 +834,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       <a class="impact-tile fade-up" href="#projects"><span class="impact-num"><span data-count="4">4</span></span><span class="impact-label">Products shipped or in delivery</span><span class="impact-src">All 4 case studies</span></a>
       <a class="impact-tile fade-up" href="#quadlearning"><span class="impact-num"><span data-count="100" data-suffix="+">100+</span></span><span class="impact-label">Active users</span><span class="impact-src">QuadLearning</span></a>
       <a class="impact-tile fade-up" href="#quadlearning"><span class="impact-num"><span data-count="35" data-suffix="%">35%</span></span><span class="impact-label">Faster record processing</span><span class="impact-src">QuadLearning</span></a>
-      <a class="impact-tile fade-up" href="#optum-erp"><span class="impact-num"><span data-count="35" data-suffix="%">35%</span></span><span class="impact-label">Process efficiency gain</span><span class="impact-src">Optum ERP</span></a>
+      <a class="impact-tile fade-up" href="#optum-erp"><span class="impact-num"><span data-count="30" data-suffix="%">30%</span></span><span class="impact-label">Less manual data entry</span><span class="impact-src">Optum ERP</span></a>
       <a class="impact-tile fade-up" href="#recolor"><span class="impact-num">3.92<small>/4</small></span><span class="impact-label">Clinical expert rating</span><span class="impact-src">ReColor</span></a>
       <a class="impact-tile fade-up" href="#quadlearning"><span class="impact-num"><span data-count="0">0</span></span><span class="impact-label">Deadline slippage</span><span class="impact-src">QuadLearning</span></a>
     </div>
@@ -1415,13 +1478,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
     <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--ink-4);text-transform:uppercase;margin-bottom:6px;">SEP — NOV 2026</div>
     <h3 style="font-family:'Inter Tight',sans-serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:4px;">Fraud Operations Representative</h3>
     <p style="font-family:'Inter',sans-serif;font-size:14px;color:var(--ink-3);margin-bottom:10px;">Concentrix · Financial Fraud Operations · Philippines</p>
-    <p style="font-family:'Inter',sans-serif;font-size:14.5px;font-style:italic;color:var(--ink-2);line-height:1.6;margin-bottom:16px;">Protecting critical financial accounts through high-volume inbound and outbound communications — identifying, assessing, and neutralizing transactional threats in real time.</p>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <div style="display:flex;gap:10px;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--ink-2);line-height:1.6;"><span style="color:var(--brand);flex-shrink:0;">—</span><span><strong style="color:var(--ink);">Inbound &amp; outbound risk mitigation:</strong> handled high-stakes calls on financial accounts, executing rapid authentication and verification to thwart unauthorized access</span></div>
-      <div style="display:flex;gap:10px;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--ink-2);line-height:1.6;"><span style="color:var(--brand);flex-shrink:0;">—</span><span><strong style="color:var(--ink);">Transactional analysis &amp; investigation:</strong> monitored and analyzed account activity and transaction patterns to detect anomalies, indicators of compromise, and emerging fraud vectors</span></div>
-      <div style="display:flex;gap:10px;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--ink-2);line-height:1.6;"><span style="color:var(--brand);flex-shrink:0;">—</span><span><strong style="color:var(--ink);">Proactive security &amp; incident response:</strong> applied rapid mitigation on compromised accounts — placing restrictions or blocks where necessary and guiding clients through secure recovery protocols</span></div>
-      <div style="display:flex;gap:10px;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--ink-2);line-height:1.6;"><span style="color:var(--brand);flex-shrink:0;">—</span><span><strong style="color:var(--ink);">Digital security education:</strong> advised customers on safe digital practices and prevention of social engineering, phishing, and online fraud</span></div>
-    </div>
+    <p style="font-family:'Inter',sans-serif;font-size:14.5px;color:var(--ink-2);line-height:1.65;">Front-line fraud operations on financial accounts for a global bank: verified callers, reviewed transactions for fraud, restricted compromised accounts and coached customers on avoiding scams.</p>
     </div>
     </div>
     </li>
@@ -1635,7 +1692,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       </div>
 
       <!-- Training -->
-      <div class="fade-up card-lift" style="padding:22px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
+      <div class="fade-up card-lift cred-extra" style="padding:22px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:14px;">TRAINING · 7 COMPLETIONS</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <div style="font-family:'Inter',sans-serif;font-size:13px;color:var(--ink-2);line-height:1.5;padding-bottom:8px;border-bottom:1px solid var(--border);">PM Foundations: Integration</div>
@@ -1653,28 +1710,32 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
     </div>
 
     <!-- PMI Badges -->
-    <div class="fade-up" style="margin-top:20px;padding:22px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
+    <div class="fade-up cred-extra" style="margin-top:20px;padding:22px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
       <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;">PROJECT MANAGEMENT INSTITUTE</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
         <!-- Predictive -->
-        <div data-skills="stakeholder" data-skill-label="PMI Kickoff — Predictive · Credentials" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;">
+        <div class="pmi-item" data-skills="stakeholder" data-skill-label="PMI Kickoff — Predictive · Credentials">
           <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="fa3da187-6e0a-4f50-8889-15f3ed54d8e2" data-share-badge-host="https://www.credly.com"></div>
+          <div class="pmi-text">
           <h4 style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--ink);">PMI Kickoff — Predictive</h4>
           <p style="font-family:'Inter',sans-serif;font-size:12px;color:var(--ink-2);line-height:1.5;">Fundamentals of Predictive Project Management — scope, schedule, cost, quality & stakeholder engagement via the PMBOK® framework.</p>
           <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sage);">✓ Verified · Credly</p>
+          </div>
         </div>
         <!-- Agile -->
-        <div data-skills="agile" data-skill-label="PMI Kickoff — Agile · Credentials" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;">
+        <div class="pmi-item" data-skills="agile" data-skill-label="PMI Kickoff — Agile · Credentials">
           <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="9ac0ba5c-dbef-49e6-940d-64356b02e30c" data-share-badge-host="https://www.credly.com"></div>
+          <div class="pmi-text">
           <h4 style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--ink);">PMI Kickoff — Agile</h4>
           <p style="font-family:'Inter',sans-serif;font-size:12px;color:var(--ink-2);line-height:1.5;">Fundamentals of Agile Project Management — iterative delivery, Scrum, Kanban & adaptive planning within the PMI framework.</p>
           <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sage);">✓ Verified · Credly</p>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- Career Roadmap -->
-    <div style="margin-top:20px;padding:24px 28px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
+    <div class="cred-extra" style="margin-top:20px;padding:24px 28px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px;">
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;">Career Roadmap</div>
         <div class="sec-rule" aria-hidden="true" style="height:1px;flex:1;background:var(--border);"></div>
@@ -1707,7 +1768,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
               <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;font-weight:500;white-space:nowrap;">Target · 2027</div>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px;">
-              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">💼 Associate Project Manager</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">💼 Associate PM / Product Owner</div>
               <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tech / AI / ERP domain</div>
               <div style="height:1px;background:var(--border);margin:4px 0;"></div>
               <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">⚡ PMI-ACP Certification</div>
@@ -1737,28 +1798,69 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
   </div>
 </section>
 
-<!-- LEADERSHIP -->
+<!-- LEADERSHIP & RECOGNITION: Leadership, Awards and Community merged (Nov 2026) to shorten the page.
+     Summary first; the detailed cards (galleries, quotes, stats) sit in #lr-full behind "Show full record".
+     #awards and #initiatives stay as anchors on the summary columns so old links still land. -->
 <section id="leadership" style="max-width:1100px;margin:0 auto;padding:64px 32px;">
   <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
     <span class="section-num" data-num="6" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);">06</span>
-    <h2 style="font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;">Leadership</h2>
+    <h2 style="font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;">Leadership &amp; Recognition</h2>
     <div class="sec-rule" aria-hidden="true" style="height:1px;flex:1;background:var(--border);"></div>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-4);letter-spacing:.08em;">11 ROLES</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-4);letter-spacing:.08em;">11 ROLES · 5 AWARDS</span>
   </div>
 
-  <!-- Capstone: Student Leader of the Year (recognises all roles below) -->
-  <article class="lead-capstone fade-up card-lift">
+  <article class="lr-capstone fade-up card-lift">
     <div data-photo data-pg="leadership-award" style="overflow:hidden;cursor:pointer;"><img class="lead-capstone-photo" src="CCS student leader/0d9962e7-b91c-4d98-8e98-8b6396798ca3.jpg" alt="Receiving Student Leader of the Year on stage at the CCS Excellence Awards 2026" loading="lazy"></div>
-    <div class="lead-capstone-body">
-      <div class="lead-capstone-eyebrow">★ The culmination · AY 2025–26</div>
-      <h3 class="lead-capstone-title">Student Leader of the Year</h3>
-      <p class="lead-capstone-sub">College of Information Technology and Computer Science · CCS Excellence Awards 2026 · June 19, 2026</p>
-      <p class="lead-capstone-text">Recognized for exemplary leadership, initiative and service to the university, through involvement in student organizations, projects and community activities, and for inspiring others and making a positive impact on campus life.</p>
-      <p class="lead-capstone-text" style="color:var(--ink-3);font-size:14px;">The roles below are the leadership this award recognized.</p>
-      <a href="#awards" class="lead-award">View award photos →</a>
+    <div class="lr-capstone-body">
+      <div class="lr-eyebrow">★ AY 2025–26 · CCS Excellence Awards · Jun 19, 2026</div>
+      <h3 class="lr-capstone-title">Student Leader of the Year</h3>
+      <p class="lr-capstone-text">Recognized for leadership, initiative and service across student organizations, projects and community activities. The roles below are what it recognized.</p>
     </div>
   </article>
 
+  <div class="lr-grid">
+    <div class="lr-col">
+      <div class="lr-label">Key roles</div>
+      <ol class="lr-list">
+        <li class="lr-item lr-item--top" data-skills="stakeholder" data-skill-label="LYCESGO PRO · Leadership">
+          <img class="lr-thumb" src="leadership/lycesgo-pubmat.jpg" alt="" loading="lazy">
+          <div><span class="lr-date">JAN — MAY 2026 · HIGHEST OFFICE</span><b class="lr-title">Public Relations Officer, LYCESGO</b><span class="lr-line">LPU-Cavite's Central Student Government, serving 5,000+ students; also CCS College Representative</span></div>
+        </li>
+        <li class="lr-item lr-item--top" data-skills="stakeholder" data-skill-label="SATA presidency · Leadership">
+          <img class="lr-thumb" src="leadership/sata-officers-recognition.jpg" alt="" loading="lazy">
+          <div><span class="lr-date">JUN 2024 — JUN 2025</span><b class="lr-title">President, SATA</b><span class="lr-line">Led a 13-member board · 10+ events a semester · 40% higher participation</span></div>
+        </li>
+        <li class="lr-item"><div><span class="lr-date">AY 2026–27 · INFORMAL</span><b class="lr-title">Capstone &amp; Thesis Mentor</b><span class="lr-line">2 junior teams; both passed their initial title defense</span></div></li>
+        <li class="lr-item"><div><span class="lr-date">JUL 2025 — JUN 2026</span><b class="lr-title">Special Advisor, College of IT &amp; Computer Science</b></div></li>
+        <li class="lr-item"><div><span class="lr-date">SEP 2025 — JAN 2026</span><b class="lr-title">Head of Technical Assistance, LIBRO</b></div></li>
+      </ol>
+    </div>
+    <div class="lr-col">
+      <div class="lr-label" id="awards">Awards · 5</div>
+      <ol class="lr-list lr-list--plain">
+        <li class="lr-item"><div><span class="lr-date">MAY 4, 2026</span><b class="lr-title">Best CS Thesis</b><span class="lr-line"><a href="#recolor">ReColor</a></span></div></li>
+        <li class="lr-item"><div><span class="lr-date">MAY 14, 2026</span><b class="lr-title">Best Research, Social Sciences &amp; Humanities (Champion)</b><span class="lr-line"><a href="#recolor">ReColor</a> · University Research Colloquium 2026</span></div></li>
+        <li class="lr-item"><div><span class="lr-date">JUN 11, 2026</span><b class="lr-title">Paragon Student Leader — PRO</b><span class="lr-line">LYCESGO</span></div></li>
+        <li class="lr-item"><div><span class="lr-date">JUN 19, 2026</span><b class="lr-title">CCS Achiever of the Year</b><span class="lr-line"><a href="#recolor">ReColor</a> · CCS Excellence Awards</span></div></li>
+        <li class="lr-item"><div><span class="lr-date">JUN 19, 2026</span><b class="lr-title">Student Leader of the Year</b><span class="lr-line">CCS Excellence Awards</span></div></li>
+      </ol>
+    </div>
+    <div class="lr-col">
+      <div class="lr-label" id="initiatives">Community</div>
+      <ol class="lr-list lr-list--plain">
+        <li class="lr-item"><div><span class="lr-date">AUG 2024</span><b class="lr-title">Typhoon Carina relief</b><span class="lr-line">SATA joined LPU-Cavite Community Outreach's relief operation</span></div></li>
+        <li class="lr-item"><div><span class="lr-date">OCT 2024</span><b class="lr-title">Tech Forward</b><span class="lr-line">Organized as SATA President: 150+ students, 3 workshop tracks</span></div></li>
+        <li class="lr-item"><div><span class="lr-date">JUL 2026</span><b class="lr-title">Founded VeloBuild</b><span class="lr-line"><a href="#velobuild">See VeloBuild</a></span></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <button class="expand-toggle lr-more" data-target="lr-full" aria-expanded="false">
+    Show full record · photos, quotes &amp; details
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="expand-body collapsed" id="lr-full">
+    <div class="lr-full-inner">
   <!-- Featured: LYCESGO (highest office) -->
   <article class="lead-feature fade-up card-lift" data-skills="stakeholder" data-skill-label="LYCESGO PRO · Leadership" style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:10px;box-shadow:var(--shadow);margin-bottom:20px;">
     <div class="lead-gallery">
@@ -1834,19 +1936,8 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 
   <!-- Earlier -->
   <p class="lead-earlier"><span>Earlier</span> Business Manager, Saint Augustine School Student Government (2019–20) · Marketing Assistant, Jewel's Sari-sari Store (2014–24)</p>
-</section>
 
-<!-- AWARDS -->
-<section id="awards" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;">
-  <img src="CCS student leader/0586e5d2-345c-4663-9dbf-f1d9743374ec.jpg" alt="" class="ghost-portrait ghost-right" aria-hidden="true">
-  <div style="max-width:1100px;margin:0 auto;padding:64px 32px;">
-    <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
-      <span class="section-num" data-num="7" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);">07</span>
-      <h2 style="font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;">Awards</h2>
-      <div class="sec-rule" aria-hidden="true" style="height:1px;flex:1;background:var(--border);"></div>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-4);letter-spacing:.08em;">5 AWARDS · 2026</span>
-    </div>
-
+    <div class="aw-group-label lr-full-label">Awards in detail</div>
     <!-- Research & academic: ReColor -->
     <div class="aw-group-label">Research &amp; Academic</div>
     <article class="aw-feature fade-up card-lift">
@@ -1903,7 +1994,6 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
           <div class="aw-date">JUN 19, 2026 · CCS EXCELLENCE AWARDS · 3 PHOTOS</div>
           <h4 class="aw-card-title">Student Leader of the Year</h4>
           <p class="aw-card-text">Recognized for leadership, initiative and service across student organizations, projects and community activities in AY 2025–26.</p>
-          <a href="#leadership" class="aw-btn">See Leadership →</a>
         </div>
       </article>
       <article class="aw-card fade-up card-lift">
@@ -1912,31 +2002,11 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
           <div class="aw-date">JUN 11, 2026 · LYCESGO</div>
           <h4 class="aw-card-title">Paragon Student Leader — PRO</h4>
           <p class="aw-card-text">Recognized for service as Public Relations Officer of LYCESGO, LPU-Cavite's Central Student Government.</p>
-          <a href="#leadership" class="aw-btn">See the LYCESGO role →</a>
         </div>
       </article>
     </div>
-  </div>
-</section>
 
-<!-- INITIATIVES -->
-<section id="initiatives" style="max-width:1100px;margin:0 auto;padding:64px 32px;">
-  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
-    <span class="section-num" data-num="8" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);">08</span>
-    <h2 style="font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;">Community Initiatives</h2>
-    <div class="sec-rule" aria-hidden="true" style="height:1px;flex:1;background:var(--border);"></div>
-  </div>
-
-  <!-- Arc: outreach -> nonprofit -->
-  <div class="ci-arc fade-up">
-    <div class="ci-arc-title">From campus outreach to a nonprofit</div>
-    <ol class="ci-arc-steps">
-      <li><span class="ci-arc-dot" aria-hidden="true"></span><span class="ci-arc-date">AUG 2024</span><span class="ci-arc-name">Typhoon Carina relief</span><span class="ci-arc-note">SATA volunteers</span></li>
-      <li><span class="ci-arc-dot" aria-hidden="true"></span><span class="ci-arc-date">OCT 2024</span><span class="ci-arc-name">Tech Forward</span><span class="ci-arc-note">Organized · 150+ students</span></li>
-      <li class="is-now"><span class="ci-arc-dot" aria-hidden="true"></span><span class="ci-arc-date">JUL 2026</span><span class="ci-arc-name">Founded VeloBuild</span><a class="ci-arc-link" href="#velobuild">See VeloBuild →</a></li>
-    </ol>
-  </div>
-
+    <div class="aw-group-label">Community</div>
   <div class="ci-pair fade-up-grid">
     <!-- Tech Forward -->
     <article class="ci-card fade-up card-lift">
@@ -1974,82 +2044,24 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       </div>
     </article>
   </div>
+    </div>
+  </div>
 </section>
 
-<!-- CREATIVES -->
-<section id="creatives" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;">
-  <div class="creatives-rail" style="left:0;" aria-hidden="true">
-    <img src="creatives/0738ec6f-f4d0-49c9-8f7e-80e8dd0c85ec.jpg" loading="lazy" alt="">
-    <img src="creatives/1808fdce-f76d-4682-a5d6-f70c83b7c536.jpg" loading="lazy" alt="">
-    <img src="creatives/2ed2348f-085d-4f5f-875c-0a7758fdb198.jpg" loading="lazy" alt="">
-  </div>
-  <div class="creatives-rail" style="right:0;" aria-hidden="true">
-    <img src="creatives/35143b16-efb1-4da6-9113-273960705f2c.jpg" loading="lazy" alt="">
-    <img src="creatives/3bf43eaf-11e8-4f86-a95c-423dcf4615a8.jpg" loading="lazy" alt="">
-    <img src="creatives/40be06ec-e023-461e-a625-54ab1dd89541.jpg" loading="lazy" alt="">
-  </div>
-  <div style="max-width:1100px;margin:0 auto;padding:64px 32px;position:relative;z-index:1;">
-    <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
-      <span class="section-num" data-num="9" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);">09</span>
-      <h2 style="font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;">Creatives</h2>
-      <div class="sec-rule" aria-hidden="true" style="height:1px;flex:1;background:var(--border);"></div>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-4);">25 PIECES · 2023–2026</span>
+<!-- CREATIVE WORK: the full gallery (video, 25 pieces, filters) lives on creatives.html -->
+<section id="creatives" class="cw-band">
+  <div class="cw-inner">
+    <div class="cw-text">
+      <div class="cw-eyebrow">Creative work · 25 pieces · 2023–2026</div>
+      <h2 class="cw-title">Design for student orgs and my own products</h2>
+      <p class="cw-sub">Publicity materials as SATA Creatives Head and LYCESGO PRO, plus brand and cover design for my own projects.</p>
+      <a class="cw-cta" href="creatives.html">See creative work <span aria-hidden="true">→</span></a>
     </div>
-    <p style="font-family:'Inter',sans-serif;font-size:15px;color:var(--ink-2);line-height:1.7;margin-bottom:24px;max-width:700px;">Publicity materials produced as Creatives Head at SATA (8-designer committee, 15+ events) and as PRO of the LPU-Cavite Central Student Government (LYCESGO), managing institutional communications for 5,000+ students, plus brand and cover design for my own projects.</p>
-
-    <!-- Featured Video -->
-    <div class="video-feat-grid">
-      <a href="https://www.youtube.com/watch?v=A3VfH3b0Xbo" target="_blank" rel="noopener noreferrer" style="position:relative;display:block;overflow:hidden;background:#e8e2db;">
-        <img src="https://img.youtube.com/vi/A3VfH3b0Xbo/hqdefault.jpg" alt="Galaxy Campus Ambassador" style="width:100%;height:100%;min-height:180px;object-fit:cover;display:block;filter:brightness(.88);transition:filter .3s,transform .3s;" onmouseover="this.style.filter='brightness(1)';this.style.transform='scale(1.03)'" onmouseout="this.style.filter='brightness(.88)';this.style.transform='scale(1)'">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
-          <div style="width:56px;height:56px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(43,69,224,.4);">
-            <svg viewBox="0 0 24 24" fill="#fff" width="22" height="22"><path d="M8 5v14l11-7z"></path></svg>
-          </div>
-        </div>
-      </a>
-      <div style="padding:24px;background:var(--bg);">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:10px;">VIDEO ENTRY · 2025</div>
-        <h4 style="font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.3;">Galaxy Student Campus Ambassador Program — Batch 2</h4>
-        <p style="font-family:'Inter',sans-serif;font-size:14px;color:var(--ink-2);line-height:1.7;">Personal video entry for Samsung's Galaxy Student Campus Ambassador Program — communication skills, digital presence, and personal branding.</p>
-      </div>
-    </div>
-
-    <!-- Gallery (filterable) -->
-    <div class="cr-filters" role="group" aria-label="Filter creatives by type">
-      <button type="button" class="cr-chip" data-filter="all" aria-pressed="true">All <span>25</span></button>
-      <button type="button" class="cr-chip" data-filter="events" aria-pressed="false">Events &amp; competitions <span>9</span></button>
-      <button type="button" class="cr-chip" data-filter="org" aria-pressed="false">Org posts <span>9</span></button>
-      <button type="button" class="cr-chip" data-filter="greet" aria-pressed="false">Greetings &amp; observances <span>5</span></button>
-      <button type="button" class="cr-chip" data-filter="design" aria-pressed="false">Design &amp; branding <span>2</span></button>
-    </div>
-    <p class="cr-status" id="cr-status" aria-live="polite">Showing all 25 pieces</p>
-    <div class="gal-wrap" id="cr-gallery">
-      <div data-gal data-cat="events"><img src="creatives/a25f7acb-a8f9-4c01-a8ac-6c0eaf9f3897.jpg" loading="lazy" alt="Game Dev workshop · SATA · Apr 2025"><span class="cr-cap" aria-hidden="true">Game Dev workshop · SATA · Apr 2025</span></div>
-      <div data-gal data-cat="org"><img src="creatives/0738ec6f-f4d0-49c9-8f7e-80e8dd0c85ec.jpg" loading="lazy" alt="The Officers A.Y. 2024–2025 · SATA"><span class="cr-cap" aria-hidden="true">The Officers A.Y. 2024–2025 · SATA</span></div>
-      <div data-gal data-cat="events"><img src="creatives/dabd5050-6c10-441c-a422-b5d4bdceeb71.jpg" loading="lazy" alt="LPU-C Games: Charge Up 2026 · LYCESGO · 2026"><span class="cr-cap" aria-hidden="true">LPU-C Games: Charge Up 2026 · LYCESGO · 2026</span></div>
-      <div data-gal data-cat="design"><img src="creatives/a5d26153-702e-48a8-8e0e-dd362ac09cd9.jpg" loading="lazy" alt="ReColor logo · brand identity"><span class="cr-cap" aria-hidden="true">ReColor logo · brand identity</span></div>
-      <div data-gal data-cat="events"><img src="creatives/8931cd24-c43e-4c4f-8aa7-25131b3cef52.jpg" loading="lazy" alt="The Future Unleashed: AI &amp; IoT seminar · SATA · May 2023"><span class="cr-cap" aria-hidden="true">The Future Unleashed: AI &amp; IoT seminar · SATA · May 2023</span></div>
-      <div data-gal data-cat="greet"><img src="creatives/1808fdce-f76d-4682-a5d6-f70c83b7c536.jpg" loading="lazy" alt="International Women&#x27;s Day · SATA · Mar 2025"><span class="cr-cap" aria-hidden="true">International Women&#x27;s Day · SATA · Mar 2025</span></div>
-      <div data-gal data-cat="org"><img src="creatives/482247593_1184211600161780_7190780995151870358_n.jpg" loading="lazy" alt="Induction of Student Leaders · SATA · Sep 2024"><span class="cr-cap" aria-hidden="true">Induction of Student Leaders · SATA · Sep 2024</span></div>
-      <div data-gal data-cat="events"><img src="creatives/7433b9dd-533f-4a87-8c31-595116d990d5.jpg" loading="lazy" alt="COECSA Quest e-sports tournament · SATA"><span class="cr-cap" aria-hidden="true">COECSA Quest e-sports tournament · SATA</span></div>
-      <div data-gal data-cat="design"><img src="creatives/e166a42e-aafe-417a-9351-859fe440482f.jpg" loading="lazy" alt="Sentinels: CS Elective 4 data science project cover · Dec 2025"><span class="cr-cap" aria-hidden="true">Sentinels: CS Elective 4 data science project cover · Dec 2025</span></div>
-      <div data-gal data-cat="events"><img src="creatives/2ed2348f-085d-4f5f-875c-0a7758fdb198.jpg" loading="lazy" alt="Valentine&#x27;s Avenue · LYCESGO · Feb 2026"><span class="cr-cap" aria-hidden="true">Valentine&#x27;s Avenue · LYCESGO · Feb 2026</span></div>
-      <div data-gal data-cat="org"><img src="creatives/aec5005a-3c1b-41f3-bf9c-a386e45b22dd.jpg" loading="lazy" alt="Membership Drive 2K23 · SATA · 2023"><span class="cr-cap" aria-hidden="true">Membership Drive 2K23 · SATA · 2023</span></div>
-      <div data-gal data-cat="greet"><img src="creatives/35143b16-efb1-4da6-9113-273960705f2c.jpg" loading="lazy" alt="Merry Christmas from the SATA Fam · SATA"><span class="cr-cap" aria-hidden="true">Merry Christmas from the SATA Fam · SATA</span></div>
-      <div data-gal data-cat="events"><img src="creatives/768ebd4b-3aa4-4b96-95d5-fdb79fc0871b.jpg" loading="lazy" alt="Digital Poster Making Contest · SATA · May 2023"><span class="cr-cap" aria-hidden="true">Digital Poster Making Contest · SATA · May 2023</span></div>
-      <div data-gal data-cat="org"><img src="creatives/5d7ee738-5786-4f1e-844f-4ce49ecbcc65.jpg" loading="lazy" alt="Python Cheat Sheet · SATA"><span class="cr-cap" aria-hidden="true">Python Cheat Sheet · SATA</span></div>
-      <div data-gal data-cat="org"><img src="creatives/423e85e5-c50a-4504-b189-9acc16f6b957.jpg" loading="lazy" alt="2nd Semester Starts Now · SATA · Feb 2024"><span class="cr-cap" aria-hidden="true">2nd Semester Starts Now · SATA · Feb 2024</span></div>
-      <div data-gal data-cat="events"><img src="creatives/b70eea5c-4dde-492b-9d24-be873692a275.jpg" loading="lazy" alt="Programming Quiz Bee winners · SATA"><span class="cr-cap" aria-hidden="true">Programming Quiz Bee winners · SATA</span></div>
-      <div data-gal data-cat="greet"><img src="creatives/e7e78da0-2dfb-419e-8ffa-84f6ff573945 (1).jpg" loading="lazy" alt="All Saints&#x27; Day · SATA"><span class="cr-cap" aria-hidden="true">All Saints&#x27; Day · SATA</span></div>
-      <div data-gal data-cat="events"><img src="creatives/3bf43eaf-11e8-4f86-a95c-423dcf4615a8.jpg" loading="lazy" alt="COECSA Day 2023–2024 · SATA"><span class="cr-cap" aria-hidden="true">COECSA Day 2023–2024 · SATA</span></div>
-      <div data-gal data-cat="org"><img src="creatives/88003c1f-1bfe-4001-8ab2-6df522ec7d50.jpg" loading="lazy" alt="Revamping Soon teaser · SATA · Aug 2024"><span class="cr-cap" aria-hidden="true">Revamping Soon teaser · SATA · Aug 2024</span></div>
-      <div data-gal data-cat="org"><img src="creatives/9ca05293-1faa-401d-af27-c043f9a3468c.jpg" loading="lazy" alt="Greetings from the SATA Officers A.Y. 2023–2024 · SATA"><span class="cr-cap" aria-hidden="true">Greetings from the SATA Officers A.Y. 2023–2024 · SATA</span></div>
-      <div data-gal data-cat="greet"><img src="creatives/d5c0de7b-7884-4412-8162-31778093ad0a.jpg" loading="lazy" alt="All Souls&#x27; Day · SATA"><span class="cr-cap" aria-hidden="true">All Souls&#x27; Day · SATA</span></div>
-      <div data-gal data-cat="org"><img src="creatives/40be06ec-e023-461e-a625-54ab1dd89541.jpg" loading="lazy" alt="SATA identity graphic · SATA"><span class="cr-cap" aria-hidden="true">SATA identity graphic · SATA</span></div>
-      <div data-gal data-cat="org"><img src="creatives/b80b553e-de0e-47d7-9b1d-1e6f6dc85afa.jpg" loading="lazy" alt="Congratulations, SATA Officers 2022–2023 · SATA"><span class="cr-cap" aria-hidden="true">Congratulations, SATA Officers 2022–2023 · SATA</span></div>
-      <div data-gal data-cat="greet"><img src="creatives/694afb60-4bfc-4ce4-b1fd-e67a283b2f0a.jpg" loading="lazy" alt="Happy Birthday to our org adviser · SATA"><span class="cr-cap" aria-hidden="true">Happy Birthday to our org adviser · SATA</span></div>
-      <div data-gal data-cat="events"><img src="creatives/afaa89ad-297e-44fd-9b06-abfc90010522.jpg" loading="lazy" alt="SATA members at a college event · SATA"><span class="cr-cap" aria-hidden="true">SATA members at a college event · SATA</span></div>
-    </div>
+    <a class="cw-thumbs" href="creatives.html" tabindex="-1" aria-hidden="true">
+      <img src="creatives/0738ec6f-f4d0-49c9-8f7e-80e8dd0c85ec.jpg" alt="" loading="lazy">
+      <img src="creatives/dabd5050-6c10-441c-a422-b5d4bdceeb71.jpg" alt="" loading="lazy">
+      <img src="creatives/a5d26153-702e-48a8-8e0e-dd362ac09cd9.jpg" alt="" loading="lazy">
+    </a>
   </div>
 </section>
 
@@ -2062,12 +2074,11 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       <h2 style="font-family:'Inter Tight',sans-serif;font-size:clamp(36px,5vw,60px);font-weight:700;color:var(--ink);letter-spacing:-.035em;line-height:1;margin-bottom:20px;">Let's build<br><em style="font-style:normal;color:var(--accent);">something great.</em></h2>
       <span class="ct-avail"><span class="ct-avail-dot" aria-hidden="true"></span>Available now · Metro Manila or remote</span>
 
-      <div class="ct-label">Looking for full-time roles in</div>
+      <div class="ct-label">Looking for a full-time role as</div>
       <div class="ct-roles">
-        <span>Project Coordinator</span>
-        <span>Product / Project Manager</span>
-        <span>Fraud &amp; Risk Operations</span>
+        <span class="ct-role--main">Associate Product Manager / Product Owner</span>
       </div>
+      <p class="ct-also">Also open to: Project Coordinator · Fraud &amp; Risk Operations</p>
 
       <div class="ct-primary">
         <div class="ct-email-row">
@@ -2165,9 +2176,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       <nav class="foot-col" aria-label="Footer: more sections">
         <div class="foot-label">More</div>
         <a href="#leadership">Leadership</a>
-        <a href="#awards">Awards</a>
-        <a href="#initiatives">Initiatives</a>
-        <a href="#creatives">Creatives</a>
+        <a href="creatives.html">Creatives</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="foot-col foot-connect">
@@ -2245,7 +2254,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initProgressBar();
   initBackTop();
-  initTypewriter();
   initSlideshow();
   initAnimations();
   initCounters();
@@ -2254,6 +2262,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initSectionNums();
   initSkills();
+  initCaseReadMore();
+  initCredMore();
   initSectionRules();
   initCreativesFilter();
   initFooterUpdated();
@@ -2293,6 +2303,54 @@ function initSectionRules() {
 }
 
 // Clickable skills: chip[data-skill] -> every [data-skills~=key] on the page
+// Phones (<=700px): each case card (and the Agapay / Sentinel cards) shows its cover, title and outcome row first
+// (Outcome, Validation or Finding); "Read more" reveals the rest.
+// Desktop is unaffected: the hiding rules only exist inside the max-width:700px media query.
+function initCaseReadMore() {
+  const KEEP = ['Outcome', 'Validation', 'Finding'];
+  document.querySelectorAll('.proj-card, .ab-card').forEach((card, n) => {
+    const head = Array.from(card.children).find(el => el.tagName === 'DIV' && !el.classList.contains('cs-cover'));
+    if (head) head.classList.add('cs-head');
+    card.querySelectorAll(':scope > .cs-rows > div').forEach(row => {
+      const dt = row.querySelector('dt');
+      if (dt && KEEP.includes(dt.textContent.trim())) row.classList.add('cs-outcome');
+    });
+    const label = card.classList.contains('ab-card') ? 'Read more' : 'Read more: problem, role, decisions, delivery';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cs-more';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      const open = card.classList.toggle('cs-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Show less' : label;
+      if (!open) card.scrollIntoView({ block: 'start', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+    });
+    card.appendChild(btn);
+  });
+}
+
+// Phones: Credentials shows the degree and certifications; this button reveals training, PMI badges and the roadmap.
+function initCredMore() {
+  const sec = document.getElementById('credentials');
+  const extras = sec ? sec.querySelectorAll('.cred-extra') : [];
+  if (!extras.length) return;
+  const label = 'Show training, PMI badges & career roadmap';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'cs-more';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.textContent = label;
+  btn.addEventListener('click', () => {
+    const open = sec.classList.toggle('cred-open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Show less' : label;
+    if (!open) sec.scrollIntoView({ block: 'start', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+  });
+  extras[extras.length - 1].after(btn);
+}
+
 function initSkills() {
   const chips = document.querySelectorAll('.skill-chip[data-skill]');
   const panel = document.getElementById('skill-results');
@@ -2625,34 +2683,6 @@ function initSlideshow() {
   }
   dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
   if (!REDUCED_MOTION) setInterval(() => goTo((cur + 1) % imgs.length), 4000);
-}
-
-function initTypewriter() {
-  const el = document.getElementById('hero-typewriter');
-  if (!el) return;
-  const roles = [
-    'Product Owner · Project Lead',
-    'Agile Delivery · Stakeholder Alignment',
-    'Shipped: Google Play app · SIS · ERP',
-    'Fraud & Risk Operations',
-    'Student Leader · Creative Director'
-  ];
-  if (REDUCED_MOTION) { el.textContent = roles[0]; return; }
-  let ri = 0, ci = 0, deleting = false, paused = false;
-
-  function tick() {
-    const role = roles[ri];
-    if (paused) { paused = false; setTimeout(tick, 1600); return; }
-    if (!deleting) {
-      el.textContent = role.slice(0, ++ci);
-      if (ci === role.length) { deleting = true; paused = true; }
-    } else {
-      el.textContent = role.slice(0, --ci);
-      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; paused = true; }
-    }
-    setTimeout(tick, deleting ? 38 : 72);
-  }
-  setTimeout(tick, 800);
 }
 
 function initAnimations() {
