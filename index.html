@@ -21,11 +21,13 @@
 <meta name="twitter:title" content="Mark Risen Caparas — Associate Product Manager / Product Owner">
 <meta name="twitter:description" content="Product Owner &amp; project lead, LPU-Cavite CS graduate. Product delivery · ERP · Fraud &amp; Risk Ops · Leadership. Available now.">
 <meta name="twitter:image" content="https://markhasrisen.github.io/mark-profile/og-image.jpg">
-<link rel="icon" type="image/png" href="risen.png">
-<link rel="apple-touch-icon" href="risen.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="risen.png">
-<link rel="preload" as="image" href="CCS student leader/0586e5d2-345c-4663-9dbf-f1d9743374ec.jpg">
+<link rel="icon" type="image/png" href="risen-icon.png">
+<link rel="apple-touch-icon" href="risen-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" as="image" href="mark-formal.webp" fetchpriority="high">
 <!-- Umami Analytics -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c430ed29-4638-4371-a7b8-5b01b3f6dc9c"></script>
 <!-- Apply theme before first paint (saved choice, else OS preference) so dark-mode visitors don't see a light flash -->
@@ -602,8 +604,8 @@ section:has(> .ghost-portrait){isolation:isolate;}
 .lr-title{font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink);}
 .lr-item--top .lr-title{font-size:16px;font-weight:700;}
 .lr-line{font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.5;color:var(--ink-3);}
-.lr-line a{color:var(--accent);text-decoration:none;}
-.lr-line a:hover{text-decoration:underline;}
+.lr-line a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
+.lr-line a:hover{text-decoration-thickness:2px;}
 .lr-more{margin-top:22px;}
 .lr-full-inner{padding-top:26px;}
 .lr-full-label{margin-top:30px;}
@@ -742,6 +744,9 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 .impact-src,.lead-stat-label,.ci-stat-label,.ci-role,.aw-link,.ct-mini,.ct-channel-handle,.lead-feature figcaption,.pmi-text p:last-child{
   font-family:'Inter',sans-serif!important;letter-spacing:0!important;text-transform:none!important;font-size:12.5px!important;}
 .expand-toggle{font-weight:500;}
+/* Slideshow dots: 24px tap target, 6px visible dot */
+.slide-dot{display:inline-flex;align-items:center;justify-content:center;}
+.slide-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;}
 </style>
 </head>
 <body>
@@ -800,25 +805,25 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       </div>
       <p style="font-family:'Inter',sans-serif;font-size:18px;color:var(--ink-2);line-height:1.7;margin-top:22px;max-width:500px;"><strong style="color:var(--ink);font-weight:600;">Product Owner and project lead</strong> with a Computer Science degree. So far: a Google Play app that won Best CS Thesis, a student information system used by 100+ people, and ERP automation at Optum, backed by banking fraud operations experience.</p>
       <div class="hero-cta" style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
-        <a href="Mark_Risen_Caparas_Resume_v6_PlainATS.pdf" download style="display:inline-flex;align-items:center;gap:8px;font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;padding:14px 24px;background:var(--btn-dl-bg);color:var(--btn-dl-color);border-radius:999px;text-decoration:none;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <a href="#projects" style="display:inline-flex;align-items:center;font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;padding:14px 24px;background:var(--btn-dl-bg);color:var(--btn-dl-color);border:1px solid var(--btn-dl-bg);border-radius:999px;text-decoration:none;">View case studies →</a>
+        <a href="Mark_Risen_Caparas_Resume_v6_PlainATS.pdf" download style="display:inline-flex;align-items:center;gap:8px;font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;padding:14px 24px;background:transparent;color:var(--ink);border:1px solid var(--border-m);border-radius:999px;text-decoration:none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           Download CV
         </a>
-        <a href="#projects" style="display:inline-flex;align-items:center;font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;padding:14px 24px;background:transparent;color:var(--ink);border:1px solid var(--border-m);border-radius:999px;text-decoration:none;">View case studies →</a>
         <a href="#contact" class="hero-link" style="display:inline-flex;align-items:center;font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:600;padding:12px 8px;color:var(--ink-2);text-decoration:none;">Get in touch</a>
       </div>
     </div>
     <div class="v2-hero-photo hero-card">
       <div style="position:relative;border-radius:10px;overflow:hidden;">
       <div id="hero-slideshow" style="position:relative;width:100%;aspect-ratio:3/4;">
-        <img src="mark-formal.jpg" alt="Mark Risen Caparas" class="slide-img active" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:1;transition:opacity 1s ease;">
-        <img src="risen.png" alt="Mark Risen Caparas" class="slide-img" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;">
+        <img src="mark-formal.webp" alt="Mark Risen Caparas" class="slide-img active" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:1;transition:opacity 1s ease;">
+        <img src="risen.webp" alt="Mark Risen Caparas" class="slide-img" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;">
         <img src="CCS student leader/0586e5d2-345c-4663-9dbf-f1d9743374ec.jpg" alt="Mark Risen Caparas" class="slide-img" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;">
       </div>
-      <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2;" aria-label="Photo slideshow controls" role="group">
-        <button class="slide-dot active" aria-label="Show photo 1" aria-pressed="true" style="width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;cursor:pointer;transition:opacity .3s;border:none;padding:0;"></button>
-        <button class="slide-dot" aria-label="Show photo 2" aria-pressed="false" style="width:6px;height:6px;border-radius:50%;background:#fff;opacity:.4;cursor:pointer;transition:opacity .3s;border:none;padding:0;"></button>
-        <button class="slide-dot" aria-label="Show photo 3" aria-pressed="false" style="width:6px;height:6px;border-radius:50%;background:#fff;opacity:.4;cursor:pointer;transition:opacity .3s;border:none;padding:0;"></button>
+      <div style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);display:flex;gap:0;z-index:2;" aria-label="Photo slideshow controls" role="group">
+        <button class="slide-dot active" aria-label="Show photo 1" aria-pressed="true" style="width:24px;height:24px;border-radius:50%;background:transparent;opacity:.9;cursor:pointer;transition:opacity .3s;border:none;padding:0;"></button>
+        <button class="slide-dot" aria-label="Show photo 2" aria-pressed="false" style="width:24px;height:24px;border-radius:50%;background:transparent;opacity:.4;cursor:pointer;transition:opacity .3s;border:none;padding:0;"></button>
+        <button class="slide-dot" aria-label="Show photo 3" aria-pressed="false" style="width:24px;height:24px;border-radius:50%;background:transparent;opacity:.4;cursor:pointer;transition:opacity .3s;border:none;padding:0;"></button>
       </div>
       </div>
       <div class="hero-cap"><span>BS Computer Science '26</span><span>LPU-Cavite</span></div>
@@ -947,7 +952,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 
 <!-- PROJECTS -->
 <section id="projects" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;">
-  <img src="RECOLOR - FINAL POSTER.jpg" alt="" class="ghost-portrait ghost-right" aria-hidden="true">
+  <img src="ReColor/poster-ghost.webp" alt="" class="ghost-portrait ghost-right" aria-hidden="true" loading="lazy">
   <div style="max-width:1100px;margin:0 auto;padding:64px 32px;">
     <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:32px;">
       <span class="section-num" data-num="2" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);">02</span>
@@ -1042,8 +1047,8 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 
       <!-- ReColor -->
       <div id="recolor" class="proj-card fade-up card-lift" data-skills="react-native computer-vision image-processing python firebase" data-skill-label="ReColor — thesis app · Projects" style="padding:28px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
-        <div class="cs-cover cs-cover--poster" data-photo data-pg="recolor-poster" data-full="RECOLOR - FINAL POSTER.jpg">
-          <img src="ReColor/poster-cover.jpg" alt="ReColor research poster (opens the full poster)">
+        <div class="cs-cover cs-cover--poster" data-photo data-pg="recolor-poster" data-full="RECOLOR - FINAL POSTER.webp">
+          <img src="ReColor/poster-cover.jpg" alt="ReColor research poster (opens the full poster)" loading="lazy">
           <span class="cs-cover-cap">Research poster · tap to view</span>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
@@ -1140,7 +1145,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
             <p style="font-family:'Inter',sans-serif;font-size:15px;color:var(--ink-2);line-height:1.7;margin-top:8px;max-width:600px;">End-to-end delivery of a Student Information System for Tropical Village National High School (TVNHS), adopted by 100+ students and staff. Hybrid Agile-Waterfall methodology, 20+ stakeholders, zero deadline slippage against school accreditation requirements.</p>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-            <img src="Quadlearning/images.jpg" alt="TVNHS Logo" style="width:48px;height:48px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid var(--border);padding:4px;">
+            <img src="Quadlearning/images.jpg" alt="TVNHS Logo" style="width:48px;height:48px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid var(--border);padding:4px;" loading="lazy">
             <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--sage);text-align:right;padding:6px 12px;border:1px solid var(--sage);border-radius:4px;">PRODUCTION<br>100+ USERS</div>
           </div>
         </div>
@@ -1157,12 +1162,12 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
         </button>
         <!-- Documentation -->
         <div class="expand-body collapsed" id="ql-expand" style="max-height:3000px;">
-          <div data-photo data-pg="ql" style="margin-top:14px;border:1px solid var(--border);height:320px;">
-            <img src="Quadlearning/00_full_walkthrough.webp" alt="QuadLearning full walkthrough" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;">
+          <div data-photo data-pg="ql" data-full="Quadlearning/00_full_walkthrough.webp" style="margin-top:14px;border:1px solid var(--border);height:320px;">
+            <img data-src="Quadlearning/00_full_walkthrough.webp" alt="QuadLearning full walkthrough" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;">
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
             <div data-photo data-pg="ql"><img src="Quadlearning/3b4fd0c5-0b40-4b38-aa1b-d08580f9f9cb.jpg" alt="QuadLearning team working with TVNHS staff" loading="lazy"></div>
-            <div data-photo data-pg="ql"><img src="Quadlearning/500386441_1145573097258820_2631656731928369053_n.png" alt="QuadLearning documentation 3" loading="lazy"></div>
+            <div data-photo data-pg="ql"><img src="Quadlearning/500386441_1145573097258820_2631656731928369053_n.webp" alt="QuadLearning documentation 3" loading="lazy"></div>
           </div>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px;">
@@ -1360,7 +1365,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
         </div>
         <div class="expand-body collapsed" id="optum-photos" style="max-height:560px;">
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;">
-            <div data-photo data-pg="optum"><img src="optum/1758283005930.jpg" alt="2025 ERP Rewards Store launch standee" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;"></div>
+            <div data-photo data-pg="optum"><img src="optum/1758283005930.webp" alt="2025 ERP Rewards Store launch standee" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;"></div>
             <div data-photo data-pg="optum"><img src="optum/1758283007174.jpg" alt="ERP Rewards Store preview" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;"></div>
             <div data-photo data-pg="optum"><img src="optum/1758283002715.jpg" alt="Presenting the ERP project at Optum" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;"></div>
             <div data-photo data-pg="optum"><img src="optum/1755231621611.jpg" alt="Welcome to Optum onboarding" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;"></div>
@@ -1473,7 +1478,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
     <li class="exp-item exp-item--latest exp-item--concentrix">
     <div class="exp-mark"><span class="exp-dot" aria-hidden="true"></span>2026 · Concentrix</div>
     <div class="exp-card exp-card--banner card-lift" style="background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);">
-    <div data-photo data-pg="concentrix-exp" style="overflow:hidden;cursor:pointer;"><img class="exp-photo" src="concentrix/concentrix-team.jpg" alt="With the Concentrix fraud operations team" loading="lazy"></div>
+    <div data-photo data-pg="concentrix-exp" style="overflow:hidden;cursor:pointer;"><img class="exp-photo" src="concentrix/concentrix-team.webp" alt="With the Concentrix fraud operations team" loading="lazy"></div>
     <div style="padding:24px;border-left:3px solid var(--brand);">
     <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--ink-4);text-transform:uppercase;margin-bottom:6px;">SEP — NOV 2026</div>
     <h3 style="font-family:'Inter Tight',sans-serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:4px;">Fraud Operations Representative</h3>
@@ -1570,7 +1575,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
           <!-- AGAILA card -->
           <div class="card-lift" data-skills="js" data-skill-label="AGAILA · VeloBuild" style="background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;">
             <div style="padding:24px 24px 16px;display:flex;align-items:center;justify-content:center;background:#ffffff;border-bottom:1px solid var(--border);min-height:110px;">
-              <img src="agaila-logo.svg" alt="AGAILA logo" style="max-height:64px;max-width:100%;object-fit:contain;" onerror="this.src='agaila-logo.png'">
+              <img src="agaila-logo.svg" alt="AGAILA logo" style="max-height:64px;max-width:100%;object-fit:contain;" onerror="this.src='agaila-logo.png'" loading="lazy">
             </div>
             <div style="padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:8px;">
               <div style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--ink);">AGAILA</div>
@@ -1587,7 +1592,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
           <!-- ReColor card -->
           <div class="card-lift" data-skills="computer-vision image-processing" data-skill-label="ReColor (OpenCV) · VeloBuild" style="background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;">
             <div style="padding:24px 24px 16px;display:flex;align-items:center;justify-content:center;background:#ffffff;border-bottom:1px solid var(--border);min-height:110px;">
-              <img src="recolor-logo.svg" alt="ReColor logo" style="max-height:72px;max-width:100%;object-fit:contain;" onerror="this.src='recolor-logo.png'">
+              <img src="recolor-logo.svg" alt="ReColor logo" style="max-height:72px;max-width:100%;object-fit:contain;" onerror="this.src='recolor-logo.png'" loading="lazy">
             </div>
             <div style="padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:8px;">
               <div style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--ink);">ReColor</div>
@@ -1638,7 +1643,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 
 <!-- CREDENTIALS -->
 <section id="credentials" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;">
-  <img src="LPU/LPU_CAVITE (1).png" alt="" class="ghost-portrait ghost-right" aria-hidden="true">
+  <img src="LPU/LPU_CAVITE (1).webp" alt="" class="ghost-portrait ghost-right" aria-hidden="true" loading="lazy">
   <div style="max-width:1100px;margin:0 auto;padding:64px 32px;">
     <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:32px;">
       <span class="section-num" data-num="5" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);">05</span>
@@ -1651,10 +1656,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       <div class="fade-up card-lift" style="padding:22px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:14px;">EDUCATION</div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-          <img src="LPU/LPU_CAVITE (1).png" alt="LPU-Cavite" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid var(--border);padding:3px;">
-          <img src="LPU/CCS.jpg" alt="CCS" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid var(--border);padding:3px;">
+          <img src="LPU/LPU_CAVITE (1).webp" alt="LPU-Cavite" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid var(--border);padding:3px;" loading="lazy">
+          <img src="LPU/CCS.jpg" alt="CCS" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid var(--border);padding:3px;" loading="lazy">
         </div>
-        <h4 style="font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;">BS Computer Science</h4>
+        <h3 style="font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;">BS Computer Science</h3>
         <p style="font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-bottom:8px;">Lyceum of the Philippines University – Cavite · Dec 2022 – Aug 2026</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sage);letter-spacing:.04em;margin-bottom:12px;">🎓 Graduated Aug 2026</p>
         <div style="display:flex;flex-direction:column;gap:4px;">
@@ -1670,12 +1675,12 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:14px;">CERTIFICATIONS</div>
         <div style="margin-bottom:16px;">
           <div style="display:inline-block;padding:4px 14px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;background:var(--accent);color:var(--on-accent);margin-bottom:6px;">CAIP</div>
-          <h4 style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;color:var(--ink);">Certified AI Professional</h4>
+          <h3 style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;color:var(--ink);">Certified AI Professional</h3>
           <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sage);margin-top:4px;">✓ Active · Exam-Validated</p>
         </div>
         <div data-skills="lean" data-skill-label="Lean Six Sigma Yellow Belt · Certifications">
           <div style="display:inline-block;padding:4px 14px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;background:var(--sage);color:#fff;margin-bottom:6px;">CLSSYB</div>
-          <h4 style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;color:var(--ink);">Lean Six Sigma Yellow Belt</h4>
+          <h3 style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;color:var(--ink);">Lean Six Sigma Yellow Belt</h3>
           <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sage);margin-top:4px;">✓ Active · Exam-Validated</p>
         </div>
 
@@ -1717,7 +1722,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
         <div class="pmi-item" data-skills="stakeholder" data-skill-label="PMI Kickoff — Predictive · Credentials">
           <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="fa3da187-6e0a-4f50-8889-15f3ed54d8e2" data-share-badge-host="https://www.credly.com"></div>
           <div class="pmi-text">
-          <h4 style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--ink);">PMI Kickoff — Predictive</h4>
+          <h3 style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--ink);">PMI Kickoff — Predictive</h3>
           <p style="font-family:'Inter',sans-serif;font-size:12px;color:var(--ink-2);line-height:1.5;">Fundamentals of Predictive Project Management — scope, schedule, cost, quality & stakeholder engagement via the PMBOK® framework.</p>
           <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sage);">✓ Verified · Credly</p>
           </div>
@@ -1726,7 +1731,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
         <div class="pmi-item" data-skills="agile" data-skill-label="PMI Kickoff — Agile · Credentials">
           <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="9ac0ba5c-dbef-49e6-940d-64356b02e30c" data-share-badge-host="https://www.credly.com"></div>
           <div class="pmi-text">
-          <h4 style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--ink);">PMI Kickoff — Agile</h4>
+          <h3 style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--ink);">PMI Kickoff — Agile</h3>
           <p style="font-family:'Inter',sans-serif;font-size:12px;color:var(--ink-2);line-height:1.5;">Fundamentals of Agile Project Management — iterative delivery, Scrum, Kanban & adaptive planning within the PMI framework.</p>
           <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sage);">✓ Verified · Credly</p>
           </div>
@@ -1823,11 +1828,11 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       <div class="lr-label">Key roles</div>
       <ol class="lr-list">
         <li class="lr-item lr-item--top" data-skills="stakeholder" data-skill-label="LYCESGO PRO · Leadership">
-          <img class="lr-thumb" src="leadership/lycesgo-pubmat.jpg" alt="" loading="lazy">
+          <img class="lr-thumb" src="leadership/lycesgo-pubmat.webp" alt="" loading="lazy">
           <div><span class="lr-date">JAN — MAY 2026 · HIGHEST OFFICE</span><b class="lr-title">Public Relations Officer, LYCESGO</b><span class="lr-line">LPU-Cavite's Central Student Government, serving 5,000+ students; also CCS College Representative</span></div>
         </li>
         <li class="lr-item lr-item--top" data-skills="stakeholder" data-skill-label="SATA presidency · Leadership">
-          <img class="lr-thumb" src="leadership/sata-officers-recognition.jpg" alt="" loading="lazy">
+          <img class="lr-thumb" src="leadership/sata-officers-recognition.webp" alt="" loading="lazy">
           <div><span class="lr-date">JUN 2024 — JUN 2025</span><b class="lr-title">President, SATA</b><span class="lr-line">Led a 13-member board · 10+ events a semester · 40% higher participation</span></div>
         </li>
         <li class="lr-item"><div><span class="lr-date">AY 2026–27 · INFORMAL</span><b class="lr-title">Capstone &amp; Thesis Mentor</b><span class="lr-line">2 junior teams; both passed their initial title defense</span></div></li>
@@ -1864,9 +1869,9 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
   <!-- Featured: LYCESGO (highest office) -->
   <article class="lead-feature fade-up card-lift" data-skills="stakeholder" data-skill-label="LYCESGO PRO · Leadership" style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:10px;box-shadow:var(--shadow);margin-bottom:20px;">
     <div class="lead-gallery">
-      <div data-photo data-pg="lycesgo" class="lead-gallery-main"><img src="leadership/lycesgo-pubmat.jpg" alt="LYCESGO officer announcement: Mark Risen Caparas, Public Relations Officer and CCS College Representative" loading="lazy"></div>
+      <div data-photo data-pg="lycesgo" class="lead-gallery-main"><img src="leadership/lycesgo-pubmat.webp" alt="LYCESGO officer announcement: Mark Risen Caparas, Public Relations Officer and CCS College Representative" loading="lazy"></div>
       <div data-photo data-pg="lycesgo"><img src="leadership/lycesgo-lpl-cup.jpg" alt="With LYCESGO officers and volunteers at the LPL Cup 2026" loading="lazy"></div>
-      <div data-photo data-pg="lycesgo"><img src="leadership/lycesgo-pro.jpg" alt="With fellow LYCESGO student government officers" loading="lazy"></div>
+      <div data-photo data-pg="lycesgo"><img src="leadership/lycesgo-pro.webp" alt="With fellow LYCESGO student government officers" loading="lazy"></div>
     </div>
     <div style="padding:26px 28px;">
       <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:6px;">Highest office · University-wide · JAN — MAY 2026</div>
@@ -1888,9 +1893,9 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
   <!-- Featured: SATA presidency -->
   <article class="lead-feature fade-up card-lift" data-skills="stakeholder" data-skill-label="SATA presidency · Leadership" style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--sage);border-radius:10px;box-shadow:var(--shadow);margin-bottom:36px;">
     <div class="lead-gallery lead-gallery--fill">
-      <div data-photo data-pg="sata" class="lead-gallery-main"><img src="leadership/sata-officers-recognition.jpg" alt="SATA officers with their Certificate of Recognition in front of LPU-Cavite" loading="lazy" style="object-position:center 62%;"></div>
-      <div data-photo data-pg="sata"><img src="leadership/sata-outreach-tvnhs.jpg" alt="SATA team with the Department of Computer Studies community outreach banner for Tropical Village National High School, October 30, 2024" loading="lazy"></div>
-      <div data-photo data-pg="sata"><img src="leadership/sata-strategic-planning.jpg" alt="SATA members at a strategic planning presentation" loading="lazy"></div>
+      <div data-photo data-pg="sata" class="lead-gallery-main"><img src="leadership/sata-officers-recognition.webp" alt="SATA officers with their Certificate of Recognition in front of LPU-Cavite" loading="lazy" style="object-position:center 62%;"></div>
+      <div data-photo data-pg="sata"><img src="leadership/sata-outreach-tvnhs.webp" alt="SATA team with the Department of Computer Studies community outreach banner for Tropical Village National High School, October 30, 2024" loading="lazy"></div>
+      <div data-photo data-pg="sata"><img src="leadership/sata-strategic-planning.webp" alt="SATA members at a strategic planning presentation" loading="lazy"></div>
     </div>
     <div style="padding:26px 28px;">
       <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--sage);text-transform:uppercase;margin-bottom:6px;">Organization leadership · JUN 2024 — JUN 2025</div>
@@ -1924,7 +1929,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
   <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--ink-4);text-transform:uppercase;margin-bottom:12px;">Other roles · 2025–27</div>
   <div class="v2-lead-grid fade-up-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:12px;">
     <div class="fade-up card-lift lead-role lead-role--photo">
-      <div data-photo data-pg="libro"><img class="lead-role-photo" src="leadership/libro-booth.jpg" alt="LIBRO officers and members at the organization's book recommendation booth for CCS students" loading="lazy"></div>
+      <div data-photo data-pg="libro"><img class="lead-role-photo" src="leadership/libro-booth.webp" alt="LIBRO officers and members at the organization's book recommendation booth for CCS students" loading="lazy"></div>
       <div class="lead-role-body"><div class="lead-role-date">SEP 2025 — JAN 2026</div><div class="lead-role-title">Head of Technical Assistance</div><div class="lead-role-org">LIBRO</div></div>
     </div>
     <div class="lead-role-stack">
@@ -1942,7 +1947,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
     <div class="aw-group-label">Research &amp; Academic</div>
     <article class="aw-feature fade-up card-lift">
       <div class="aw-gallery">
-        <div data-photo data-pg="recolor-awards" class="aw-gallery-main"><img src="Best SSH/1779361245264.jpg" alt="LPU-Cavite announcement: ReColor wins Best Research for Social Sciences and Humanities at the University Research Colloquium 2026" loading="lazy"></div>
+        <div data-photo data-pg="recolor-awards" class="aw-gallery-main"><img src="Best SSH/1779361245264.webp" alt="LPU-Cavite announcement: ReColor wins Best Research for Social Sciences and Humanities at the University Research Colloquium 2026" loading="lazy"></div>
         <div data-photo data-pg="recolor-awards"><img src="CCS Achiever/6600c403-907b-44c6-afca-c49c8d72b999 (1).jpg" alt="CCS Excellence Awards 2026 screen: ReColor, Best Social Science and Humanities Project (Champion)" loading="lazy"></div>
         <div data-photo data-pg="recolor-awards"><img src="CCS Achiever/cedb4119-8667-411c-a673-9a1cf05cf04d (1).jpg" alt="The ReColor team holding their certificates" loading="lazy"></div>
       </div>
@@ -2011,9 +2016,9 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
     <!-- Tech Forward -->
     <article class="ci-card fade-up card-lift">
       <div class="ci-gallery">
-        <div data-photo data-pg="tf" class="ci-gallery-main"><img src="TechForward/image copy.png" alt="SATA volunteers with Tropical Village National High School students after the Tech Forward workshops" loading="lazy"></div>
-        <div data-photo data-pg="tf"><img src="TechForward/image.png" alt="SATA team with the Department of Computer Studies Community Outreach banner for Tropical Village National High School" loading="lazy"></div>
-        <div data-photo data-pg="tf"><img src="TechForward/image1.png" alt="SATA officers with faculty at the Tropical Village National High School gate" loading="lazy"></div>
+        <div data-photo data-pg="tf" class="ci-gallery-main"><img src="TechForward/image copy.webp" alt="SATA volunteers with Tropical Village National High School students after the Tech Forward workshops" loading="lazy"></div>
+        <div data-photo data-pg="tf"><img src="TechForward/image.webp" alt="SATA team with the Department of Computer Studies Community Outreach banner for Tropical Village National High School" loading="lazy"></div>
+        <div data-photo data-pg="tf"><img src="TechForward/image1.webp" alt="SATA officers with faculty at the Tropical Village National High School gate" loading="lazy"></div>
       </div>
       <div class="ci-body">
         <div class="ci-date">OCT 30, 2024 · TROPICAL VILLAGE NHS, GENERAL TRIAS</div>
@@ -2058,7 +2063,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       <a class="cw-cta" href="creatives.html">See creative work <span aria-hidden="true">→</span></a>
     </div>
     <a class="cw-thumbs" href="creatives.html" tabindex="-1" aria-hidden="true">
-      <img src="creatives/0738ec6f-f4d0-49c9-8f7e-80e8dd0c85ec.jpg" alt="" loading="lazy">
+      <img src="creatives/0738ec6f-f4d0-49c9-8f7e-80e8dd0c85ec.webp" alt="" loading="lazy">
       <img src="creatives/dabd5050-6c10-441c-a422-b5d4bdceeb71.jpg" alt="" loading="lazy">
       <img src="creatives/a5d26153-702e-48a8-8e0e-dd362ac09cd9.jpg" alt="" loading="lazy">
     </a>
@@ -2150,7 +2155,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
     <div data-photo data-pg="moments"><img src="CCS student leader/0d9962e7-b91c-4d98-8e98-8b6396798ca3.jpg" alt="On stage receiving Student Leader of the Year" loading="lazy"></div>
     <div data-photo data-pg="moments"><img src="CCS Achiever/cedb4119-8667-411c-a673-9a1cf05cf04d (1).jpg" alt="The ReColor team with their certificates" loading="lazy"></div>
     <div data-photo data-pg="moments"><img src="Paragon/d65d2148-2673-42f0-a210-755750df498c.jpg" alt="Paragon Student Leader awardees on stage" loading="lazy"></div>
-    <div data-photo data-pg="moments"><img src="TechForward/image.png" alt="SATA team at the Tech Forward community outreach" loading="lazy"></div>
+    <div data-photo data-pg="moments"><img src="TechForward/image.webp" alt="SATA team at the Tech Forward community outreach" loading="lazy"></div>
     <div data-photo data-pg="moments"><img src="Carina/c3d3f61a-a8f2-4e23-8c23-00998b911f5a.jpg" alt="Volunteers at the Typhoon Carina relief operation" loading="lazy"></div>
     </div>
   </div>
@@ -2590,7 +2595,7 @@ function initLightbox() {
     item.setAttribute('aria-label', 'Open image: ' + alt);
     const go = () => {
       const vis = Array.from(document.querySelectorAll('[data-gal]:not([hidden])'));
-      open(vis.map(e => e.querySelector('img').src), vis.indexOf(item), vis.map(e => e.querySelector('img').alt || 'Gallery image'));
+      open(vis.map(e => e.dataset.full || e.querySelector('img').src), vis.indexOf(item), vis.map(e => e.querySelector('img').alt || 'Gallery image'));
     };
     item.addEventListener('click', go);
     item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -2738,6 +2743,8 @@ function initExpand() {
         btn.classList.remove('open');
         btn.setAttribute('aria-expanded', 'false');
       } else {
+        // deferred images (data-src) load only when their panel opens
+        body.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
         body.classList.remove('collapsed');
         body.style.maxHeight = body.scrollHeight + 'px';
         const onEnd = () => { body.style.maxHeight = 'none'; body.removeEventListener('transitionend', onEnd); };

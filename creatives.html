@@ -12,13 +12,17 @@
 <meta property="og:url" content="https://markhasrisen.github.io/mark-profile/creatives.html">
 <meta property="og:image" content="https://markhasrisen.github.io/mark-profile/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="risen.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="risen-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <!-- Umami Analytics -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c430ed29-4638-4371-a7b8-5b01b3f6dc9c"></script>
 <!-- Apply theme before first paint (saved choice, else OS preference) so dark-mode visitors don't see a light flash -->
 <script>(function(){var t=null;try{t=localStorage.getItem('mrc-v2-theme');}catch(e){}if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
-<!-- Styles: a copy of index.html's main <style>
+<!-- Styles: a copy of index.html's main style block (tokens, gallery, filters, lightbox). Re-sync by replacing the first STYLE element after this comment. -->
+<style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
 body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s ease,color .35s ease}
@@ -741,6 +745,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 .cw-foot{max-width:1100px;margin:0 auto;padding:22px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);}
 .cw-foot a{color:var(--ink-3);text-decoration:none;}
 .cw-foot a:hover{color:var(--accent);}
+.cr-chip{min-height:32px;}
 @media(max-width:600px){.cw-bar-in,.cw-foot{padding-left:16px;padding-right:16px;}.cw-back span{display:none;}}
 </style>
 </head>
@@ -763,18 +768,18 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
 <!-- CREATIVES -->
 <section id="creatives" aria-labelledby="cr-h" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;">
   <div class="creatives-rail" style="left:0;" aria-hidden="true">
-    <img src="creatives/0738ec6f-f4d0-49c9-8f7e-80e8dd0c85ec.jpg" loading="lazy" alt="">
-    <img src="creatives/1808fdce-f76d-4682-a5d6-f70c83b7c536.jpg" loading="lazy" alt="">
-    <img src="creatives/2ed2348f-085d-4f5f-875c-0a7758fdb198.jpg" loading="lazy" alt="">
+    <img src="creatives/thumbs/0738ec6f-f4d0-49c9-8f7e-80e8dd0c85ec.webp" loading="lazy" alt="">
+    <img src="creatives/thumbs/1808fdce-f76d-4682-a5d6-f70c83b7c536.webp" loading="lazy" alt="">
+    <img src="creatives/thumbs/2ed2348f-085d-4f5f-875c-0a7758fdb198.webp" loading="lazy" alt="">
   </div>
   <div class="creatives-rail" style="right:0;" aria-hidden="true">
-    <img src="creatives/35143b16-efb1-4da6-9113-273960705f2c.jpg" loading="lazy" alt="">
-    <img src="creatives/3bf43eaf-11e8-4f86-a95c-423dcf4615a8.jpg" loading="lazy" alt="">
-    <img src="creatives/40be06ec-e023-461e-a625-54ab1dd89541.jpg" loading="lazy" alt="">
+    <img src="creatives/thumbs/35143b16-efb1-4da6-9113-273960705f2c.webp" loading="lazy" alt="">
+    <img src="creatives/thumbs/3bf43eaf-11e8-4f86-a95c-423dcf4615a8.webp" loading="lazy" alt="">
+    <img src="creatives/thumbs/40be06ec-e023-461e-a625-54ab1dd89541.webp" loading="lazy" alt="">
   </div>
   <div style="max-width:1100px;margin:0 auto;padding:64px 32px;position:relative;z-index:1;">
     <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
-      <h2 id="cr-h" style="font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;">Creative work</h2>
+      <h1 id="cr-h" style="font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;">Creative work</h1>
       <div class="sec-rule" aria-hidden="true" style="height:1px;flex:1;background:var(--border);"></div>
       <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-4);">25 PIECES · 2023–2026</span>
     </div>
@@ -783,7 +788,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
     <!-- Featured Video -->
     <div class="video-feat-grid">
       <a href="https://www.youtube.com/watch?v=A3VfH3b0Xbo" target="_blank" rel="noopener noreferrer" style="position:relative;display:block;overflow:hidden;background:#e8e2db;">
-        <img src="https://img.youtube.com/vi/A3VfH3b0Xbo/hqdefault.jpg" alt="Galaxy Campus Ambassador" style="width:100%;height:100%;min-height:180px;object-fit:cover;display:block;filter:brightness(.88);transition:filter .3s,transform .3s;" onmouseover="this.style.filter='brightness(1)';this.style.transform='scale(1.03)'" onmouseout="this.style.filter='brightness(.88)';this.style.transform='scale(1)'">
+        <img src="https://img.youtube.com/vi/A3VfH3b0Xbo/hqdefault.jpg" alt="Galaxy Campus Ambassador" style="width:100%;height:100%;min-height:180px;object-fit:cover;display:block;filter:brightness(.88);transition:filter .3s,transform .3s;" onmouseover="this.style.filter='brightness(1)';this.style.transform='scale(1.03)'" onmouseout="this.style.filter='brightness(.88)';this.style.transform='scale(1)'" loading="lazy">
         <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
           <div style="width:56px;height:56px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(43,69,224,.4);">
             <svg viewBox="0 0 24 24" fill="#fff" width="22" height="22"><path d="M8 5v14l11-7z"></path></svg>
@@ -792,7 +797,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
       </a>
       <div style="padding:24px;background:var(--bg);">
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:10px;">VIDEO ENTRY · 2025</div>
-        <h4 style="font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.3;">Galaxy Student Campus Ambassador Program — Batch 2</h4>
+        <h2 style="font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.3;">Galaxy Student Campus Ambassador Program — Batch 2</h2>
         <p style="font-family:'Inter',sans-serif;font-size:14px;color:var(--ink-2);line-height:1.7;">Personal video entry for Samsung's Galaxy Student Campus Ambassador Program — communication skills, digital presence, and personal branding.</p>
       </div>
     </div>
@@ -807,31 +812,31 @@ input::placeholder,textarea::placeholder{color:var(--ink-4)}
     </div>
     <p class="cr-status" id="cr-status" aria-live="polite">Showing all 25 pieces</p>
     <div class="gal-wrap" id="cr-gallery">
-      <div data-gal data-cat="events"><img src="creatives/a25f7acb-a8f9-4c01-a8ac-6c0eaf9f3897.jpg" loading="lazy" alt="Game Dev workshop · SATA · Apr 2025"><span class="cr-cap" aria-hidden="true">Game Dev workshop · SATA · Apr 2025</span></div>
-      <div data-gal data-cat="org"><img src="creatives/0738ec6f-f4d0-49c9-8f7e-80e8dd0c85ec.jpg" loading="lazy" alt="The Officers A.Y. 2024–2025 · SATA"><span class="cr-cap" aria-hidden="true">The Officers A.Y. 2024–2025 · SATA</span></div>
-      <div data-gal data-cat="events"><img src="creatives/dabd5050-6c10-441c-a422-b5d4bdceeb71.jpg" loading="lazy" alt="LPU-C Games: Charge Up 2026 · LYCESGO · 2026"><span class="cr-cap" aria-hidden="true">LPU-C Games: Charge Up 2026 · LYCESGO · 2026</span></div>
-      <div data-gal data-cat="design"><img src="creatives/a5d26153-702e-48a8-8e0e-dd362ac09cd9.jpg" loading="lazy" alt="ReColor logo · brand identity"><span class="cr-cap" aria-hidden="true">ReColor logo · brand identity</span></div>
-      <div data-gal data-cat="events"><img src="creatives/8931cd24-c43e-4c4f-8aa7-25131b3cef52.jpg" loading="lazy" alt="The Future Unleashed: AI &amp; IoT seminar · SATA · May 2023"><span class="cr-cap" aria-hidden="true">The Future Unleashed: AI &amp; IoT seminar · SATA · May 2023</span></div>
-      <div data-gal data-cat="greet"><img src="creatives/1808fdce-f76d-4682-a5d6-f70c83b7c536.jpg" loading="lazy" alt="International Women&#x27;s Day · SATA · Mar 2025"><span class="cr-cap" aria-hidden="true">International Women&#x27;s Day · SATA · Mar 2025</span></div>
-      <div data-gal data-cat="org"><img src="creatives/482247593_1184211600161780_7190780995151870358_n.jpg" loading="lazy" alt="Induction of Student Leaders · SATA · Sep 2024"><span class="cr-cap" aria-hidden="true">Induction of Student Leaders · SATA · Sep 2024</span></div>
-      <div data-gal data-cat="events"><img src="creatives/7433b9dd-533f-4a87-8c31-595116d990d5.jpg" loading="lazy" alt="COECSA Quest e-sports tournament · SATA"><span class="cr-cap" aria-hidden="true">COECSA Quest e-sports tournament · SATA</span></div>
-      <div data-gal data-cat="design"><img src="creatives/e166a42e-aafe-417a-9351-859fe440482f.jpg" loading="lazy" alt="Sentinels: CS Elective 4 data science project cover · Dec 2025"><span class="cr-cap" aria-hidden="true">Sentinels: CS Elective 4 data science project cover · Dec 2025</span></div>
-      <div data-gal data-cat="events"><img src="creatives/2ed2348f-085d-4f5f-875c-0a7758fdb198.jpg" loading="lazy" alt="Valentine&#x27;s Avenue · LYCESGO · Feb 2026"><span class="cr-cap" aria-hidden="true">Valentine&#x27;s Avenue · LYCESGO · Feb 2026</span></div>
-      <div data-gal data-cat="org"><img src="creatives/aec5005a-3c1b-41f3-bf9c-a386e45b22dd.jpg" loading="lazy" alt="Membership Drive 2K23 · SATA · 2023"><span class="cr-cap" aria-hidden="true">Membership Drive 2K23 · SATA · 2023</span></div>
-      <div data-gal data-cat="greet"><img src="creatives/35143b16-efb1-4da6-9113-273960705f2c.jpg" loading="lazy" alt="Merry Christmas from the SATA Fam · SATA"><span class="cr-cap" aria-hidden="true">Merry Christmas from the SATA Fam · SATA</span></div>
-      <div data-gal data-cat="events"><img src="creatives/768ebd4b-3aa4-4b96-95d5-fdb79fc0871b.jpg" loading="lazy" alt="Digital Poster Making Contest · SATA · May 2023"><span class="cr-cap" aria-hidden="true">Digital Poster Making Contest · SATA · May 2023</span></div>
-      <div data-gal data-cat="org"><img src="creatives/5d7ee738-5786-4f1e-844f-4ce49ecbcc65.jpg" loading="lazy" alt="Python Cheat Sheet · SATA"><span class="cr-cap" aria-hidden="true">Python Cheat Sheet · SATA</span></div>
-      <div data-gal data-cat="org"><img src="creatives/423e85e5-c50a-4504-b189-9acc16f6b957.jpg" loading="lazy" alt="2nd Semester Starts Now · SATA · Feb 2024"><span class="cr-cap" aria-hidden="true">2nd Semester Starts Now · SATA · Feb 2024</span></div>
-      <div data-gal data-cat="events"><img src="creatives/b70eea5c-4dde-492b-9d24-be873692a275.jpg" loading="lazy" alt="Programming Quiz Bee winners · SATA"><span class="cr-cap" aria-hidden="true">Programming Quiz Bee winners · SATA</span></div>
-      <div data-gal data-cat="greet"><img src="creatives/e7e78da0-2dfb-419e-8ffa-84f6ff573945 (1).jpg" loading="lazy" alt="All Saints&#x27; Day · SATA"><span class="cr-cap" aria-hidden="true">All Saints&#x27; Day · SATA</span></div>
-      <div data-gal data-cat="events"><img src="creatives/3bf43eaf-11e8-4f86-a95c-423dcf4615a8.jpg" loading="lazy" alt="COECSA Day 2023–2024 · SATA"><span class="cr-cap" aria-hidden="true">COECSA Day 2023–2024 · SATA</span></div>
-      <div data-gal data-cat="org"><img src="creatives/88003c1f-1bfe-4001-8ab2-6df522ec7d50.jpg" loading="lazy" alt="Revamping Soon teaser · SATA · Aug 2024"><span class="cr-cap" aria-hidden="true">Revamping Soon teaser · SATA · Aug 2024</span></div>
-      <div data-gal data-cat="org"><img src="creatives/9ca05293-1faa-401d-af27-c043f9a3468c.jpg" loading="lazy" alt="Greetings from the SATA Officers A.Y. 2023–2024 · SATA"><span class="cr-cap" aria-hidden="true">Greetings from the SATA Officers A.Y. 2023–2024 · SATA</span></div>
-      <div data-gal data-cat="greet"><img src="creatives/d5c0de7b-7884-4412-8162-31778093ad0a.jpg" loading="lazy" alt="All Souls&#x27; Day · SATA"><span class="cr-cap" aria-hidden="true">All Souls&#x27; Day · SATA</span></div>
-      <div data-gal data-cat="org"><img src="creatives/40be06ec-e023-461e-a625-54ab1dd89541.jpg" loading="lazy" alt="SATA identity graphic · SATA"><span class="cr-cap" aria-hidden="true">SATA identity graphic · SATA</span></div>
-      <div data-gal data-cat="org"><img src="creatives/b80b553e-de0e-47d7-9b1d-1e6f6dc85afa.jpg" loading="lazy" alt="Congratulations, SATA Officers 2022–2023 · SATA"><span class="cr-cap" aria-hidden="true">Congratulations, SATA Officers 2022–2023 · SATA</span></div>
-      <div data-gal data-cat="greet"><img src="creatives/694afb60-4bfc-4ce4-b1fd-e67a283b2f0a.jpg" loading="lazy" alt="Happy Birthday to our org adviser · SATA"><span class="cr-cap" aria-hidden="true">Happy Birthday to our org adviser · SATA</span></div>
-      <div data-gal data-cat="events"><img src="creatives/afaa89ad-297e-44fd-9b06-abfc90010522.jpg" loading="lazy" alt="SATA members at a college event · SATA"><span class="cr-cap" aria-hidden="true">SATA members at a college event · SATA</span></div>
+      <div data-gal data-cat="events" data-full="creatives/a25f7acb-a8f9-4c01-a8ac-6c0eaf9f3897.jpg"><img src="creatives/thumbs/a25f7acb-a8f9-4c01-a8ac-6c0eaf9f3897.webp" loading="lazy" alt="Game Dev workshop · SATA · Apr 2025"><span class="cr-cap" aria-hidden="true">Game Dev workshop · SATA · Apr 2025</span></div>
+      <div data-gal data-cat="org" data-full="creatives/0738ec6f-f4d0-49c9-8f7e-80e8dd0c85ec.webp"><img src="creatives/thumbs/0738ec6f-f4d0-49c9-8f7e-80e8dd0c85ec.webp" loading="lazy" alt="The Officers A.Y. 2024–2025 · SATA"><span class="cr-cap" aria-hidden="true">The Officers A.Y. 2024–2025 · SATA</span></div>
+      <div data-gal data-cat="events" data-full="creatives/dabd5050-6c10-441c-a422-b5d4bdceeb71.jpg"><img src="creatives/thumbs/dabd5050-6c10-441c-a422-b5d4bdceeb71.webp" loading="lazy" alt="LPU-C Games: Charge Up 2026 · LYCESGO · 2026"><span class="cr-cap" aria-hidden="true">LPU-C Games: Charge Up 2026 · LYCESGO · 2026</span></div>
+      <div data-gal data-cat="design" data-full="creatives/a5d26153-702e-48a8-8e0e-dd362ac09cd9.jpg"><img src="creatives/thumbs/a5d26153-702e-48a8-8e0e-dd362ac09cd9.webp" loading="lazy" alt="ReColor logo · brand identity"><span class="cr-cap" aria-hidden="true">ReColor logo · brand identity</span></div>
+      <div data-gal data-cat="events" data-full="creatives/8931cd24-c43e-4c4f-8aa7-25131b3cef52.webp"><img src="creatives/thumbs/8931cd24-c43e-4c4f-8aa7-25131b3cef52.webp" loading="lazy" alt="The Future Unleashed: AI &amp; IoT seminar · SATA · May 2023"><span class="cr-cap" aria-hidden="true">The Future Unleashed: AI &amp; IoT seminar · SATA · May 2023</span></div>
+      <div data-gal data-cat="greet" data-full="creatives/1808fdce-f76d-4682-a5d6-f70c83b7c536.webp"><img src="creatives/thumbs/1808fdce-f76d-4682-a5d6-f70c83b7c536.webp" loading="lazy" alt="International Women&#x27;s Day · SATA · Mar 2025"><span class="cr-cap" aria-hidden="true">International Women&#x27;s Day · SATA · Mar 2025</span></div>
+      <div data-gal data-cat="org" data-full="creatives/482247593_1184211600161780_7190780995151870358_n.webp"><img src="creatives/thumbs/482247593_1184211600161780_7190780995151870358_n.webp" loading="lazy" alt="Induction of Student Leaders · SATA · Sep 2024"><span class="cr-cap" aria-hidden="true">Induction of Student Leaders · SATA · Sep 2024</span></div>
+      <div data-gal data-cat="events" data-full="creatives/7433b9dd-533f-4a87-8c31-595116d990d5.webp"><img src="creatives/thumbs/7433b9dd-533f-4a87-8c31-595116d990d5.webp" loading="lazy" alt="COECSA Quest e-sports tournament · SATA"><span class="cr-cap" aria-hidden="true">COECSA Quest e-sports tournament · SATA</span></div>
+      <div data-gal data-cat="design" data-full="creatives/e166a42e-aafe-417a-9351-859fe440482f.jpg"><img src="creatives/thumbs/e166a42e-aafe-417a-9351-859fe440482f.webp" loading="lazy" alt="Sentinels: CS Elective 4 data science project cover · Dec 2025"><span class="cr-cap" aria-hidden="true">Sentinels: CS Elective 4 data science project cover · Dec 2025</span></div>
+      <div data-gal data-cat="events" data-full="creatives/2ed2348f-085d-4f5f-875c-0a7758fdb198.jpg"><img src="creatives/thumbs/2ed2348f-085d-4f5f-875c-0a7758fdb198.webp" loading="lazy" alt="Valentine&#x27;s Avenue · LYCESGO · Feb 2026"><span class="cr-cap" aria-hidden="true">Valentine&#x27;s Avenue · LYCESGO · Feb 2026</span></div>
+      <div data-gal data-cat="org" data-full="creatives/aec5005a-3c1b-41f3-bf9c-a386e45b22dd.webp"><img src="creatives/thumbs/aec5005a-3c1b-41f3-bf9c-a386e45b22dd.webp" loading="lazy" alt="Membership Drive 2K23 · SATA · 2023"><span class="cr-cap" aria-hidden="true">Membership Drive 2K23 · SATA · 2023</span></div>
+      <div data-gal data-cat="greet" data-full="creatives/35143b16-efb1-4da6-9113-273960705f2c.webp"><img src="creatives/thumbs/35143b16-efb1-4da6-9113-273960705f2c.webp" loading="lazy" alt="Merry Christmas from the SATA Fam · SATA"><span class="cr-cap" aria-hidden="true">Merry Christmas from the SATA Fam · SATA</span></div>
+      <div data-gal data-cat="events" data-full="creatives/768ebd4b-3aa4-4b96-95d5-fdb79fc0871b.webp"><img src="creatives/thumbs/768ebd4b-3aa4-4b96-95d5-fdb79fc0871b.webp" loading="lazy" alt="Digital Poster Making Contest · SATA · May 2023"><span class="cr-cap" aria-hidden="true">Digital Poster Making Contest · SATA · May 2023</span></div>
+      <div data-gal data-cat="org" data-full="creatives/5d7ee738-5786-4f1e-844f-4ce49ecbcc65.jpg"><img src="creatives/thumbs/5d7ee738-5786-4f1e-844f-4ce49ecbcc65.webp" loading="lazy" alt="Python Cheat Sheet · SATA"><span class="cr-cap" aria-hidden="true">Python Cheat Sheet · SATA</span></div>
+      <div data-gal data-cat="org" data-full="creatives/423e85e5-c50a-4504-b189-9acc16f6b957.webp"><img src="creatives/thumbs/423e85e5-c50a-4504-b189-9acc16f6b957.webp" loading="lazy" alt="2nd Semester Starts Now · SATA · Feb 2024"><span class="cr-cap" aria-hidden="true">2nd Semester Starts Now · SATA · Feb 2024</span></div>
+      <div data-gal data-cat="events" data-full="creatives/b70eea5c-4dde-492b-9d24-be873692a275.webp"><img src="creatives/thumbs/b70eea5c-4dde-492b-9d24-be873692a275.webp" loading="lazy" alt="Programming Quiz Bee winners · SATA"><span class="cr-cap" aria-hidden="true">Programming Quiz Bee winners · SATA</span></div>
+      <div data-gal data-cat="greet" data-full="creatives/e7e78da0-2dfb-419e-8ffa-84f6ff573945 (1).jpg"><img src="creatives/thumbs/e7e78da0-2dfb-419e-8ffa-84f6ff573945 (1).webp" loading="lazy" alt="All Saints&#x27; Day · SATA"><span class="cr-cap" aria-hidden="true">All Saints&#x27; Day · SATA</span></div>
+      <div data-gal data-cat="events" data-full="creatives/3bf43eaf-11e8-4f86-a95c-423dcf4615a8.webp"><img src="creatives/thumbs/3bf43eaf-11e8-4f86-a95c-423dcf4615a8.webp" loading="lazy" alt="COECSA Day 2023–2024 · SATA"><span class="cr-cap" aria-hidden="true">COECSA Day 2023–2024 · SATA</span></div>
+      <div data-gal data-cat="org" data-full="creatives/88003c1f-1bfe-4001-8ab2-6df522ec7d50.webp"><img src="creatives/thumbs/88003c1f-1bfe-4001-8ab2-6df522ec7d50.webp" loading="lazy" alt="Revamping Soon teaser · SATA · Aug 2024"><span class="cr-cap" aria-hidden="true">Revamping Soon teaser · SATA · Aug 2024</span></div>
+      <div data-gal data-cat="org" data-full="creatives/9ca05293-1faa-401d-af27-c043f9a3468c.webp"><img src="creatives/thumbs/9ca05293-1faa-401d-af27-c043f9a3468c.webp" loading="lazy" alt="Greetings from the SATA Officers A.Y. 2023–2024 · SATA"><span class="cr-cap" aria-hidden="true">Greetings from the SATA Officers A.Y. 2023–2024 · SATA</span></div>
+      <div data-gal data-cat="greet" data-full="creatives/d5c0de7b-7884-4412-8162-31778093ad0a.jpg"><img src="creatives/thumbs/d5c0de7b-7884-4412-8162-31778093ad0a.webp" loading="lazy" alt="All Souls&#x27; Day · SATA"><span class="cr-cap" aria-hidden="true">All Souls&#x27; Day · SATA</span></div>
+      <div data-gal data-cat="org" data-full="creatives/40be06ec-e023-461e-a625-54ab1dd89541.webp"><img src="creatives/thumbs/40be06ec-e023-461e-a625-54ab1dd89541.webp" loading="lazy" alt="SATA identity graphic · SATA"><span class="cr-cap" aria-hidden="true">SATA identity graphic · SATA</span></div>
+      <div data-gal data-cat="org" data-full="creatives/b80b553e-de0e-47d7-9b1d-1e6f6dc85afa.webp"><img src="creatives/thumbs/b80b553e-de0e-47d7-9b1d-1e6f6dc85afa.webp" loading="lazy" alt="Congratulations, SATA Officers 2022–2023 · SATA"><span class="cr-cap" aria-hidden="true">Congratulations, SATA Officers 2022–2023 · SATA</span></div>
+      <div data-gal data-cat="greet" data-full="creatives/694afb60-4bfc-4ce4-b1fd-e67a283b2f0a.webp"><img src="creatives/thumbs/694afb60-4bfc-4ce4-b1fd-e67a283b2f0a.webp" loading="lazy" alt="Happy Birthday to our org adviser · SATA"><span class="cr-cap" aria-hidden="true">Happy Birthday to our org adviser · SATA</span></div>
+      <div data-gal data-cat="events" data-full="creatives/afaa89ad-297e-44fd-9b06-abfc90010522.jpg"><img src="creatives/thumbs/afaa89ad-297e-44fd-9b06-abfc90010522.webp" loading="lazy" alt="SATA members at a college event · SATA"><span class="cr-cap" aria-hidden="true">SATA members at a college event · SATA</span></div>
     </div>
   </div>
 </section>
@@ -1004,7 +1009,7 @@ function initLightbox() {
     item.setAttribute('aria-label', 'Open image: ' + alt);
     const go = () => {
       const vis = Array.from(document.querySelectorAll('[data-gal]:not([hidden])'));
-      open(vis.map(e => e.querySelector('img').src), vis.indexOf(item), vis.map(e => e.querySelector('img').alt || 'Gallery image'));
+      open(vis.map(e => e.dataset.full || e.querySelector('img').src), vis.indexOf(item), vis.map(e => e.querySelector('img').alt || 'Gallery image'));
     };
     item.addEventListener('click', go);
     item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
