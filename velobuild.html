@@ -6,6 +6,9 @@
 <title>VeloBuild — nonprofit technology org · Mark Risen Caparas</title>
 <meta name="description" content="VeloBuild builds and donates software for nonprofits, public schools, LGUs and community initiatives in the Philippines. Founded in July 2026 by Mark Risen Caparas. Projects: AGAILA, ReColor and MyCCS.">
 <meta name="author" content="Mark Risen Caparas">
+<!-- VeloBuild has its own always-dark brand; this page does not use the portfolio's light/dark theme -->
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060913">
 <meta property="og:site_name" content="Mark Risen Caparas">
 <meta property="og:title" content="VeloBuild — technology that builds Filipino communities">
 <meta property="og:description" content="A Philippine nonprofit technology org that builds and donates software. Founded by Mark Risen Caparas, July 2026.">
@@ -14,265 +17,246 @@
 <meta property="og:url" content="https://markhasrisen.github.io/mark-profile/velobuild.html">
 <meta property="og:image" content="https://markhasrisen.github.io/mark-profile/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="risen-icon.png">
-<link rel="apple-touch-icon" href="risen-icon.png">
+<link rel="icon" type="image/svg+xml" href="assets/velobuild/velobuild-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/velobuild/velobuild-icon-32.png">
+<link rel="apple-touch-icon" href="assets/velobuild/velobuild-apple-touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <!-- Umami Analytics (same site ID as index.html) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c430ed29-4638-4371-a7b8-5b01b3f6dc9c"></script>
-<!-- Apply theme before first paint; same storage key as index.html so the choice carries across pages -->
-<script>(function(){var t=null;try{t=localStorage.getItem('mrc-v2-theme');}catch(e){}if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s ease,color .35s ease}
-/* Theme tokens: copied from index.html (keep all pages in sync) */
+/* VeloBuild brand ("glass"): always dark, emerald accent. Not the portfolio's tokens. */
 :root{
-  --bg:#f3f2ee;--white:#ffffff;
-  --ink:#121316;--ink-2:#34353a;--ink-3:#4a4b50;--ink-4:#64656b;
-  --accent:#2b45e0;--accent-dim:rgba(43,69,224,.08);--on-accent:#ffffff;--lime:#d4f25a;--on-lime:#121316;
-  --sage:#5a7a64;--sage-dim:rgba(90,122,100,.08);
-  --border:rgba(18,19,22,.10);--border-m:rgba(18,19,22,.18);
-  --shadow:0 2px 12px rgba(0,0,0,.04);
-  --shadow-lift:0 14px 36px rgba(0,0,0,.09);
-  --hero-glow:rgba(43,69,224,.08);--hero-dot:rgba(18,19,22,.06);
-  --nav-glass:rgba(243,242,238,.88);
-  /* dark panels (At a glance, MyCCS, CEO box): dark in both themes, same values as recolor.html's decision box */
-  --dl-bg:#121316;--dl-line:#2e3036;--dl-ink:#f3f2ee;--dl-muted:#a9aab0;--dl-accent:#8c9bff;
+  --vb-bg:#060913;
+  --vb-ink:#f4f6fb;--vb-ink-2:#c9d1e3;--vb-ink-3:#aeb7cc;--vb-ink-4:#8e98b0;
+  --vb-accent:#34d399;--vb-on-accent:#04130d;--vb-accent-soft:#6ee7b7;--vb-mint:#a7f3d0;
+  --vb-grad:linear-gradient(100deg,#6ee7b7 0%,#22d3ee 55%,#a78bfa 100%);
+  --vb-glass:rgba(255,255,255,.06);--vb-glass-line:rgba(255,255,255,.13);
+  --vb-line:rgba(255,255,255,.10);--vb-line-2:rgba(255,255,255,.15);--vb-org:rgba(255,255,255,.35);
+  color-scheme:dark;
 }
-:root[data-theme="dark"]{
-  --bg:#0e0f13;--white:#17181d;
-  --ink:#eceef2;--ink-2:#c3c6cf;--ink-3:#a9adb8;--ink-4:#9196a3;
-  --accent:#8c9bff;--accent-dim:rgba(140,155,255,.12);--on-accent:#0e0f13;--lime:#d4f25a;--on-lime:#121316;
-  --sage:#5ec47a;--sage-dim:rgba(94,196,122,.10);
-  --border:rgba(255,255,255,.08);--border-m:rgba(255,255,255,.15);
-  --shadow:0 2px 12px rgba(0,0,0,.22);
-  --shadow-lift:0 14px 36px rgba(0,0,0,.45);
-  --hero-glow:rgba(140,155,255,.10);--hero-dot:rgba(255,255,255,.05);
-  --nav-glass:rgba(14,15,19,.88);
-  --dl-bg:#1d1f26;--dl-line:#353843;
-}
-::selection{background:var(--accent);color:var(--on-accent)}
-html{scrollbar-color:var(--ink-4) transparent;scrollbar-width:thin}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--vb-bg)}
+body{background:var(--vb-bg);color:var(--vb-ink-2);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--vb-accent);color:var(--vb-on-accent)}
+html{scrollbar-color:#3b4257 transparent;scrollbar-width:thin}
+:focus-visible{outline:2px solid var(--vb-accent-soft);outline-offset:3px}
 h1,h2,h3{text-wrap:balance}
-p,li,dd{text-wrap:pretty}
+p,li{text-wrap:pretty}
 img{max-width:100%;display:block}
-a{color:inherit}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-new(root){z-index:2}
-.card-lift{transition:translate .22s ease,box-shadow .22s ease,border-color .22s ease}
-.card-lift:hover{translate:0 -3px;box-shadow:0 0 0 1px var(--border-m),var(--shadow-lift)}
-@media (hover:none){.card-lift:hover{translate:none}}
+a{color:var(--vb-ink);text-decoration:none}
+a:hover{color:var(--vb-accent-soft)}
 
-/* Layout */
+/* Page shell + background glow: radial gradients, no filter:blur (cheaper to scroll on phones) */
+/* the glow layer clips itself; the page wrapper must not clip, or the sticky menu stops sticking */
+.vb-page{position:relative;min-height:100vh}
+.vb-glow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.vb-glow i{position:absolute;width:1100px;height:1100px;border-radius:50%}
+.vb-glow i:nth-child(1){top:-560px;left:-520px;background:radial-gradient(closest-side,rgba(16,185,129,.30),rgba(16,185,129,.12) 45%,transparent)}
+.vb-glow i:nth-child(2){top:4%;right:-620px;background:radial-gradient(closest-side,rgba(124,58,237,.28),rgba(124,58,237,.11) 45%,transparent)}
+.vb-glow i:nth-child(3){top:34%;left:-560px;background:radial-gradient(closest-side,rgba(14,165,233,.22),rgba(14,165,233,.08) 45%,transparent)}
+.vb-glow i:nth-child(4){top:68%;right:-540px;background:radial-gradient(closest-side,rgba(16,185,129,.20),rgba(16,185,129,.07) 45%,transparent)}
+.vb-page > :not(.vb-glow):not(.vb-menu){position:relative;z-index:1}
+
+/* Shared */
 .vb-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 .vb-mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.vb-eyebrow{color:var(--accent);margin-bottom:12px}
-.vb-h2{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;line-height:1.05;color:var(--ink)}
-.vb-sec{padding:80px 0}
-.vb-band{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.vb-grad{background:var(--vb-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vb-glass{background:var(--vb-glass);border:1px solid var(--vb-glass-line);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 10px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+/* Without backdrop-filter, a more opaque fill keeps text readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .vb-glass{background:rgba(17,22,38,.92)}
+}
+.vb-eyebrow{color:var(--vb-accent-soft);margin-bottom:12px}
+.vb-h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.025em;line-height:1.05;color:var(--vb-ink)}
+.vb-sec{padding:72px 0}
 .vb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:32px}
-.vb-head-note{color:var(--ink-3)}
-.vb-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:background .15s,color .15s,border-color .15s}
-.vb-btn--solid{background:var(--accent);color:var(--on-accent)}
-.vb-btn--solid:hover{background:var(--ink);color:var(--bg)}
-.vb-btn--line{border-color:var(--ink);color:var(--ink)}
-.vb-btn--line:hover{border-color:var(--accent);color:var(--accent)}
-.vb-btn--ink{background:var(--ink);color:var(--bg)}
-.vb-btn--ink:hover{background:var(--accent);color:var(--on-accent)}
+.vb-head-note{color:var(--vb-ink-3)}
+.vb-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;line-height:1.2;transition:background .15s,color .15s,border-color .15s}
+.vb-btn--solid{background:var(--vb-accent);color:var(--vb-on-accent)}
+.vb-btn--solid:hover{background:var(--vb-accent-soft);color:var(--vb-on-accent)}
+.vb-btn--glass{color:var(--vb-ink)}
+.vb-btn--line{border:1px solid rgba(255,255,255,.3);color:var(--vb-ink)}
+.vb-btn--line:hover{border-color:var(--vb-accent-soft)}
+.vb-pill{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--vb-on-accent);color:var(--vb-accent-soft)}
+.vb-pill--line{background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--vb-ink-2);padding:3px 9px}
+.vb-link{font-weight:600;color:var(--vb-accent-soft);align-self:flex-start}
+.vb-link:hover{text-decoration:underline;text-underline-offset:3px}
 
-/* Top bar */
-.vb-skip{position:absolute;left:-9999px;top:12px;z-index:200;padding:8px 14px;background:var(--ink);color:var(--bg);border-radius:4px;font-size:12.5px}
+/* Slim portfolio bar */
+.vb-skip{position:absolute;left:-9999px;top:12px;z-index:200;padding:8px 14px;background:var(--vb-accent);color:var(--vb-on-accent);border-radius:999px;font-size:13px;font-weight:600}
 .vb-skip:focus{left:16px}
-.vb-bar{position:sticky;top:0;z-index:100;background:var(--nav-glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.vb-bar .vb-wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.vb-logo{font-family:'Inter Tight',sans-serif;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.02em;text-decoration:none}
-.vb-logo span{color:var(--accent)}
-.vb-bar-right{display:flex;align-items:center;gap:12px}
-.vb-bar-link{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;transition:color .18s}
-.vb-bar-link:hover{color:var(--accent)}
-#themeToggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink-3);transition:color .2s,border-color .2s}
-#themeToggle:hover{color:var(--accent);border-color:var(--accent)}
-.vb-bar .vb-btn{min-height:40px;padding:9px 16px;font-size:14px}
+.vb-top{border-bottom:1px solid rgba(255,255,255,.08);background:rgba(6,9,19,.6)}
+.vb-top .vb-wrap{padding-top:8px;padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vb-top a{font-size:11px;color:var(--vb-ink-3);min-height:32px;display:inline-flex;align-items:center}
+.vb-top a:hover{color:var(--vb-accent-soft)}
+.vb-top span{font-size:11px;color:var(--vb-ink-4)}
+
+/* Floating glass menu */
+.vb-menu{position:sticky;top:12px;z-index:100;margin-top:20px}
+.vb-menu nav{border-radius:999px;padding:10px 12px 10px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.vb-brand{display:inline-flex;align-items:center;gap:10px}
+.vb-brand svg{flex-shrink:0}
+.vb-brand b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--vb-ink);letter-spacing:-.02em}
+.vb-menu-links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.vb-menu-links a{min-height:44px;display:inline-flex;align-items:center}
+.vb-menu .vb-btn{padding:10px 18px;font-size:14px}
 
 /* Hero */
-.vb-hero{position:relative;isolation:isolate;padding:72px 0 64px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end}
-.vb-hero::before{content:'';position:absolute;inset:0 -32px;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 55% 60% at 22% 38%,var(--hero-glow),transparent 70%),
-             radial-gradient(var(--hero-dot) 1px,transparent 1.3px) 0 0/22px 22px;
-  -webkit-mask-image:radial-gradient(ellipse 70% 75% at 30% 45%,#000 30%,transparent 78%);
-          mask-image:radial-gradient(ellipse 70% 75% at 30% 45%,#000 30%,transparent 78%)}
+.vb-hero{padding-top:80px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .vb-hero-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:26px}
-.vb-hero-tags{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.vb-tag{background:var(--lime);color:var(--on-lime);padding:6px 10px;border-radius:4px}
-.vb-hero-meta{color:var(--ink-3)}
-.vb-title{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(44px,6vw,84px);line-height:.98;letter-spacing:-.04em;color:var(--ink)}
-.vb-title span{color:var(--accent)}
-.vb-sub{max-width:620px;font-size:19px;color:var(--ink-2)}
+.vb-hero-tag{align-self:flex-start;border-radius:999px;padding:7px 14px;color:var(--vb-mint)}
+.vb-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(44px,6.4vw,88px);line-height:.98;letter-spacing:-.035em;color:var(--vb-ink)}
+.vb-sub{max-width:600px;font-size:19px;color:var(--vb-ink-2)}
 .vb-ctas{display:flex;gap:12px;flex-wrap:wrap}
-.vb-glance{flex:1 1 300px;max-width:380px;background:var(--dl-bg);color:var(--dl-ink);border:1px solid var(--dl-line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
-.vb-glance > .vb-mono{color:var(--lime)}
-.vb-glance dl{display:flex;flex-direction:column;gap:12px}
-.vb-glance dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--dl-line);padding-bottom:12px}
-.vb-glance dt{color:var(--dl-muted)}
-.vb-glance dd{font-weight:600;text-align:right}
+.vb-glance{flex:1 1 300px;max-width:380px;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.vb-glance > .vb-mono{color:var(--vb-accent-soft)}
+.vb-glance dl{display:flex;flex-direction:column;gap:14px}
+.vb-glance dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--vb-line);padding-bottom:12px}
+.vb-glance dt{color:var(--vb-ink-4)}
+.vb-glance dd{font-weight:600;color:var(--vb-ink);text-align:right}
 .vb-founder{display:flex;align-items:center;gap:12px;padding-top:4px}
-.vb-founder img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.vb-founder img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(110,231,183,.6);flex-shrink:0}
 .vb-founder span{display:flex;flex-direction:column;line-height:1.3}
-.vb-founder b{font-weight:600}
-.vb-founder small{font-size:14px;color:var(--dl-muted)}
+.vb-founder b{font-weight:600;color:var(--vb-ink)}
+.vb-founder small{font-size:14px;color:var(--vb-ink-3)}
 
 /* Who we serve */
-.vb-serve{display:grid;grid-template-columns:repeat(4,1fr)}
-.vb-serve div{padding:28px 20px 28px 0;display:flex;flex-direction:column;gap:6px}
-.vb-serve .vb-mono{color:var(--ink-3)}
-.vb-serve b{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.vb-serve{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding-bottom:24px}
+.vb-serve div{border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:4px}
+.vb-serve .vb-mono{color:var(--vb-ink-4)}
+.vb-serve b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;line-height:1.25;color:var(--vb-ink)}
 
 /* 01 What we do */
-.vb-do{display:flex;flex-wrap:wrap;gap:40px 64px;padding-bottom:40px}
-.vb-do-head{flex:1 1 300px}
-.vb-focus{flex:999 1 560px;list-style:none;border-top:2px solid var(--ink)}
-.vb-focus li{display:flex;gap:24px;padding:20px 0;border-bottom:1px solid var(--border-m);flex-wrap:wrap}
-.vb-focus .vb-mono{color:var(--ink-3);width:36px;padding-top:5px}
-.vb-focus b{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:22px;width:140px;color:var(--ink)}
-.vb-focus span:last-child{flex:1 1 280px;color:var(--ink-2)}
+.vb-focus{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.vb-focus li{border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.vb-focus .vb-mono{color:var(--vb-accent-soft)}
+.vb-focus h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:var(--vb-ink)}
+.vb-focus p{font-size:15px;color:var(--vb-ink-2)}
 
 /* 02 Donated projects */
-.vb-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;margin-bottom:20px}
-.vb-proj{background:var(--white);border:1px solid var(--border-m);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-/* logo panels stay white in dark mode so the dark artwork stays visible (same exception as index.html) */
-.vb-proj-logo{background:#ffffff;border-bottom:1px solid var(--border-m);height:180px;display:flex;align-items:center;justify-content:center;position:relative;padding:20px}
-.vb-proj-logo img{height:110px;width:auto;max-width:100%}
-.vb-proj-logo .vb-pill{position:absolute;top:14px;left:14px}
-.vb-pill{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:var(--lime);color:var(--on-lime)}
-.vb-pill--line{background:#ffffff;color:#121316;border:1px solid #121316;padding:3px 8px}
-.vb-proj-body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:14px;flex-grow:1}
-.vb-proj h3{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.025em;line-height:1;color:var(--ink)}
-.vb-proj p{color:var(--ink-2);flex-grow:1}
-.vb-stack{font-size:12.5px;color:var(--ink-3)}
-.vb-led{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;border-top:1px dashed var(--border-m);padding-top:14px}
+.vb-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;margin-bottom:20px}
+.vb-proj{border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:18px}
+/* logos stay on white rounded panels so the artwork stays readable */
+.vb-proj-logo{position:relative;background:#ffffff;border-radius:16px;height:170px;display:flex;align-items:center;justify-content:center;padding:20px}
+.vb-proj-logo img{height:104px;width:auto;max-width:100%}
+.vb-proj-logo .vb-pill{position:absolute;top:12px;left:12px}
+.vb-proj-body{padding:4px 12px 12px;display:flex;flex-direction:column;gap:14px;flex-grow:1}
+.vb-proj h3,.vb-mc h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;line-height:1;color:var(--vb-ink)}
+.vb-proj p{color:var(--vb-ink-2);flex-grow:1}
+.vb-stack{font-size:12.5px;color:var(--vb-ink-3)}
+.vb-led{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;border-top:1px solid var(--vb-line);padding-top:14px}
 .vb-led-item{display:flex;align-items:center;gap:12px}
 .vb-led-item img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .vb-led-item > span{display:flex;flex-direction:column;line-height:1.3}
-.vb-led-item .vb-mono{font-size:11px;color:var(--ink-3)}
-.vb-led-item strong{font-size:15px;font-weight:600;color:var(--ink)}
-.vb-led-item em{font-style:normal;color:var(--ink-3);font-size:15px}
-.vb-link{font-weight:600;color:var(--accent);text-decoration:none;align-self:flex-start}
-.vb-link:hover{text-decoration:underline;text-underline-offset:3px}
-.vb-mc{background:var(--dl-bg);color:var(--dl-ink);border:1px solid var(--dl-line);border-radius:16px;padding:36px;display:flex;flex-wrap:wrap;gap:36px;align-items:center}
+.vb-led-item .vb-mono{font-size:11px;color:var(--vb-ink-4)}
+.vb-led-item strong{font-size:15px;font-weight:600;color:var(--vb-ink)}
+.vb-led-item em{font-style:normal;font-size:15px;color:var(--vb-ink-3)}
+.vb-mc{border-radius:24px;padding:36px;display:flex;flex-wrap:wrap;gap:36px;align-items:center}
 .vb-mc-text{flex:999 1 420px;display:flex;flex-direction:column;gap:16px}
 .vb-mc-pills{display:flex;gap:8px;flex-wrap:wrap}
-.vb-mc .vb-pill--line{background:transparent;color:var(--dl-muted);border-color:var(--dl-line)}
-.vb-mc h3{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:40px;letter-spacing:-.03em;line-height:1;color:var(--dl-ink)}
-.vb-mc h3 span{color:var(--dl-accent)}
-.vb-mc p{color:var(--dl-muted);max-width:560px}
-.vb-mc .vb-stack{color:var(--dl-muted)}
-.vb-mc .vb-led{border-top-color:var(--dl-line)}
-.vb-mc .vb-led-item .vb-mono{color:var(--dl-muted)}
-.vb-mc .vb-led-item strong{color:var(--dl-ink)}
-.vb-mc .vb-led-item em{color:var(--dl-muted)}
-.vb-mc .vb-link{color:var(--lime)}
-.vb-mc-fig{flex:1 1 340px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.vb-mc-phones{display:flex;gap:12px;justify-content:center;align-items:flex-end}
-.vb-mc-phones img{width:112px;height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
-.vb-mc-phones img:nth-child(2){width:128px}
+.vb-mc h3{font-size:40px}
+.vb-mc p{color:var(--vb-ink-2);max-width:560px}
+.vb-mc-fig{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.vb-mc-phones{display:flex;gap:10px;justify-content:center;align-items:flex-end;width:100%}
+.vb-mc-phones img{width:30%;max-width:112px;height:auto;border-radius:14px;border:3px solid rgba(255,255,255,.18)}
+.vb-mc-phones img:nth-child(2){width:34%;max-width:128px}
 .vb-mc-phones img:not(:nth-child(2)){translate:0 14px}
-.vb-mc-fig figcaption{font-size:12.5px;color:var(--dl-muted);margin-top:16px}
+.vb-mc-fig figcaption{font-size:12.5px;color:var(--vb-ink-3);margin-top:16px}
 
 /* 03 How we build */
-.vb-practices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.vb-practice{background:var(--white);border:1px solid var(--border-m);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.vb-practice h3{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:19px;color:var(--ink)}
-.vb-practice p{font-size:15px;color:var(--ink-2)}
-.vb-note{font-size:12.5px;color:var(--ink-3);margin-top:14px}
+.vb-practices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.vb-practice{border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.vb-practice h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;color:var(--vb-ink)}
+.vb-practice p{font-size:15px;color:var(--vb-ink-2)}
+.vb-note{font-size:12.5px;color:var(--vb-ink-4);margin-top:14px}
 
 /* 04 Leadership */
 .vb-execs{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
-.vb-exec{flex:1 1 300px;max-width:362px;background:var(--bg);border:1px solid var(--border-m);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:14px}
-.vb-exec-photo{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#2a2a2d}
+.vb-exec{flex:1 1 300px;max-width:362px;border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:14px}
+.vb-exec-photo{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#111827}
 .vb-exec-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
-.vb-exec-photo .vb-abbr{position:absolute;left:10px;bottom:10px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;background:#121316;color:#f3f2ee;padding:4px 9px;border-radius:4px}
-.vb-exec-photo .vb-pill{position:absolute;left:10px;top:10px}
+.vb-abbr{position:absolute;left:10px;bottom:10px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;background:rgba(6,9,19,.72);color:var(--vb-ink);padding:4px 10px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vb-founder-tag{position:absolute;left:10px;top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--vb-accent);color:var(--vb-on-accent);padding:3px 9px;border-radius:999px}
 .vb-person{display:flex;flex-direction:column;gap:2px;padding:0 8px 8px}
-.vb-person h3,.vb-person b{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.015em;line-height:1.25;color:var(--ink)}
-.vb-person span{font-size:14px;color:var(--ink-3)}
+.vb-person h3,.vb-person b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;line-height:1.25;color:var(--vb-ink)}
+.vb-person span{font-size:14px;color:var(--vb-ink-3)}
 .vb-team{margin-top:72px}
-.vb-team-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border-m);padding-top:32px;margin-bottom:8px}
-.vb-team-head h3{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:28px;letter-spacing:-.02em;color:var(--ink)}
+.vb-team-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-top:1px solid var(--vb-line);padding-top:32px}
+.vb-team-head h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:var(--vb-ink)}
 .vb-group{margin-top:28px}
-.vb-group > .vb-mono{color:var(--accent);margin-bottom:14px}
+.vb-group > .vb-mono{color:var(--vb-accent-soft);margin-bottom:14px}
 .vb-members{list-style:none;display:flex;flex-wrap:wrap;gap:16px}
-.vb-member{flex:1 1 170px;max-width:250px;background:var(--bg);border:1px solid var(--border-m);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:12px}
-/* dark studio backdrop, matching the team portraits, in both themes */
-.vb-member-photo{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#67676a 0%,#2a2a2d 45%,#141416 75%)}
+.vb-member{flex:1 1 170px;max-width:250px;border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:12px}
+.vb-member-photo{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#3b4257 0%,#161b2b 55%,#0b0f1c 80%)}
 .vb-member-photo img{width:100%;height:100%;object-fit:cover}
-.vb-initials{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:52px;letter-spacing:-.02em;color:#eceae3}
+.vb-initials{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:52px}
 .vb-member .vb-person{padding:0 6px 6px}
 .vb-member .vb-person b{font-size:17px}
 .vb-member .vb-person span{font-size:13.5px}
 
 /* 05 Org chart */
 .vb-org-ceo{display:flex;justify-content:center}
-.vb-org-ceo > div{background:var(--dl-bg);color:var(--dl-ink);border:1px solid var(--dl-line);border-radius:14px;padding:16px 26px;display:flex;align-items:center;gap:14px;min-width:260px}
+.vb-org-ceo > div{border-radius:18px;padding:16px 26px;display:flex;align-items:center;gap:14px;min-width:260px;border-color:rgba(110,231,183,.5)}
 .vb-org-ceo img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .vb-org-ceo span{display:flex;flex-direction:column;line-height:1.3}
-.vb-org-ceo .vb-mono{font-size:11px;color:var(--lime)}
-.vb-org-ceo b{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:19px}
+.vb-org-ceo .vb-mono{font-size:11px;color:var(--vb-accent-soft)}
+.vb-org-ceo b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;color:var(--vb-ink)}
 .vb-org-staff{display:grid;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr);align-items:center}
 .vb-org-staff-left{display:flex;align-items:center;justify-content:flex-end;padding:32px 0}
-.vb-org-line{background:var(--ink)}
-.vb-org-pmo{background:var(--white);border:1px solid var(--border-m);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;width:300px;max-width:100%}
-.vb-org-pmo .vb-mono{font-size:11px;color:var(--ink-3)}
-.vb-org-pmo h3{font-family:'Inter Tight',sans-serif;font-size:17px;font-weight:700;line-height:1.25;color:var(--ink)}
-.vb-org-pmo > span > span:last-child{font-size:13px;color:var(--ink-3)}
-.vb-chip{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:8px;padding:8px 10px}
+.vb-org-line{background:var(--vb-org)}
+.vb-org-pmo{border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;width:300px;max-width:100%}
+.vb-org-pmo > span:first-child{display:flex;flex-direction:column;gap:2px}
+.vb-org-pmo .vb-mono{font-size:11px;color:var(--vb-ink-4)}
+.vb-org-pmo h3{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;line-height:1.25;color:var(--vb-ink)}
+.vb-org-pmo > span:first-child > span:last-child{font-size:13px;color:var(--vb-ink-3)}
+.vb-chip{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px}
 .vb-chip img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 .vb-chip span{display:flex;flex-direction:column;line-height:1.3}
-.vb-chip b{font-size:14px;font-weight:600;color:var(--ink)}
-.vb-chip small{font-size:12.5px;color:var(--ink-3)}
+.vb-chip b{font-size:14px;font-weight:600;color:var(--vb-ink)}
+.vb-chip small{font-size:12.5px;color:var(--vb-ink-3)}
 .vb-org-bus{position:relative}
 .vb-org-bus > .vb-org-line{position:absolute;top:0;left:calc((100% - 96px) / 10);right:calc((100% - 96px) / 10);height:2px}
 .vb-offices{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .vb-office-col{display:flex;flex-direction:column;align-items:center}
-.vb-office{width:100%;background:var(--white);border:1px solid var(--border-m);border-top:4px solid var(--accent);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:16px;flex-grow:1}
-.vb-office-abbr{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--accent)}
-.vb-office h3{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:17px;line-height:1.25;color:var(--ink)}
-.vb-office-head{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.vb-office{width:100%;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px;flex-grow:1}
+.vb-office-abbr{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--vb-accent-soft)}
+.vb-office h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;line-height:1.25;color:var(--vb-ink)}
+.vb-office-head{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--vb-ink)}
 .vb-office-head img{width:32px;height:32px;border-radius:50%;object-fit:cover}
-.vb-office-head--open{color:var(--ink-3)}
-.vb-office-head--open i{width:32px;height:32px;border-radius:50%;border:1px dashed var(--ink-4)}
-.vb-depts{list-style:none;padding-left:12px;border-left:2px solid var(--border-m);display:flex;flex-direction:column;gap:14px}
-.vb-depts > li{font-size:14px;color:var(--ink-2);line-height:1.35}
-.vb-depts small{display:block;margin:6px 0 0 4px;padding-left:10px;border-left:2px solid var(--border-m);font-size:13px;color:var(--ink-3)}
+.vb-office-head--open{color:var(--vb-ink-3)}
+.vb-office-head--open i{width:32px;height:32px;border-radius:50%;border:1px dashed var(--vb-org)}
+.vb-depts{list-style:none;padding-left:12px;border-left:2px solid var(--vb-line-2);display:flex;flex-direction:column;gap:14px}
+.vb-depts > li{font-size:14px;color:var(--vb-ink-2);line-height:1.35}
+.vb-depts small{display:block;margin:6px 0 0 4px;padding-left:10px;border-left:2px solid var(--vb-line-2);font-size:13px;color:var(--vb-ink-3)}
 .vb-dept-members{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.vb-dept-members li{display:flex;flex-direction:column;background:var(--bg);border-radius:8px;padding:6px 10px;line-height:1.3}
-.vb-dept-members b{font-size:13.5px;font-weight:600;color:var(--ink)}
-.vb-dept-members span{font-size:12px;color:var(--ink-3)}
+.vb-dept-members li{display:flex;flex-direction:column;background:rgba(255,255,255,.06);border-radius:10px;padding:6px 10px;line-height:1.3}
+.vb-dept-members b{font-size:13.5px;font-weight:600;color:var(--vb-ink)}
+.vb-dept-members span{font-size:12px;color:var(--vb-ink-3)}
 
 /* 06 Get involved */
-.vb-involved{background:var(--accent);color:var(--on-accent)}
-.vb-involved .vb-mono{color:var(--on-accent);margin-bottom:14px}
-.vb-involved h2{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.035em;line-height:1;margin-bottom:36px}
-.vb-ask{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.vb-ask > div{background:var(--white);color:var(--ink);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.vb-ask .vb-mono{color:var(--ink-3);margin:0}
-.vb-ask h3{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1.2}
-.vb-ask p{color:var(--ink-2);flex-grow:1}
-.vb-ask .vb-btn{align-self:flex-start}
+.vb-involved{border-radius:32px;padding:48px;border-color:rgba(110,231,183,.35)}
+.vb-involved > .vb-mono{color:var(--vb-accent-soft);margin-bottom:14px}
+.vb-involved h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.03em;line-height:1;color:var(--vb-ink);margin-bottom:32px}
+.vb-ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
+.vb-ask > div{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.vb-ask .vb-mono{color:var(--vb-ink-4)}
+.vb-ask h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;line-height:1.2;color:var(--vb-ink)}
+.vb-ask p{color:var(--vb-ink-2);flex-grow:1}
+.vb-ask .vb-btn{align-self:flex-start;padding:12px 22px}
 
 /* Footer */
-.vb-foot .vb-wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px;color:var(--ink-3)}
-.vb-foot a{text-decoration:none;color:var(--ink-3);min-height:44px;display:inline-flex;align-items:center}
-.vb-foot a:hover{color:var(--accent)}
+.vb-foot{border-top:1px solid rgba(255,255,255,.08)}
+.vb-foot .vb-wrap{padding-top:28px;padding-bottom:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.vb-foot-brand{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vb-foot-brand b{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--vb-ink)}
+.vb-foot-brand .vb-mono{font-size:11px;color:var(--vb-ink-4)}
+.vb-foot a{font-size:12px;color:var(--vb-ink-3);min-height:44px;display:inline-flex;align-items:center}
+.vb-foot a:hover{color:var(--vb-accent-soft)}
 
 /* Responsive */
-@media(max-width:1000px){
-  .vb-practices{grid-template-columns:1fr 1fr}
-  .vb-serve{grid-template-columns:1fr 1fr}
-}
 /* Org chart: connector lines hide and the offices stack below 900px */
 @media(max-width:900px){
   .vb-org-line{display:none!important}
@@ -280,45 +264,37 @@ a{color:inherit}
   .vb-org-staff-left{justify-content:center;padding:0}
   .vb-offices{grid-template-columns:1fr 1fr;gap:16px}
 }
-@media(max-width:700px){
-  .vb-ask{grid-template-columns:1fr}
-  .vb-projects{grid-template-columns:1fr}
+@media(max-width:760px){
+  .vb-menu-links{gap:16px}
 }
 @media(max-width:600px){
   .vb-wrap{padding:0 16px}
   .vb-sec{padding:56px 0}
-  .vb-hero{padding:40px 0 48px;gap:32px}
-  .vb-hero::before{inset:0 -16px}
+  .vb-top span{display:none}
+  /* the menu scrolls away on phones (two rows would cover too much of the screen) */
+  .vb-menu{position:relative;top:auto;margin-top:12px}
+  .vb-menu nav{border-radius:24px;padding:10px 10px 10px 14px;gap:4px 12px}
+  .vb-menu-links{order:3;width:100%;justify-content:center;gap:24px;border-top:1px solid var(--vb-line)}
+  .vb-hero{padding-top:48px;padding-bottom:48px;gap:32px}
   .vb-sub{font-size:17px}
+  .vb-hero-tag{font-size:10.5px;letter-spacing:.04em;padding:7px 12px;border-radius:14px}
   .vb-glance{max-width:none}
-  .vb-bar-link span{display:none}
-  .vb-bar .vb-btn{padding:8px 14px;font-size:13px}
-  .vb-serve{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-  .vb-serve b{font-size:21px}
-  .vb-serve div{padding:20px 12px 20px 0}
-  .vb-focus li{gap:4px 16px;padding:16px 0}
-  .vb-focus b{width:auto;font-size:20px}
-  .vb-focus span:last-child{flex-basis:100%}
-  .vb-practices{grid-template-columns:1fr}
-  .vb-proj-body{padding:20px}
-  .vb-mc{padding:24px 20px}
+  .vb-serve b{font-size:19px}
+  .vb-serve div{padding:16px 16px}
+  .vb-proj-body{padding:4px 6px 8px}
+  .vb-mc{padding:24px 18px}
   .vb-mc h3{font-size:34px}
-  /* MyCCS phones scale with their container so they never push the page wider */
-  .vb-mc-fig{min-width:0}
-  .vb-mc-phones{gap:10px;width:100%}
-  .vb-mc-phones img{width:30%;max-width:112px}
-  .vb-mc-phones img:nth-child(2){width:34%;max-width:128px}
   .vb-offices{grid-template-columns:1fr}
-  /* officer and member cards: two per row; a last odd officer card stays centred (flex + justify-content:center) */
+  /* officer and member cards: two per row; a last odd officer card stays centred */
   .vb-member,.vb-exec{flex:0 0 calc(50% - 10px);max-width:calc(50% - 10px)}
-  .vb-exec{padding:8px;gap:10px;border-radius:14px}
+  .vb-exec{padding:8px;gap:10px;border-radius:18px}
   .vb-exec .vb-person{padding:0 4px 6px}
   .vb-exec .vb-person h3{font-size:16px}
   .vb-exec .vb-person span{font-size:13px}
   .vb-team{margin-top:48px}
-}
-@media(max-width:380px){
-  .vb-bar .vb-btn{display:none}
+  .vb-involved{padding:28px 18px;border-radius:24px}
+  .vb-ask > div{padding:22px}
+  .vb-ask h3{font-size:22px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -329,38 +305,43 @@ a{color:inherit}
 
 <a class="vb-skip" href="#main">Skip to content</a>
 
-<header class="vb-bar">
-  <div class="vb-wrap">
-    <a class="vb-logo" href="#main" aria-label="VeloBuild, back to top">VeloBuild<span>.</span></a>
-    <div class="vb-bar-right">
-      <a class="vb-bar-link" href="index.html#velobuild" aria-label="Back to portfolio">← <span>&nbsp;Back to portfolio</span></a>
-      <button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-        <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-      </button>
-      <a class="vb-btn vb-btn--ink" href="#involved">Get involved</a>
+<div class="vb-page">
+  <div class="vb-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="vb-top">
+    <div class="vb-wrap">
+      <a class="vb-mono" href="index.html">← Mark Risen Caparas · Portfolio</a>
+      <span class="vb-mono">A project page of markhasrisen.github.io</span>
     </div>
   </div>
-</header>
 
-<main id="main">
+  <header class="vb-menu vb-wrap">
+    <nav class="vb-glass" aria-label="VeloBuild">
+      <a class="vb-brand" href="#main" aria-label="VeloBuild, back to top">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><defs><linearGradient id="vbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7B7"></stop><stop offset="1" stop-color="#22D3EE"></stop></linearGradient></defs><rect width="30" height="30" rx="9" fill="url(#vbg)"></rect><path d="M8 9 L15 22 L22 9" fill="none" stroke="#04130D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <b>VeloBuild</b>
+      </a>
+      <div class="vb-menu-links">
+        <a href="#projects">Projects</a><a href="#team">Team</a><a href="#structure">Structure</a>
+      </div>
+      <a class="vb-btn vb-btn--solid" href="#involved">Get involved</a>
+    </nav>
+  </header>
 
-  <!-- HERO -->
-  <div class="vb-wrap">
-    <section class="vb-hero" aria-labelledby="vb-title">
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="vb-wrap vb-hero" aria-labelledby="vb-title">
       <div class="vb-hero-main">
-        <div class="vb-hero-tags">
-          <span class="vb-mono vb-tag">● Active · Nonprofit</span>
-          <span class="vb-mono vb-hero-meta">Philippines · Since July 2026</span>
-        </div>
-        <h1 id="vb-title" class="vb-title">Technology that builds <span>Filipino communities.</span></h1>
+        <span class="vb-mono vb-glass vb-hero-tag">● Active nonprofit · Philippines · Since 2026</span>
+        <h1 id="vb-title" class="vb-title">Technology that builds <span class="vb-grad">Filipino communities.</span></h1>
         <p class="vb-sub">VeloBuild builds and donates software that empowers underserved communities across the Philippines, bridging the digital divide for nonprofits, public schools, LGUs and community initiatives.</p>
         <div class="vb-ctas">
           <a class="vb-btn vb-btn--solid" href="#projects">See donated projects</a>
-          <a class="vb-btn vb-btn--line" href="#involved">Partner with us</a>
+          <a class="vb-btn vb-btn--glass vb-glass" href="#involved">Partner with us</a>
         </div>
       </div>
-      <aside class="vb-glance" aria-label="VeloBuild at a glance">
+      <aside class="vb-glass vb-glance" aria-label="VeloBuild at a glance">
         <span class="vb-mono">At a glance</span>
         <dl>
           <div><dt class="vb-mono">Founded</dt><dd>July 2026</dd></div>
@@ -374,362 +355,308 @@ a{color:inherit}
         </div>
       </aside>
     </section>
-  </div>
 
-  <!-- WHO WE SERVE -->
-  <section class="vb-band" aria-label="Who we serve">
-    <div class="vb-wrap vb-serve">
-      <div><span class="vb-mono">01 · We serve</span><b>Nonprofits</b></div>
-      <div><span class="vb-mono">02 · We serve</span><b>Public schools</b></div>
-      <div><span class="vb-mono">03 · We serve</span><b>LGUs</b></div>
-      <div><span class="vb-mono">04 · We serve</span><b>Community initiatives</b></div>
-    </div>
-  </section>
+    <!-- WHO WE SERVE -->
+    <section class="vb-wrap vb-serve" aria-label="Who we serve">
+      <div class="vb-glass"><span class="vb-mono">We serve</span><b>Nonprofits</b></div>
+      <div class="vb-glass"><span class="vb-mono">We serve</span><b>Public schools</b></div>
+      <div class="vb-glass"><span class="vb-mono">We serve</span><b>LGUs</b></div>
+      <div class="vb-glass"><span class="vb-mono">We serve</span><b>Community initiatives</b></div>
+    </section>
 
-  <!-- 01 WHAT WE DO -->
-  <section class="vb-sec" aria-labelledby="vb-do">
-    <div class="vb-wrap vb-do">
-      <div class="vb-do-head">
+    <!-- 01 WHAT WE DO -->
+    <section class="vb-sec" style="padding-top:88px" aria-labelledby="vb-do">
+      <div class="vb-wrap">
         <div class="vb-mono vb-eyebrow">01 — What we do</div>
-        <h2 id="vb-do" class="vb-h2">Five ways we put technology to work for the public good.</h2>
+        <h2 id="vb-do" class="vb-h2" style="margin-bottom:32px;max-width:640px">Five ways we put technology to work for the public good.</h2>
+        <ol class="vb-focus">
+          <li class="vb-glass"><span class="vb-mono">01</span><h3>Donate</h3><p>Donating custom software solutions to qualified nonprofit and community organizations.</p></li>
+          <li class="vb-glass"><span class="vb-mono">02</span><h3>Build</h3><p>Developing web, mobile and desktop applications for social impact.</p></li>
+          <li class="vb-glass"><span class="vb-mono">03</span><h3>Transform</h3><p>Supporting digital transformation initiatives for underserved sectors.</p></li>
+          <li class="vb-glass"><span class="vb-mono">04</span><h3>Connect</h3><p>Connecting technology professionals with meaningful volunteer opportunities.</p></li>
+          <li class="vb-glass"><span class="vb-mono">05</span><h3>Teach</h3><p>Promoting technology education, collaboration and innovation for the public good.</p></li>
+        </ol>
       </div>
-      <ol class="vb-focus">
-        <li><span class="vb-mono">01</span><b>Donate</b><span>Donating custom software solutions to qualified nonprofit and community organizations.</span></li>
-        <li><span class="vb-mono">02</span><b>Build</b><span>Developing web, mobile and desktop applications for social impact.</span></li>
-        <li><span class="vb-mono">03</span><b>Transform</b><span>Supporting digital transformation initiatives for underserved sectors.</span></li>
-        <li><span class="vb-mono">04</span><b>Connect</b><span>Connecting technology professionals with meaningful volunteer opportunities.</span></li>
-        <li><span class="vb-mono">05</span><b>Teach</b><span>Promoting technology education, collaboration and innovation for the public good.</span></li>
-      </ol>
-    </div>
-  </section>
+    </section>
 
-  <!-- 02 DONATED PROJECTS -->
-  <section id="projects" class="vb-sec" style="padding-top:0" aria-labelledby="vb-projects">
-    <div class="vb-wrap">
-      <div class="vb-head">
-        <div>
-          <div class="vb-mono vb-eyebrow">02 — Donated projects</div>
-          <h2 id="vb-projects" class="vb-h2">What we've built so far.</h2>
-        </div>
-        <span class="vb-mono vb-head-note">3 projects · 1 live · 1 pending · 1 in development</span>
-      </div>
-
-      <div class="vb-projects">
-        <article class="vb-proj card-lift">
-          <div class="vb-proj-logo">
-            <img src="agaila-logo.svg" alt="AGAILA logo" loading="lazy">
-            <span class="vb-pill">Live</span>
+    <!-- 02 DONATED PROJECTS -->
+    <section id="projects" class="vb-sec" aria-labelledby="vb-projects">
+      <div class="vb-wrap">
+        <div class="vb-head">
+          <div>
+            <div class="vb-mono vb-eyebrow">02 — Donated projects</div>
+            <h2 id="vb-projects" class="vb-h2">What we've built so far.</h2>
           </div>
-          <div class="vb-proj-body">
-            <h3>AGAILA</h3>
-            <p>A geospatial AI platform for Philippine environmental hazard detection and disaster risk reduction.</p>
-            <div class="vb-stack">React · Leaflet.js · Geospatial AI</div>
+          <span class="vb-mono vb-head-note">3 projects · 1 live · 1 pending · 1 in development</span>
+        </div>
+
+        <div class="vb-projects">
+          <article class="vb-glass vb-proj">
+            <div class="vb-proj-logo">
+              <img src="agaila-logo.svg" alt="AGAILA logo" loading="lazy">
+              <span class="vb-pill">Live</span>
+            </div>
+            <div class="vb-proj-body">
+              <h3>AGAILA</h3>
+              <p>A geospatial AI platform for Philippine environmental hazard detection and disaster risk reduction.</p>
+              <div class="vb-stack">React · Leaflet.js · Geospatial AI</div>
+              <div class="vb-led">
+                <div class="vb-led-item"><img src="assets/velobuild/team/alexis-john-rellon.jpg" alt="Alexis John Rellon" loading="lazy" width="36" height="36"><span><span class="vb-mono">Led by</span><span><strong>Alexis John Rellon</strong> <em>· Project lead</em></span></span></div>
+              </div>
+              <a class="vb-link" href="https://agaila-ph.vercel.app/" target="_blank" rel="noopener noreferrer">View live site ↗</a>
+            </div>
+          </article>
+
+          <article class="vb-glass vb-proj">
+            <div class="vb-proj-logo">
+              <img src="recolor-logo.svg" alt="ReColor logo" loading="lazy">
+              <span class="vb-pill">Google Play · Pending</span>
+            </div>
+            <div class="vb-proj-body">
+              <h3>ReColor</h3>
+              <p>A mobile vision assistive app for color blind users: real-time color remapping, CVD simulation and Ishihara screening. Best CS Thesis.</p>
+              <div class="vb-stack">Android · React Native · Skia</div>
+              <div class="vb-led">
+                <div class="vb-led-item"><img src="assets/velobuild/team/mark-risen-caparas.jpg" alt="Mark Risen Caparas" loading="lazy" width="36" height="36"><span><span class="vb-mono">Led by</span><span><strong>Mark Risen Caparas</strong> <em>· Project lead</em></span></span></div>
+              </div>
+              <a class="vb-link" href="recolor.html">Read the case study →</a>
+            </div>
+          </article>
+        </div>
+
+        <article class="vb-glass vb-mc">
+          <div class="vb-mc-text">
+            <div class="vb-mc-pills">
+              <span class="vb-pill">In development</span>
+              <span class="vb-pill vb-pill--line">Proprietary · Private</span>
+            </div>
+            <h3>My<span class="vb-grad">CCS</span></h3>
+            <p>A centralized, mobile-first platform for LPU-Cavite's CS/IT department: the hub for student orgs, department events and professional certification programs (CompTIA, Cisco, SAP, Certiport). Built under Agile, with the MVP focused on frictionless event registration and robust content governance.</p>
+            <div class="vb-stack">Mobile-first · Agile / Scrum · LPU-Cavite</div>
             <div class="vb-led">
-              <div class="vb-led-item"><img src="assets/velobuild/team/alexis-john-rellon.jpg" alt="Alexis John Rellon" loading="lazy" width="36" height="36"><span><span class="vb-mono">Led by</span><span><strong>Alexis John Rellon</strong> <em>· Project lead</em></span></span></div>
+              <div class="vb-led-item"><img src="assets/velobuild/team/mark-risen-caparas.jpg" alt="Mark Risen Caparas" loading="lazy" width="36" height="36"><span><span class="vb-mono">Led by</span><span><strong>Mark Risen Caparas</strong> <em>· Product Owner</em></span></span></div>
+              <div class="vb-led-item"><img src="assets/velobuild/team/alexis-john-rellon.jpg" alt="Alexis John Rellon" loading="lazy" width="36" height="36"><span><span class="vb-mono">Led by</span><span><strong>Alexis John Rellon</strong> <em>· Tech lead</em></span></span></div>
             </div>
-            <a class="vb-link" href="https://agaila-ph.vercel.app/" target="_blank" rel="noopener noreferrer">View live site ↗</a>
+            <a class="vb-link" href="index.html#myccs">See the product case study →</a>
           </div>
-        </article>
-
-        <article class="vb-proj card-lift">
-          <div class="vb-proj-logo">
-            <img src="recolor-logo.svg" alt="ReColor logo" loading="lazy">
-            <span class="vb-pill vb-pill--line">Google Play · Pending</span>
-          </div>
-          <div class="vb-proj-body">
-            <h3>ReColor</h3>
-            <p>A mobile vision assistive app for color blind users: real-time color remapping, CVD simulation and Ishihara screening. Best CS Thesis.</p>
-            <div class="vb-stack">Android · React Native · Skia</div>
-            <div class="vb-led">
-              <div class="vb-led-item"><img src="assets/velobuild/team/mark-risen-caparas.jpg" alt="Mark Risen Caparas" loading="lazy" width="36" height="36"><span><span class="vb-mono">Led by</span><span><strong>Mark Risen Caparas</strong> <em>· Project lead</em></span></span></div>
+          <figure class="vb-mc-fig">
+            <div class="vb-mc-phones">
+              <img src="myccs/home-feed.webp" alt="MyCCS home feed screen, design draft" loading="lazy">
+              <img src="myccs/qr-id.webp" alt="MyCCS student QR ID screen, design draft" loading="lazy">
+              <img src="myccs/offline-scanner.webp" alt="MyCCS offline attendance scanner screen, design draft" loading="lazy">
             </div>
-            <a class="vb-link" href="recolor.html">Read the case study →</a>
-          </div>
+            <figcaption>Design draft · sample data</figcaption>
+          </figure>
         </article>
       </div>
+    </section>
 
-      <article class="vb-mc">
-        <div class="vb-mc-text">
-          <div class="vb-mc-pills">
-            <span class="vb-pill">In development</span>
-            <span class="vb-pill vb-pill--line">Proprietary · Private</span>
-          </div>
-          <h3>My<span>CCS</span></h3>
-          <p>A centralized, mobile-first platform for LPU-Cavite's CS/IT department: the hub for student orgs, department events and professional certification programs (CompTIA, Cisco, SAP, Certiport). Built under Agile, with the MVP focused on frictionless event registration and robust content governance.</p>
-          <div class="vb-stack">Mobile-first · Agile / Scrum · LPU-Cavite</div>
-          <div class="vb-led">
-            <div class="vb-led-item"><img src="assets/velobuild/team/mark-risen-caparas.jpg" alt="Mark Risen Caparas" loading="lazy" width="36" height="36"><span><span class="vb-mono">Led by</span><span><strong>Mark Risen Caparas</strong> <em>· Product Owner</em></span></span></div>
-            <div class="vb-led-item"><img src="assets/velobuild/team/alexis-john-rellon.jpg" alt="Alexis John Rellon" loading="lazy" width="36" height="36"><span><span class="vb-mono">Led by</span><span><strong>Alexis John Rellon</strong> <em>· Tech lead</em></span></span></div>
-          </div>
-          <a class="vb-link" href="index.html#myccs">See the product case study →</a>
+    <!-- 03 HOW WE BUILD -->
+    <section class="vb-sec" style="padding-top:24px" aria-labelledby="vb-build">
+      <div class="vb-wrap">
+        <div class="vb-mono vb-eyebrow">03 — How we build</div>
+        <h2 id="vb-build" class="vb-h2" style="margin-bottom:28px">Shipped like a product, not a favor.</h2>
+        <div class="vb-practices">
+          <div class="vb-glass vb-practice"><h3>Spec-driven</h3><p>Each feature ships against a written spec.</p></div>
+          <div class="vb-glass vb-practice"><h3>Ticketed work</h3><p>Jira-ticketed branches and commits with CI/CD quality gates.</p></div>
+          <div class="vb-glass vb-practice"><h3>Bug log</h3><p>Every bug is logged so its root cause is fixed once.</p></div>
+          <div class="vb-glass vb-practice"><h3>Shortcut ledger</h3><p>Every MVP shortcut stays visible, with a trigger for when to upgrade it.</p></div>
         </div>
-        <figure class="vb-mc-fig">
-          <div class="vb-mc-phones">
-            <img src="myccs/home-feed.webp" alt="MyCCS home feed screen, design draft" loading="lazy">
-            <img src="myccs/qr-id.webp" alt="MyCCS student QR ID screen, design draft" loading="lazy">
-            <img src="myccs/offline-scanner.webp" alt="MyCCS offline attendance scanner screen, design draft" loading="lazy">
-          </div>
-          <figcaption>Design draft · sample data</figcaption>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- 03 HOW WE BUILD -->
-  <section class="vb-sec" style="padding-top:24px" aria-labelledby="vb-build">
-    <div class="vb-wrap">
-      <div class="vb-mono vb-eyebrow">03 — How we build</div>
-      <h2 id="vb-build" class="vb-h2" style="margin-bottom:28px">Shipped like a product, not a favor.</h2>
-      <div class="vb-practices">
-        <div class="vb-practice card-lift"><h3>Spec-driven</h3><p>Each feature ships against a written spec.</p></div>
-        <div class="vb-practice card-lift"><h3>Ticketed work</h3><p>Jira-ticketed branches and commits with CI/CD quality gates.</p></div>
-        <div class="vb-practice card-lift"><h3>Bug log</h3><p>Every bug is logged so its root cause is fixed once.</p></div>
-        <div class="vb-practice card-lift"><h3>Shortcut ledger</h3><p>Every MVP shortcut stays visible, with a trigger for when to upgrade it.</p></div>
+        <p class="vb-note">Practices from the MyCCS build</p>
       </div>
-      <p class="vb-note">Practices from the MyCCS build</p>
-    </div>
-  </section>
+    </section>
 
-  <!-- 04 LEADERSHIP -->
-  <section id="team" class="vb-sec vb-band" aria-labelledby="vb-team">
-    <div class="vb-wrap">
-      <div class="vb-head">
-        <div>
-          <div class="vb-mono vb-eyebrow">04 — Leadership</div>
-          <h2 id="vb-team" class="vb-h2">The team behind VeloBuild.</h2>
+    <!-- 04 LEADERSHIP -->
+    <section id="team" class="vb-sec" aria-labelledby="vb-team">
+      <div class="vb-wrap">
+        <div class="vb-head">
+          <div>
+            <div class="vb-mono vb-eyebrow">04 — Leadership</div>
+            <h2 id="vb-team" class="vb-h2">The team behind VeloBuild.</h2>
+          </div>
+          <span class="vb-mono vb-head-note">Executive team · 5 officers</span>
         </div>
-        <span class="vb-mono vb-head-note">Executive team · 5 officers</span>
+
+        <!-- CFO card hidden until the seat is filled; the org chart below shows it as "To be elected" -->
+        <div class="vb-execs">
+          <div class="vb-glass vb-exec">
+            <div class="vb-exec-photo"><img src="assets/velobuild/team/mark-risen-caparas.jpg" alt="Mark Risen Caparas, Chief Executive Officer" loading="lazy"><span class="vb-founder-tag">Founder</span><span class="vb-abbr">CEO</span></div>
+            <div class="vb-person"><h3>Mark Risen Caparas</h3><span>Chief Executive Officer</span></div>
+          </div>
+          <div class="vb-glass vb-exec">
+            <div class="vb-exec-photo"><img src="assets/velobuild/team/alexis-john-rellon.jpg" alt="Alexis John Rellon, Chief Technology Officer" loading="lazy"><span class="vb-abbr">CTO</span></div>
+            <div class="vb-person"><h3>Alexis John Rellon</h3><span>Chief Technology Officer</span></div>
+          </div>
+          <div class="vb-glass vb-exec">
+            <div class="vb-exec-photo"><img src="assets/velobuild/team/justine-deluana.jpg" alt="Justine Deluana, Chief Operating Officer" loading="lazy"><span class="vb-abbr">COO</span></div>
+            <div class="vb-person"><h3>Justine Deluana</h3><span>Chief Operating Officer</span></div>
+          </div>
+          <div class="vb-glass vb-exec">
+            <div class="vb-exec-photo"><img src="assets/velobuild/team/stephen-lacsa.jpg" alt="Stephen Lacsa, Chief Product Officer" loading="lazy"><span class="vb-abbr">CPO</span></div>
+            <div class="vb-person"><h3>Stephen Lacsa</h3><span>Chief Product Officer</span></div>
+          </div>
+          <div class="vb-glass vb-exec">
+            <div class="vb-exec-photo"><img src="assets/velobuild/team/novy-chariz-tablac.jpg" alt="Novy Chariz Tablac, Chief Community Officer" loading="lazy"><span class="vb-abbr">CCO</span></div>
+            <div class="vb-person"><h3>Novy Chariz Tablac</h3><span>Chief Community Officer</span></div>
+          </div>
+        </div>
+
+        <div class="vb-team">
+          <div class="vb-team-head">
+            <h3>Meet the team</h3>
+            <span class="vb-mono vb-head-note">Members · 8</span>
+          </div>
+
+          <div class="vb-group">
+            <div class="vb-mono">Project Management Office · under the CEO</div>
+            <ul class="vb-members">
+              <li class="vb-glass vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/theophilus-nueva.jpg" alt="Theophilus Nueva, PMO Coordinator" loading="lazy"></div><div class="vb-person"><b>Theophilus Nueva</b><span>PMO Coordinator</span></div></li>
+            </ul>
+          </div>
+
+          <div class="vb-group">
+            <div class="vb-mono">Technology · under the CTO</div>
+            <ul class="vb-members">
+              <li class="vb-glass vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/johann-nikkolai-cepeda.jpg" alt="Johann Nikkolai Cepeda, Fullstack Engineer" loading="lazy"></div><div class="vb-person"><b>Johann Nikkolai Cepeda</b><span>Fullstack Engineer</span></div></li>
+              <li class="vb-glass vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/cj-vhert-rojo.jpg" alt="Cj Vhert Rojo, Fullstack Engineer" loading="lazy"></div><div class="vb-person"><b>Cj Vhert Rojo</b><span>Fullstack Engineer</span></div></li>
+              <li class="vb-glass vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/jaermaine-domingcil.jpg" alt="Jaermaine Domingcil, DevOps" loading="lazy"></div><div class="vb-person"><b>Jaermaine Domingcil</b><span>DevOps</span></div></li>
+              <li class="vb-glass vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/lance-christian-romero.jpg" alt="Lance Christian Romero, Quality Assurance" loading="lazy"></div><div class="vb-person"><b>Lance Christian Romero</b><span>Quality Assurance</span></div></li>
+              <li class="vb-glass vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/romuel-borja.jpg" alt="Romuel Borja, Quality Assurance" loading="lazy"></div><div class="vb-person"><b>Romuel Borja</b><span>Quality Assurance</span></div></li>
+              <li class="vb-glass vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/angelo-mark-xyz-fabian.jpg" alt="Angelo Mark Xyz Fabian, Quality Assurance" loading="lazy"></div><div class="vb-person"><b>Angelo Mark Xyz Fabian</b><span>Quality Assurance</span></div></li>
+            </ul>
+          </div>
+
+          <div class="vb-group">
+            <div class="vb-mono">Product · under the CPO</div>
+            <ul class="vb-members">
+              <li class="vb-glass vb-member"><div class="vb-member-photo"><span class="vb-initials vb-grad" aria-hidden="true">JL</span></div><div class="vb-person"><b>Jazztin Legaspi</b><span>UI/UX Designer</span></div></li>
+            </ul>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <!-- CFO card hidden until the seat is filled; the org chart below shows it as "To be elected" -->
-      <div class="vb-execs">
-        <div class="vb-exec card-lift">
-          <div class="vb-exec-photo"><img src="assets/velobuild/team/mark-risen-caparas.jpg" alt="Mark Risen Caparas, Chief Executive Officer" loading="lazy"><span class="vb-pill">Founder</span><span class="vb-abbr">CEO</span></div>
-          <div class="vb-person"><h3>Mark Risen Caparas</h3><span>Chief Executive Officer</span></div>
-        </div>
-        <div class="vb-exec card-lift">
-          <div class="vb-exec-photo"><img src="assets/velobuild/team/alexis-john-rellon.jpg" alt="Alexis John Rellon, Chief Technology Officer" loading="lazy"><span class="vb-abbr">CTO</span></div>
-          <div class="vb-person"><h3>Alexis John Rellon</h3><span>Chief Technology Officer</span></div>
-        </div>
-        <div class="vb-exec card-lift">
-          <div class="vb-exec-photo"><img src="assets/velobuild/team/justine-deluana.jpg" alt="Justine Deluana, Chief Operating Officer" loading="lazy"><span class="vb-abbr">COO</span></div>
-          <div class="vb-person"><h3>Justine Deluana</h3><span>Chief Operating Officer</span></div>
-        </div>
-        <div class="vb-exec card-lift">
-          <div class="vb-exec-photo"><img src="assets/velobuild/team/stephen-lacsa.jpg" alt="Stephen Lacsa, Chief Product Officer" loading="lazy"><span class="vb-abbr">CPO</span></div>
-          <div class="vb-person"><h3>Stephen Lacsa</h3><span>Chief Product Officer</span></div>
-        </div>
-        <div class="vb-exec card-lift">
-          <div class="vb-exec-photo"><img src="assets/velobuild/team/novy-chariz-tablac.jpg" alt="Novy Chariz Tablac, Chief Community Officer" loading="lazy"><span class="vb-abbr">CCO</span></div>
-          <div class="vb-person"><h3>Novy Chariz Tablac</h3><span>Chief Community Officer</span></div>
-        </div>
-      </div>
-
-      <div class="vb-team">
-        <div class="vb-team-head">
-          <h3>Meet the team</h3>
-          <span class="vb-mono vb-head-note">Members · 8</span>
+    <!-- 05 HOW WE'RE ORGANIZED -->
+    <section id="structure" class="vb-sec" aria-labelledby="vb-structure">
+      <div class="vb-wrap">
+        <div class="vb-head" style="margin-bottom:56px">
+          <div>
+            <div class="vb-mono vb-eyebrow">05 — How we're organized</div>
+            <h2 id="vb-structure" class="vb-h2">Our structure.</h2>
+          </div>
+          <p style="max-width:440px;color:var(--vb-ink-2)">The CEO leads five executive offices, each with its own departments.</p>
         </div>
 
-        <div class="vb-group">
-          <div class="vb-mono">Project Management Office · under the CEO</div>
-          <ul class="vb-members">
-            <li class="vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/theophilus-nueva.jpg" alt="Theophilus Nueva, PMO Coordinator" loading="lazy"></div><div class="vb-person"><b>Theophilus Nueva</b><span>PMO Coordinator</span></div></li>
+        <div class="vb-org-ceo">
+          <div class="vb-glass">
+            <img src="assets/velobuild/team/mark-risen-caparas.jpg" alt="Mark Risen Caparas" loading="lazy" width="48" height="48">
+            <span><span class="vb-mono">CEO · Chief Executive Officer</span><b>Mark Risen Caparas</b></span>
+          </div>
+        </div>
+
+        <div class="vb-org-staff">
+          <div class="vb-org-staff-left">
+            <div class="vb-glass vb-org-pmo">
+              <span><span class="vb-mono">Office of the CEO</span><h3>Project Management Office (PMO)</h3><span>Head: Mark Risen Caparas</span></span>
+              <span class="vb-chip"><img src="assets/velobuild/team/theophilus-nueva.jpg" alt="Theophilus Nueva" loading="lazy" width="30" height="30"><span><b>Theophilus Nueva</b><small>PMO Coordinator</small></span></span>
+            </div>
+            <span class="vb-org-line" aria-hidden="true" style="width:48px;height:2px;flex-shrink:0"></span>
+          </div>
+          <div class="vb-org-line" aria-hidden="true" style="width:2px;align-self:stretch"></div>
+          <div></div>
+        </div>
+        <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px;margin:0 auto"></div>
+
+        <div class="vb-org-bus">
+          <div class="vb-org-line" aria-hidden="true"></div>
+          <ul class="vb-offices">
+            <li class="vb-office-col">
+              <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px"></div>
+              <div class="vb-glass vb-office">
+                <div><div class="vb-office-abbr">COO</div><h3>Chief Operating Officer</h3></div>
+                <div class="vb-office-head"><img src="assets/velobuild/team/justine-deluana.jpg" alt="Justine Deluana" loading="lazy" width="32" height="32">Justine Deluana</div>
+                <ul class="vb-depts"><li>Human Resources</li><li>Administration</li></ul>
+              </div>
+            </li>
+            <li class="vb-office-col">
+              <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px"></div>
+              <div class="vb-glass vb-office">
+                <div><div class="vb-office-abbr">CTO</div><h3>Chief Technology Officer</h3></div>
+                <div class="vb-office-head"><img src="assets/velobuild/team/alexis-john-rellon.jpg" alt="Alexis John Rellon" loading="lazy" width="32" height="32">Alexis John Rellon</div>
+                <ul class="vb-depts">
+                  <li>Engineering<ul class="vb-dept-members"><li><b>Johann Nikkolai Cepeda</b><span>Fullstack Engineer</span></li><li><b>Cj Vhert Rojo</b><span>Fullstack Engineer</span></li></ul></li>
+                  <li>Quality Assurance<ul class="vb-dept-members"><li><b>Lance Christian Romero</b><span>QA</span></li><li><b>Romuel Borja</b><span>QA</span></li><li><b>Angelo Mark Xyz Fabian</b><span>QA</span></li></ul></li>
+                  <li>DevOps<ul class="vb-dept-members"><li><b>Jaermaine Domingcil</b><span>DevOps</span></li></ul></li>
+                  <li>Infrastructure</li>
+                </ul>
+              </div>
+            </li>
+            <li class="vb-office-col">
+              <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px"></div>
+              <div class="vb-glass vb-office">
+                <div><div class="vb-office-abbr">CPO</div><h3>Chief Product Officer</h3></div>
+                <div class="vb-office-head"><img src="assets/velobuild/team/stephen-lacsa.jpg" alt="Stephen Lacsa" loading="lazy" width="32" height="32">Stephen Lacsa</div>
+                <ul class="vb-depts">
+                  <li>Product Management</li>
+                  <li>UI/UX Design<ul class="vb-dept-members"><li><b>Jazztin Legaspi</b><span>UI/UX Designer</span></li></ul></li>
+                  <li>Research</li>
+                </ul>
+              </div>
+            </li>
+            <li class="vb-office-col">
+              <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px"></div>
+              <div class="vb-glass vb-office">
+                <div><div class="vb-office-abbr">CCO</div><h3>Chief Community Officer</h3></div>
+                <div class="vb-office-head"><img src="assets/velobuild/team/novy-chariz-tablac.jpg" alt="Novy Chariz Tablac" loading="lazy" width="32" height="32">Novy Chariz Tablac</div>
+                <ul class="vb-depts"><li>Partnerships</li><li>Client Success</li><li>Community Outreach</li><li>Marketing &amp; Communications</li></ul>
+              </div>
+            </li>
+            <li class="vb-office-col">
+              <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px"></div>
+              <div class="vb-glass vb-office">
+                <div><div class="vb-office-abbr">CFO</div><h3>Chief Financial Officer</h3></div>
+                <div class="vb-office-head vb-office-head--open"><i aria-hidden="true"></i>To be elected</div>
+                <ul class="vb-depts"><li>Finance</li><li>Chief Legal Officer (CLO)<small>Legal &amp; Compliance</small></li></ul>
+              </div>
+            </li>
           </ul>
         </div>
-
-        <div class="vb-group">
-          <div class="vb-mono">Technology · under the CTO</div>
-          <ul class="vb-members">
-            <li class="vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/johann-nikkolai-cepeda.jpg" alt="Johann Nikkolai Cepeda, Fullstack Engineer" loading="lazy"></div><div class="vb-person"><b>Johann Nikkolai Cepeda</b><span>Fullstack Engineer</span></div></li>
-            <li class="vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/cj-vhert-rojo.jpg" alt="Cj Vhert Rojo, Fullstack Engineer" loading="lazy"></div><div class="vb-person"><b>Cj Vhert Rojo</b><span>Fullstack Engineer</span></div></li>
-            <li class="vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/jaermaine-domingcil.jpg" alt="Jaermaine Domingcil, DevOps" loading="lazy"></div><div class="vb-person"><b>Jaermaine Domingcil</b><span>DevOps</span></div></li>
-            <li class="vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/lance-christian-romero.jpg" alt="Lance Christian Romero, Quality Assurance" loading="lazy"></div><div class="vb-person"><b>Lance Christian Romero</b><span>Quality Assurance</span></div></li>
-            <li class="vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/romuel-borja.jpg" alt="Romuel Borja, Quality Assurance" loading="lazy"></div><div class="vb-person"><b>Romuel Borja</b><span>Quality Assurance</span></div></li>
-            <li class="vb-member"><div class="vb-member-photo"><img src="assets/velobuild/team/angelo-mark-xyz-fabian.jpg" alt="Angelo Mark Xyz Fabian, Quality Assurance" loading="lazy"></div><div class="vb-person"><b>Angelo Mark Xyz Fabian</b><span>Quality Assurance</span></div></li>
-          </ul>
-        </div>
-
-        <div class="vb-group">
-          <div class="vb-mono">Product · under the CPO</div>
-          <ul class="vb-members">
-            <li class="vb-member"><div class="vb-member-photo"><span class="vb-initials" aria-hidden="true">JL</span></div><div class="vb-person"><b>Jazztin Legaspi</b><span>UI/UX Designer</span></div></li>
-          </ul>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 05 HOW WE'RE ORGANIZED -->
-  <section id="structure" class="vb-sec" aria-labelledby="vb-structure">
-    <div class="vb-wrap">
-      <div class="vb-head" style="margin-bottom:56px">
-        <div>
-          <div class="vb-mono vb-eyebrow">05 — How we're organized</div>
-          <h2 id="vb-structure" class="vb-h2">Our structure.</h2>
-        </div>
-        <p style="max-width:440px;color:var(--ink-2)">The CEO leads five executive offices, each with its own departments.</p>
-      </div>
-
-      <div class="vb-org-ceo">
-        <div>
-          <img src="assets/velobuild/team/mark-risen-caparas.jpg" alt="Mark Risen Caparas" loading="lazy" width="48" height="48">
-          <span><span class="vb-mono">CEO · Chief Executive Officer</span><b>Mark Risen Caparas</b></span>
-        </div>
-      </div>
-
-      <div class="vb-org-staff">
-        <div class="vb-org-staff-left">
-          <div class="vb-org-pmo">
-            <span style="display:flex;flex-direction:column;gap:2px"><span class="vb-mono">Office of the CEO</span><h3>Project Management Office (PMO)</h3><span>Head: Mark Risen Caparas</span></span>
-            <span class="vb-chip"><img src="assets/velobuild/team/theophilus-nueva.jpg" alt="Theophilus Nueva" loading="lazy" width="30" height="30"><span><b>Theophilus Nueva</b><small>PMO Coordinator</small></span></span>
+    <!-- 06 GET INVOLVED -->
+    <section id="involved" class="vb-sec" style="padding-bottom:88px" aria-labelledby="vb-involved">
+      <div class="vb-wrap">
+        <div class="vb-glass vb-involved">
+          <div class="vb-mono">06 — Get involved</div>
+          <h2 id="vb-involved">Build <span class="vb-grad">with us.</span></h2>
+          <div class="vb-ask">
+            <div class="vb-glass">
+              <span class="vb-mono">For organizations</span>
+              <h3>Need software for your cause?</h3>
+              <p>We donate custom software to qualified nonprofit and community organizations. Tell us about the problem you're working on.</p>
+              <a class="vb-btn vb-btn--solid" href="mailto:caparasmarkrisen.mrc@gmail.com?subject=VeloBuild%20%E2%80%94%20Request%20for%20support">Request support</a>
+            </div>
+            <div class="vb-glass">
+              <span class="vb-mono">For tech professionals</span>
+              <h3>Want your skills to matter more?</h3>
+              <p>We connect developers, designers and PMs with meaningful volunteer work on real social-impact projects.</p>
+              <a class="vb-btn vb-btn--line" href="mailto:caparasmarkrisen.mrc@gmail.com?subject=VeloBuild%20%E2%80%94%20Volunteering">Volunteer with us</a>
+            </div>
           </div>
-          <span class="vb-org-line" aria-hidden="true" style="width:48px;height:2px;flex-shrink:0"></span>
         </div>
-        <div class="vb-org-line" aria-hidden="true" style="width:2px;align-self:stretch"></div>
-        <div></div>
       </div>
-      <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px;margin:0 auto"></div>
+    </section>
 
-      <div class="vb-org-bus">
-        <div class="vb-org-line" aria-hidden="true"></div>
-        <ul class="vb-offices">
-          <li class="vb-office-col">
-            <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px"></div>
-            <div class="vb-office">
-              <div><div class="vb-office-abbr">COO</div><h3>Chief Operating Officer</h3></div>
-              <div class="vb-office-head"><img src="assets/velobuild/team/justine-deluana.jpg" alt="Justine Deluana" loading="lazy" width="32" height="32">Justine Deluana</div>
-              <ul class="vb-depts"><li>Human Resources</li><li>Administration</li></ul>
-            </div>
-          </li>
-          <li class="vb-office-col">
-            <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px"></div>
-            <div class="vb-office">
-              <div><div class="vb-office-abbr">CTO</div><h3>Chief Technology Officer</h3></div>
-              <div class="vb-office-head"><img src="assets/velobuild/team/alexis-john-rellon.jpg" alt="Alexis John Rellon" loading="lazy" width="32" height="32">Alexis John Rellon</div>
-              <ul class="vb-depts">
-                <li>Engineering<ul class="vb-dept-members"><li><b>Johann Nikkolai Cepeda</b><span>Fullstack Engineer</span></li><li><b>Cj Vhert Rojo</b><span>Fullstack Engineer</span></li></ul></li>
-                <li>Quality Assurance<ul class="vb-dept-members"><li><b>Lance Christian Romero</b><span>QA</span></li><li><b>Romuel Borja</b><span>QA</span></li><li><b>Angelo Mark Xyz Fabian</b><span>QA</span></li></ul></li>
-                <li>DevOps<ul class="vb-dept-members"><li><b>Jaermaine Domingcil</b><span>DevOps</span></li></ul></li>
-                <li>Infrastructure</li>
-              </ul>
-            </div>
-          </li>
-          <li class="vb-office-col">
-            <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px"></div>
-            <div class="vb-office">
-              <div><div class="vb-office-abbr">CPO</div><h3>Chief Product Officer</h3></div>
-              <div class="vb-office-head"><img src="assets/velobuild/team/stephen-lacsa.jpg" alt="Stephen Lacsa" loading="lazy" width="32" height="32">Stephen Lacsa</div>
-              <ul class="vb-depts">
-                <li>Product Management</li>
-                <li>UI/UX Design<ul class="vb-dept-members"><li><b>Jazztin Legaspi</b><span>UI/UX Designer</span></li></ul></li>
-                <li>Research</li>
-              </ul>
-            </div>
-          </li>
-          <li class="vb-office-col">
-            <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px"></div>
-            <div class="vb-office">
-              <div><div class="vb-office-abbr">CCO</div><h3>Chief Community Officer</h3></div>
-              <div class="vb-office-head"><img src="assets/velobuild/team/novy-chariz-tablac.jpg" alt="Novy Chariz Tablac" loading="lazy" width="32" height="32">Novy Chariz Tablac</div>
-              <ul class="vb-depts"><li>Partnerships</li><li>Client Success</li><li>Community Outreach</li><li>Marketing &amp; Communications</li></ul>
-            </div>
-          </li>
-          <li class="vb-office-col">
-            <div class="vb-org-line" aria-hidden="true" style="width:2px;height:32px"></div>
-            <div class="vb-office">
-              <div><div class="vb-office-abbr">CFO</div><h3>Chief Financial Officer</h3></div>
-              <div class="vb-office-head vb-office-head--open"><i aria-hidden="true"></i>To be elected</div>
-              <ul class="vb-depts"><li>Finance</li><li>Chief Legal Officer (CLO)<small>Legal &amp; Compliance</small></li></ul>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  </main>
 
-  <!-- 06 GET INVOLVED -->
-  <section id="involved" class="vb-sec vb-involved" aria-labelledby="vb-involved">
+  <footer class="vb-foot">
     <div class="vb-wrap">
-      <div class="vb-mono">06 — Get involved</div>
-      <h2 id="vb-involved">Build with us.</h2>
-      <div class="vb-ask">
-        <div>
-          <span class="vb-mono">For organizations</span>
-          <h3>Need software for your cause?</h3>
-          <p>We donate custom software to qualified nonprofit and community organizations. Tell us about the problem you're working on.</p>
-          <a class="vb-btn vb-btn--ink" href="mailto:caparasmarkrisen.mrc@gmail.com?subject=VeloBuild%20%E2%80%94%20Request%20for%20support">Request support</a>
-        </div>
-        <div>
-          <span class="vb-mono">For tech professionals</span>
-          <h3>Want your skills to matter more?</h3>
-          <p>We connect developers, designers and PMs with meaningful volunteer work on real social-impact projects.</p>
-          <a class="vb-btn vb-btn--ink" href="mailto:caparasmarkrisen.mrc@gmail.com?subject=VeloBuild%20%E2%80%94%20Volunteering">Volunteer with us</a>
-        </div>
-      </div>
+      <span class="vb-foot-brand"><b>VeloBuild</b><span class="vb-mono">Nonprofit technology org · 2026</span></span>
+      <a class="vb-mono" href="index.html">← Back to Mark's portfolio</a>
     </div>
-  </section>
+  </footer>
+</div>
 
-</main>
-
-<footer class="vb-foot">
-  <div class="vb-wrap">
-    <span class="vb-mono">VeloBuild · Founded by Mark Risen Caparas · 2026</span>
-    <a class="vb-mono" href="index.html">← Back to portfolio</a>
-  </div>
-</footer>
-
-<script>
-const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
-});
-
-// Same behaviour and storage key as index.html's initTheme
-function initTheme() {
-  const root = document.documentElement;
-  let saved = null;
-  try { saved = localStorage.getItem('mrc-v2-theme'); } catch (e) {}
-  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  const hasChoice = () => saved === 'dark' || saved === 'light';
-  applyDark(hasChoice() ? saved === 'dark' : !!(mq && mq.matches));
-  if (mq) {
-    const onSystemChange = e => { if (!hasChoice()) applyDark(e.matches); };
-    if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
-    else if (mq.addListener) mq.addListener(onSystemChange);
-  }
-  const btn = document.getElementById('themeToggle');
-  if (btn) btn.addEventListener('click', () => {
-    const isDark = root.getAttribute('data-theme') === 'dark';
-    const swap = () => {
-      applyDark(!isDark);
-      saved = isDark ? 'light' : 'dark';
-      try { localStorage.setItem('mrc-v2-theme', saved); } catch (e) {}
-    };
-    if (!document.startViewTransition || REDUCED_MOTION) { swap(); return; }
-    const r = btn.getBoundingClientRect();
-    const x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const t = document.startViewTransition(swap);
-    t.ready.then(() => {
-      root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 550, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
-      );
-    }).catch(() => {});
-  });
-}
-
-function applyDark(dark) {
-  document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
-  const sun = document.getElementById('iconSun');
-  const moon = document.getElementById('iconMoon');
-  if (sun) sun.style.display = dark ? 'block' : 'none';
-  if (moon) moon.style.display = dark ? 'none' : 'block';
-  const btn = document.getElementById('themeToggle');
-  if (btn) btn.setAttribute('aria-pressed', String(dark));
-}
-</script>
 </body>
 </html>
