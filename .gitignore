@@ -12,3 +12,6 @@ Thumbs.db
 *.pkl
 *.joblib
 _backup-pre-reskin/
+
+# Design-canvas reference copies: kept locally, never deployed
+assets/velobuild/_source/
