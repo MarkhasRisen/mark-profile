@@ -22,6 +22,8 @@ External resources loaded by the page: Google Fonts, Umami analytics (`cloud.uma
   ```
   `.claude/` is gitignored because the harness captures approved `set-url` commands (with the token) into `.claude/settings.json`. Keep it ignored. Only commit/push when the user explicitly asks.
 
+- **SEO:** `sitemap.xml` (repo root) lists all four pages, Agapay included (Mark's choice). Each page has a `<link rel="canonical">` just above its `og:url`. A new page needs both, and a page's `<lastmod>` should be bumped when its content changes. `robots.txt` would be ignored here (crawlers only read it at the domain root, which this project site doesn't own), so the sitemap is submitted in Google Search Console instead.
+
 ## Critical: case-sensitive asset paths
 
 The repo is developed on **Windows (case-insensitive)** but served by **GitHub Pages on Linux (case-sensitive)**. A path that works locally can 404 in production. Folder casing in git is not always what you'd expect — e.g. git tracks `CCS student leader/` (lowercase) and `Paragon/` (capital P) even though the local folders display differently. **Always match the casing in `git ls-files`, not the local folder.** An untracked file also 404s in production even though it loads locally. After editing asset references, run this in Git Bash (the Bash tool) to verify that every reference resolves to a tracked file with exact case:
