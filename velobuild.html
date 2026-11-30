@@ -26,6 +26,14 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <!-- Umami Analytics (same site ID as index.html) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c430ed29-4638-4371-a7b8-5b01b3f6dc9c"></script>
+<!-- Motion: GSAP + ScrollTrigger (deferred; initVbMotion at the end of <body>).
+     html.vb-anim hides only the hero until GSAP runs; it is skipped under reduced motion
+     and dropped after 2.5s if the CDN fails, so the content never depends on JS. -->
+<script>
+(function(){var d=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('vb-anim');setTimeout(function(){if(!window.gsap)d.classList.remove('vb-anim')},2500)}catch(e){}})();
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
 /* VeloBuild brand ("glass"): always dark, emerald accent. Not the portfolio's tokens. */
 :root{
@@ -299,6 +307,8 @@ a:hover{color:var(--vb-accent-soft)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+/* Motion (GSAP): the hero and Who-we-serve tiles stay hidden only until initVbMotion runs */
+html.vb-anim .vb-hero-tag,html.vb-anim .vb-title,html.vb-anim .vb-sub,html.vb-anim .vb-ctas > *,html.vb-anim .vb-glance,html.vb-anim .vb-serve > div{opacity:0}
 </style>
 </head>
 <body>
@@ -657,6 +667,97 @@ a:hover{color:var(--vb-accent-soft)}
     </div>
   </footer>
 </div>
+
+<script>
+/* VeloBuild motion (GSAP 3.13 + ScrollTrigger, both deferred in <head>).
+   Rules: animate only opacity and transform, never the glass blur; never fade a plain
+   wrapper around a .vb-glass panel (opacity < 1 cuts its blur off from the glow behind it;
+   a parent that is itself glass is fine, it already bounds its children's blur);
+   everything is wrapped in gsap.matchMedia so reduced motion gets no animation at all. */
+function initVbMotion(){
+  var root = document.documentElement;
+  if (!window.gsap || !window.ScrollTrigger){ root.classList.remove('vb-anim'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  var heroHidden = root.classList.contains('vb-anim');
+  root.classList.remove('vb-anim');   // gsap.from() below re-hides in the same frame
+  var mm = gsap.matchMedia();
+  var MOTION = '(prefers-reduced-motion: no-preference)';
+
+  // Fade-and-rise reveal for groups of elements, staggered when several enter together
+  function reveal(sel, y){
+    if (!document.querySelector(sel)) return;
+    gsap.set(sel, {autoAlpha:0, y:y || 28});
+    ScrollTrigger.batch(sel, {
+      start:'top 88%', once:true,
+      onEnter:function(batch){ gsap.to(batch, {autoAlpha:1, y:0, duration:.7, ease:'power3.out', stagger:.08, overwrite:true}); }
+    });
+  }
+
+  mm.add(MOTION, function(){
+    // 1. Hero entrance on load (~1.2s in total)
+    if (heroHidden){
+      gsap.timeline({defaults:{ease:'power3.out', duration:.6}})
+        .from('.vb-hero-tag', {autoAlpha:0, y:14})
+        .from('.vb-title', {autoAlpha:0, y:26, duration:.75}, '-=.4')
+        .from('.vb-sub', {autoAlpha:0, y:18}, '-=.5')
+        .from('.vb-ctas > *', {autoAlpha:0, y:12, stagger:.07}, '-=.45')
+        .from('.vb-glance', {autoAlpha:0, x:function(){ return innerWidth > 900 ? 28 : 0; }, y:function(){ return innerWidth > 900 ? 0 : 18; }, duration:.7}, '-=.65')
+        .from('.vb-serve > div', {autoAlpha:0, y:18, stagger:.06, duration:.5}, '-=.55');
+    }
+
+    // 2. Section headings and cards reveal as they scroll in
+    reveal('.vb-eyebrow, .vb-h2, .vb-head > p, .vb-head-note, .vb-note, .vb-team-head, .vb-group > .vb-mono', 18);
+    reveal('.vb-focus > li');
+    reveal('.vb-proj, .vb-mc', 36);
+    reveal('.vb-practice');
+    reveal('.vb-exec, .vb-member');
+    reveal('.vb-involved', 40);
+    reveal('.vb-ask > div');
+
+    // 3. MyCCS phones: a light scroll-linked parallax (centre phone rises faster)
+    var phones = gsap.utils.toArray('.vb-mc-phones img');
+    if (phones.length === 3){
+      var st = {trigger:'.vb-mc-fig', start:'top bottom', end:'bottom top', scrub:.6};
+      gsap.fromTo(phones[1], {y:24}, {y:-24, ease:'none', scrollTrigger:st});
+      gsap.fromTo([phones[0], phones[2]], {y:-8}, {y:8, ease:'none', scrollTrigger:st});
+    }
+  });
+
+  // 4. Org chart, desktop: CEO, then the lines draw down and out to the PMO and the five offices
+  mm.add(MOTION + ' and (min-width: 901px)', function(){
+    var org = document.getElementById('structure');
+    if (!org) return;
+    var q = function(s){ return org.querySelectorAll(s); };
+    gsap.timeline({defaults:{ease:'power2.out'}, scrollTrigger:{trigger:'.vb-org-ceo', start:'top 80%', once:true}})
+      .from('.vb-org-ceo > div', {autoAlpha:0, y:-14, scale:.96, duration:.5})
+      .from(q('.vb-org-staff > .vb-org-line'), {scaleY:0, transformOrigin:'50% 0%', duration:.45, ease:'none'})
+      .from(q('.vb-org-staff-left .vb-org-line'), {scaleX:0, transformOrigin:'100% 50%', duration:.25, ease:'none'}, '-=.25')
+      .from('.vb-org-pmo', {autoAlpha:0, x:-24, duration:.45}, '-=.05')
+      .from(q('.vb-org-staff + .vb-org-line'), {scaleY:0, transformOrigin:'50% 0%', duration:.2, ease:'none'}, '-=.4')
+      .from(q('.vb-org-bus > .vb-org-line'), {scaleX:0, transformOrigin:'50% 50%', duration:.45, ease:'power1.inOut'})
+      .from(q('.vb-office-col > .vb-org-line'), {scaleY:0, transformOrigin:'50% 0%', duration:.2, ease:'none', stagger:.05})
+      .from(q('.vb-office'), {autoAlpha:0, y:22, duration:.5, stagger:.07}, '-=.15');
+
+    // Background glow: slow scroll-linked drift (moves only while scrolling, so the glass
+    // panels are not re-blurred every frame while the page sits still)
+    gsap.utils.toArray('.vb-glow i').forEach(function(el, i){
+      gsap.to(el, {y:(i % 2 ? -1 : 1) * 160, x:(i < 2 ? 1 : -1) * 60, ease:'none',
+        scrollTrigger:{trigger:'.vb-page', start:'top top', end:'bottom bottom', scrub:1.2}});
+    });
+  });
+
+  // Org chart, phones and tablets: the lines are hidden, so the boxes simply reveal
+  mm.add(MOTION + ' and (max-width: 900px)', function(){
+    reveal('.vb-org-ceo > div, .vb-org-pmo, .vb-office');
+  });
+
+  // Lazy images and web fonts shift the layout after load; re-measure the triggers
+  var t; function refresh(){ clearTimeout(t); t = setTimeout(function(){ ScrollTrigger.refresh(); }, 150); }
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){ if (!img.complete) img.addEventListener('load', refresh, {once:true}); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+}
+document.addEventListener('DOMContentLoaded', initVbMotion);
+</script>
 
 </body>
 </html>
