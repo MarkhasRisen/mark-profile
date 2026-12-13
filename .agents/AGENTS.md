@@ -20,13 +20,13 @@ It contains authoritative conventions for architecture, theming, deployment, and
    - After editing asset references, verify with the grep/sed pipeline documented in `CLAUDE.md`.
 
 3. **JS pattern**: Add behavior by writing an `initX()` function and calling it from the single
-   `DOMContentLoaded` handler (~line 1264 in `index.html`).
+   `DOMContentLoaded` handler at the top of the main `<script>` in `index.html`.
 
 4. **Theme tokens**: Use CSS custom properties (`--bg`, `--ink`, `--accent`, `--on-accent`, `--lime`, `--sage`, `--white`). Fonts: Inter Tight / Inter / JetBrains Mono.
    - `--white` is theme-adaptive (dark in dark mode) — use it for cards, not literal `#fff`.
 
-5. **Pushing to GitHub**: Requires a GitHub PAT embedded in the remote URL. Only push when the
-   user explicitly asks. Follow the three-command sequence in `CLAUDE.md`.
+5. **Pushing to GitHub**: Only push when the user explicitly asks. A plain push works with the
+   saved credentials; the PAT-in-URL sequence in `CLAUDE.md` is the fallback.
 
 6. **Ghost portraits**: Only add `.ghost-portrait` images to **full-width sections** (Projects,
    Credentials, Awards). Do not add them to `max-width:1100px` sections.

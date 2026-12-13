@@ -155,6 +155,10 @@ a:hover{color:var(--vb-accent-soft)}
 .vb-proj h3,.vb-mc h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;line-height:1;color:var(--vb-ink)}
 .vb-proj p{color:var(--vb-ink-2);flex-grow:1}
 .vb-stack{font-size:12.5px;color:var(--vb-ink-3)}
+/* LakadMap UI mockup row (screens cropped to their top half) */
+.vb-lm-shots{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vb-lm-shots img{width:100%;height:auto;aspect-ratio:640/760;object-fit:cover;object-position:top;border-radius:12px;border:1px solid rgba(255,255,255,.14);display:block}
+.vb-lm-shots figcaption{grid-column:1/-1;font-size:11px;color:var(--vb-ink-4)}
 .vb-led{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;border-top:1px solid var(--vb-line);padding-top:14px}
 .vb-led-item{display:flex;align-items:center;gap:12px}
 .vb-led-item img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
@@ -452,7 +456,13 @@ html.vb-anim .vb-hero-tag,html.vb-anim .vb-title,html.vb-anim .vb-sub,html.vb-an
             </div>
             <div class="vb-proj-body">
               <h3>LakadMap</h3>
-              <p>An AI sidewalk accessibility platform turning phone video of Metro Manila streets into a live barrier map — pairing automated screening and architect-signed BP 344 audits for LGUs and developers with a free public route layer.</p>
+              <p>Street-level AI turning phone video of Metro Manila streets into a live barrier map — monetizing architect-signed BP 344 compliance audits and LGU rescan dashboards to fund a free accessible route layer for 2.5M+ PWDs.</p>
+              <figure class="vb-lm-shots">
+                <img src="assets/lakadmap/record.webp" alt="LakadMap UI mockup: the screener app recording a route while the AI tags barriers" loading="lazy" width="640" height="1387">
+                <img src="assets/lakadmap/review.webp" alt="LakadMap UI mockup: the screener confirms each barrier the AI found" loading="lazy" width="640" height="1387">
+                <img src="assets/lakadmap/route-map.webp" alt="LakadMap UI mockup: the free web map showing the route with the fewest known barriers" loading="lazy" width="640" height="1387">
+                <figcaption class="vb-mono">UI mockup · sample data</figcaption>
+              </figure>
               <div class="vb-stack">AI Video Screening · Live Barrier Map · BP 344 Audits · DICT Track A</div>
               <div class="vb-led">
                 <div class="vb-led-item"><img src="assets/velobuild/team/mark-risen-caparas.jpg" alt="Mark Risen Caparas" loading="lazy" width="36" height="36"><span><span class="vb-mono">Led by</span><span><strong>Mark Risen Caparas</strong> <em>· Product lead</em></span></span></div>
